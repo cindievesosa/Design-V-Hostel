@@ -1,0 +1,316 @@
+<title>Scaffold Stacking Precedents</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: a drafting sheet. Narrow condensed headings, serif reading text, mono for dimensions.
+   Each precedent = text column + a level-by-level stacking section drawn from data. */
+:root{
+  --bg:#eef0ee; --paper:#f8f9f7; --ink:#1d2321; --muted:#5b6561; --rule:#c9cfcb;
+  --steel:#7d8a86; --accent:#b8860b; --accent-ink:#7a5800;
+  --sleep:#3f6f8f; --shared:#c98a1a; --public:#7b9a4a; --wet:#5aa5a6; --circ:#8b8f8d; --out:#d9cfa6;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141817; --paper:#1b201f; --ink:#e3e8e5; --muted:#9aa5a0; --rule:#323a37;
+  --steel:#8e9b97; --accent:#e0ad3a; --accent-ink:#e8bd5a;
+  --sleep:#5f93b8; --shared:#d9a03a; --public:#93b562; --wet:#6cbcbd; --circ:#7c817f; --out:#6d6750;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141817; --paper:#1b201f; --ink:#e3e8e5; --muted:#9aa5a0; --rule:#323a37;
+  --steel:#8e9b97; --accent:#e0ad3a; --accent-ink:#e8bd5a;
+  --sleep:#5f93b8; --shared:#d9a03a; --public:#93b562; --wet:#6cbcbd; --circ:#7c817f; --out:#6d6750;
+  color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);font-stretch:75%;text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,7vw,72px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:750}
+h3{font-size:26px;font-weight:750}
+p{margin:0;max-width:66ch}
+a{color:var(--accent-ink)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:13px}
+header{display:grid;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:28px}
+.lede{font-size:19px;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:2px;display:inline-block}
+.sw.dash{background:transparent!important;border:1.5px dashed var(--muted)}
+section{display:grid;gap:22px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.rules div{background:var(--paper);padding:18px;display:grid;gap:8px;align-content:start}
+.rules b{font-family:var(--display);font-stretch:85%;font-size:19px;line-height:1.15}
+.rules p{font-size:15px;color:var(--muted)}
+.prec{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-top:26px;border-top:1px solid var(--rule)}
+.prec .txt{display:grid;gap:14px;align-content:start;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0}
+.facts dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.facts dd{margin:0}
+.borrow{border-left:3px solid var(--accent);padding:4px 0 4px 14px;font-size:15.5px}
+.borrow b{font-family:var(--display);font-stretch:85%;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);display:block;margin-bottom:2px}
+.src{font-family:var(--mono);font-size:12px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.dia{background:var(--paper);border:1px solid var(--rule);padding:14px;align-self:start;display:grid;gap:8px}
+.dia svg{width:100%;height:auto;display:block}
+.dia .cap{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.tag{font-family:var(--mono);font-size:11px;padding:2px 7px;border:1px solid var(--rule);border-radius:3px;color:var(--muted)}
+.tag.hot{border-color:var(--accent);color:var(--accent-ink)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+td:first-child{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:15.5px;white-space:nowrap}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sys .card{background:var(--paper);border:1px solid var(--rule);padding:16px;display:grid;gap:10px;align-content:start}
+.sys svg{width:100%;height:auto;max-height:190px}
+.sys p{font-size:15px}
+.apply{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+.apply ol{margin:0;padding-left:22px;display:grid;gap:12px;max-width:66ch}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.prec,.apply{grid-template-columns:1fr}.dia{max-width:420px}.facts{grid-template-columns:1fr}.facts dt{padding-top:6px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Design V · Smallpox Hospital hostel · precedent study</div>
+  <h1>Scaffold Stacking Precedents</h1>
+  <p class="lede">Ten buildings that use scaffolding, or a scaffold-like frame, as their actual structure. For each one: what sits on which level, how people get up, and what that means for moving hostel units up to a 4th and 5th floor above the ruin.</p>
+  <div class="legend" aria-label="Diagram legend">
+    <span><i class="sw" style="background:var(--sleep)"></i>Sleeping / units</span>
+    <span><i class="sw" style="background:var(--shared)"></i>Shared amenity (kitchen, lounge, bar)</span>
+    <span><i class="sw" style="background:var(--public)"></i>Public / event</span>
+    <span><i class="sw" style="background:var(--wet)"></i>Wet (bath, sauna, pool)</span>
+    <span><i class="sw" style="background:var(--out)"></i>Outdoor deck / roof</span>
+    <span><i class="sw" style="background:var(--circ)"></i>Circulation</span>
+    <span><i class="sw dash"></i>Level placement inferred, not published</span>
+  </div>
+</header>
+
+<section aria-labelledby="h-rules">
+  <div class="eyebrow">What the precedents agree on</div>
+  <h2 id="h-rules">Five stacking rules</h2>
+  <div class="rules">
+    <div><b>Public at the bottom, private in the middle, view on top.</b><p>Métavilla, add on and Teatro del Mondo all put the bar, kitchen or stage at grade and end with a roof deck or balcony. Sleeping sits in between.</p></div>
+    <div><b>Sleeping gets its own stack or wing.</b><p>add on put guest rooms in an attached wing away from the event levels. Hotel Shabbyshabby lifted single rooms on their own scaffold towers.</p></div>
+    <div><b>The stair is an amenity, not a leftover.</b><p>Kibera's stair doubles as seating. MVRDV's Stairs is the whole project. When units go up a floor, the route up has to be good to use.</p></div>
+    <div><b>The new frame carries itself.</b><p>Métavilla, Grand Parc and Teatro del Mondo stand the new frame on its own footing next to or over the old structure instead of loading it.</p></div>
+    <div><b>Units are pods, the scaffold is the shelf.</b><p>Rooms are closed boxes (cabins, modules, huts) slid into an open frame. Shared space is whatever deck is left between them.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-prec">
+  <div class="eyebrow">Ordered by how closely they match your brief</div>
+  <h2 id="h-prec">The precedents</h2>
+  <div id="list" style="display:grid;gap:40px"></div>
+</section>
+
+<section aria-labelledby="h-matrix">
+  <div class="eyebrow">Side by side</div>
+  <h2 id="h-matrix">Where each one puts things</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Project</th><th>Sleeping</th><th>Shared amenities</th><th>Wet rooms</th><th>Top level</th><th>Getting up</th></tr></thead>
+    <tbody id="matrix"></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-sys">
+  <div class="eyebrow">How the frames go together</div>
+  <h2 id="h-sys">Three scaffold systems</h2>
+  <div class="sys">
+    <div class="card">
+      <svg viewBox="0 0 260 170" role="img" aria-label="Tube and coupler joint">
+        <rect x="118" y="6" width="14" height="158" fill="var(--steel)"/>
+        <rect x="10" y="78" width="240" height="14" fill="var(--steel)" opacity=".75"/>
+        <rect x="108" y="68" width="34" height="34" rx="4" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <circle cx="146" cy="72" r="4" fill="var(--accent)"/><circle cx="104" cy="98" r="4" fill="var(--accent)"/>
+        <text x="150" y="40" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">standard Ø48.3</text>
+        <text x="12" y="114" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">ledger at any height</text>
+        <text x="150" y="128" fill="var(--accent-ink)" font-family="IBM Plex Mono,monospace" font-size="10">right-angle coupler</text>
+      </svg>
+      <h3>Tube and coupler</h3>
+      <p>Plain 48.3 mm steel tubes clamped with bolted couplers. Any angle, any height, so it suits odd geometry like a ruin edge, but every joint is hand-tightened and slow. Used for Teatro del Mondo-style custom frames and most site-built pavilions.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 260 170" role="img" aria-label="Ringlock rosette joint">
+        <rect x="123" y="6" width="14" height="158" fill="var(--steel)"/>
+        <g fill="none" stroke="var(--accent)" stroke-width="3"><circle cx="130" cy="45" r="22"/><circle cx="130" cy="125" r="22"/></g>
+        <g fill="var(--accent)"><circle cx="130" cy="29" r="3"/><circle cx="146" cy="45" r="3"/><circle cx="114" cy="45" r="3"/><circle cx="141" cy="34" r="2"/><circle cx="119" cy="34" r="2"/></g>
+        <rect x="150" y="40" width="100" height="10" fill="var(--steel)" opacity=".75"/>
+        <rect x="10" y="120" width="98" height="10" fill="var(--steel)" opacity=".75"/>
+        <line x1="150" y1="58" x2="250" y2="118" stroke="var(--steel)" stroke-width="6" opacity=".6"/>
+        <text x="152" y="160" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">rosette every 0.5 m</text>
+        <text x="152" y="32" fill="var(--accent-ink)" font-family="IBM Plex Mono,monospace" font-size="10">wedge-head ledger</text>
+      </svg>
+      <h3>Ringlock (Layher Allround)</h3>
+      <p>Standards carry a rosette every 0.5 m with eight holes; ledgers and diagonals drop in and lock with a hammered wedge. Fast, rigid, and it snaps to a fixed grid of bay sizes. This is the system behind The Stairs, Peris+Toral and most event structures.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 260 170" role="img" aria-label="Lattice girder spanning between towers">
+        <rect x="14" y="20" width="10" height="144" fill="var(--steel)"/><rect x="44" y="20" width="10" height="144" fill="var(--steel)"/>
+        <rect x="206" y="20" width="10" height="144" fill="var(--steel)"/><rect x="236" y="20" width="10" height="144" fill="var(--steel)"/>
+        <g stroke="var(--accent)" stroke-width="3" fill="none"><line x1="54" y1="40" x2="206" y2="40"/><line x1="54" y1="72" x2="206" y2="72"/>
+        <polyline points="54,72 73,40 92,72 111,40 130,72 149,40 168,72 187,40 206,72"/></g>
+        <text x="80" y="100" fill="var(--accent-ink)" font-family="IBM Plex Mono,monospace" font-size="10">lattice girder</text>
+        <text x="62" y="116" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">clear span below</text>
+      </svg>
+      <h3>Towers plus girders</h3>
+      <p>For a room wider than one bay (2 to 3 m), dense corner towers carry lattice girders across the gap. This is how a scaffold building gets a lounge, a theatre floor or a column-free dorm without a forest of tubes in it.</p>
+    </div>
+  </div>
+  <p class="note">Load check to bring to your structures tutor: scaffold decks are rated by load class (EN 12811 classes run from 0.75 to 6 kN/m²). Hostel rooms at about 40 psf (1.9 kN/m²) fall in the lighter classes, but corridors, lounges and stairs at about 100 psf (4.8 kN/m²) need the heaviest class or shorter bays. Decks are usually timber or steel planks on the ledgers; for a hostel you would lay a CLT or plywood floor on top for acoustics and fire.</p>
+</section>
+
+<section aria-labelledby="h-apply">
+  <div class="eyebrow">Your hostel</div>
+  <h2 id="h-apply">Taking units up to F4 and F5</h2>
+  <div class="apply">
+    <ol>
+      <li><b>Stand the new floors on their own frame.</b> Like Métavilla over the French pavilion and Grand Parc in front of the slab blocks, run the scaffold towers down to their own footings inside the ruin so the 19th-century masonry carries nothing new. Your structural grid (x −70 to 90, y −120.5 to −21.5) is a ready-made bay layout.</li>
+      <li><b>Move sleeping up, pull shared space down.</b> Put most dorms and privates on F4 and F5 and free F2 for lounge, study lounge and kitchen. This is add on's split: events below, guest rooms in their own zone.</li>
+      <li><b>Stack the showers.</b> Your communal shower rooms sit beside the fire stairs on F3. Put the F4 and F5 shower rooms directly above them so plumbing drops straight down the same stair walls.</li>
+      <li><b>Run both cores to F5.</b> Extend the two shafts and both elevators through F5. Two stairs to every sleeping floor is the minimum, and the precedents show the stair can be the social spine (Kibera, The Stairs).</li>
+      <li><b>Keep the CLT bridges as the floor.</b> Your no-slab rule matches scaffold logic: units are pods on the frame, and 5' bridges between them are the only decks. The open well stays readable top to bottom.</li>
+      <li><b>Finish with a roof deck.</b> Every vertical precedent ends with a view level (Teatro del Mondo balcony, Métavilla sunbathing roof, The Stairs deck). On Roosevelt Island that means a deck over F5 looking at Manhattan, reached by both stairs.</li>
+    </ol>
+    <div class="dia" id="hostelDia"></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <h2 id="h-notes" style="font-size:24px">About this study</h2>
+  <p class="note">Facts come from the linked sources. Where a source does not say which level something is on, the diagram marks it with a dashed outline and the text says it is inferred. Photos are not embedded because the page cannot load outside images; each project links to its photo source, and the plans and sections are on the ArchDaily, Dezeen and Architectural Record pages.</p>
+</section>
+</div>
+
+<script>
+const C={sleep:"var(--sleep)",shared:"var(--shared)",public:"var(--public)",wet:"var(--wet)",out:"var(--out)",circ:"var(--circ)"};
+const P=[
+{id:"metavilla",name:"Métavilla",who:"EXYZT, French Pavilion, Venice Biennale",yr:"2006",tags:["Scaffold over an existing building","People lived in it"],match:true,
+ sys:"Site-built scaffold wrapping the French pavilion and continuing onto its roof. Built on site by 20 architects and 10 collaborators.",
+ prog:"A working hotel for the team and guests: bar, kitchen and a long dining table at ground, workshop and radio studio by the entrance, \"boat cabin\" bedrooms on the upper scaffold floors, sauna, small pool, sunbathing and lookout platforms on the roof.",
+ up:"Open scaffold stairs on the outside of the pavilion.",
+ borrow:"The closest match to your site: a light frame grown over and on top of an old masonry building, with sleeping lifted above the public floor and the wet program put on the roof.",
+ levels:[["Ground: bar, kitchen, long table","shared"],["Entrance: workshop, radio studio","public"],["Upper decks: boat-cabin bedrooms","sleep"],["Roof: sauna + pool","wet"],["Roof: sunbathing, lookouts","out"]],
+ src:[["Archiweb","https://www.archiweb.cz/en/b/metavilla-francouzsky-pavilon-na-10-bienale-v-benatkach"],["Architectuul","https://architectuul.com/digest/metavilla"],["Architizer (photos)","https://architizer.com/projects/metavilla"]]},
+{id:"addon",name:"add on. 20 Höhenmeter",who:"Fattinger, Orso, Rieper + TU Wien students, Vienna",yr:"2005",tags:["20 m tall","Guest rooms in a separate wing"],match:true,
+ sys:"Construction scaffold, 28 × 12 × 20 m, with custom room modules and repurposed prefab parts locked into it. Built by 25 master's students; stood six weeks on Wallensteinplatz.",
+ prog:"Main tower is public: kiosk and bar with seating at grade, then a caravan, greenhouse, bubble bath and mini garden on the decks above, and a plastic Alpine landscape on the top level. Visiting artists slept and worked in student-designed living modules in an attached wing.",
+ up:"Open stairs through the scaffold, publicly accessible at every level.",
+ borrow:"The clearest example of splitting the stack: one tower for everyone, a separate wing for sleeping. In your plan, the units on F4–F5 can sit in the wings while the centre stays shared.",
+ levels:[["Grade: kiosk, bar, seating","shared"],["Decks: caravan, greenhouse","public"],["Decks: bubble bath, garden","wet",1],["Top: plastic Alps","out"],["Side wing: artist living modules","sleep",1]],
+ src:[["dbxchange (TU Wien)","https://dbxchange.eu/node/929"],["artmagazine","http://www.artmagazine.cc/content18991.html"],["MVD project page","https://www.mvd.org/en/prj/add-on-20-hoehenmeter/"]]},
+{id:"shabby",name:"Hotel Shabbyshabby",who:"raumlabor (curator), Theater der Welt, Mannheim",yr:"2014",tags:["Rooms on scaffold towers","€250 per room"],match:true,
+ sys:"22 guest rooms built from pallets, beams, corrugated fibreglass and steel scaffold, each on a €250 budget. Several (3 Lichter Hotel, Monumotel, The Hedonist) were raised on or built from scaffolding.",
+ prog:"One room per structure, scattered around the city; the festival provided the shared amenities. Built at the National Theatre and moved to site.",
+ up:"Each lifted room has its own short scaffold stair or ladder.",
+ borrow:"Shows the hostel unit as a pod that can be prefabricated and hoisted onto a frame. Your unit blocks (4-bed, 6-bed, private) could be built the same way and craned onto F4–F5.",
+ levels:[["Street: festival amenities elsewhere","shared",1],["Scaffold base / stair","circ"],["Lifted single room","sleep"]],
+ src:[["Dezeen","https://www.dezeen.com/2014/10/12/hotel-shabby-shabby-22-pop-up-guest-rooms-recycled-riverside-cabin/amp/"],["Spector Books","https://www.spectorbooks.com/book/hotel-shabbyshabby"]]},
+{id:"grandparc",name:"Grand Parc, 530 dwellings",who:"Lacaton & Vassal, Druot, Hutin, Bordeaux",yr:"2017",tags:["Frame added to an occupied building","Permanent"],match:false,
+ sys:"Not scaffolding, but built the same way: precast columns and slabs craned in as a freestanding frame in front of the old facades, on new foundations. The old structure, stairs and floors were not touched.",
+ prog:"Every flat gains a 3.8 m deep winter garden plus a balcony. New entrance halls at ground, one larger lift plus one new lift per stair. Residents stayed home during the work; cost about €50,000 per flat.",
+ up:"Existing stairs kept; lifts replaced and added.",
+ borrow:"The permanent version of your move: a self-supporting frame next to an old structure, adding living space without loading the original, and upgrading lifts at the same time.",
+ levels:[["New entrance halls","shared"],["Flats + winter gardens","sleep"],["Flats + winter gardens","sleep"],["Flats + winter gardens","sleep"]],
+ src:[["Architect Magazine","https://www.architectmagazine.com/project-gallery/transformation-of-530-dwellings-grand-parc-bordeaux_o"],["Arquitectura Viva","https://arquitecturaviva.com/works/39281"]]},
+{id:"kibera",name:"Kibera Hamlets School",who:"SelgasCano + helloeverything, Nairobi",yr:"2016",tags:["Reused pavilion","Two storeys"],match:false,
+ sys:"Yellow-painted standard scaffold canopy, clad in translucent corrugated polycarbonate. Water-filled plastic tanks hold it down and double as benches. First built as a pavilion at the Louisiana Museum, then shipped and rebuilt by local workers.",
+ prog:"About 150 m², a dozen classrooms stacked two high as hut-like boxes under the canopy, plus offices, toilets and a cooking area. A broad timber stair connects the levels and works as auditorium seating.",
+ up:"One wide timber stair that is also the assembly space.",
+ borrow:"Rooms as boxes under one scaffold roof, and the stair as the main shared room. A wide stair between F3 and F4 could be your hostel's social spine.",
+ levels:[["Ground: classrooms, offices, toilets, kitchen","shared",1],["Wide stair = seating","circ"],["Upper: classrooms","sleep",1],["Polycarbonate canopy","out"]],
+ src:[["Architectural Record","https://www.architecturalrecord.com/articles/11895-the-kibera-school-by-selgascano-and-helloeverything"],["Dezeen (plans)","https://www.dezeen.com/2016/02/11/selgascano-kibera-school-pavilion-louisiana-art-museum-copenhagen-kenya-nairobi-slum-humanitarian-architecture/amp/"]]},
+{id:"mondo",name:"Teatro del Mondo",who:"Aldo Rossi, Venice",yr:"1979",tags:["25 m tall","Scaffold clad to look permanent"],match:false,
+ sys:"Tubular steel scaffold frame panelled in timber inside and out, set on a raft of welded steel beams. Built at the Fusina shipyard and towed to Venice.",
+ prog:"A 9.5 × 9.5 m cube 11 m high holds the theatre with stacked galleries; an octagonal drum 6 m high sits on top. A balcony at the top of the cube looks over the Giudecca and San Marco.",
+ up:"Stairs in the corners of the cube rising to the galleries and balcony.",
+ borrow:"How to make scaffold read as architecture: clad the frame fully and give it a strong silhouette. Also the view balcony at the top of the main volume.",
+ levels:[["Stage + parterre","public"],["Galleries","public"],["Galleries","public"],["Balcony at top of cube","out"],["Octagonal drum","public",1]],
+ src:[["Archiweb","https://www.archiweb.cz/en/b/divadlo-sveta-il-teatro-del-mondo"],["Centre Pompidou (drawings)","https://centrepompidou.fr/en/ressources/oeuvre/cqjgbG"]]},
+{id:"floating",name:"Floating University",who:"raumlaborberlin, Tempelhof, Berlin",yr:"2018",tags:["Cluster of towers","Shared kitchen"],match:false,
+ sys:"A cluster of scaffolded volumes on floating platforms in a rainwater basin, with inflatable tarpaulin roofs and a steel stair to a balcony.",
+ prog:"Platforms at water level hold the 100-seat auditorium (own floating floor), a modular kitchen built by students, a bar and a dance floor. Towers hold workshop rooms and lookouts. A hand-turned wheel draws water through bathtub filters.",
+ up:"Metal stairs between platforms and up each tower.",
+ borrow:"A campus of small towers instead of one block, with the big shared rooms on the ground plane between them. Useful if F4–F5 become separate pavilions on the wings rather than one full floor.",
+ levels:[["Platforms: auditorium, kitchen, bar","shared"],["Tower rooms: workshops","public",1],["Balcony / lookout","out"],["Inflatable roof","out"]],
+ src:[["Metropolis","https://metropolismag.com/projects/floating-university-berlin-raumlabor/"],["Topos","https://toposmagazine.com/floating-university-science-on-the-water/"]]},
+{id:"stairs",name:"The Stairs",who:"MVRDV, Groot Handelsgebouw, Rotterdam",yr:"2016",tags:["180 steps","Layher"],match:false,
+ sys:"Layher system scaffold built by Dutch Steigers: 180 steps, 57 m long, rising 29 m from the station square to the roof.",
+ prog:"Pure circulation leading to a temporary rooftop deck with a view over the city.",
+ up:"The project is the stair.",
+ borrow:"A generous outdoor scaffold stair can make an upper floor or roof feel like a destination rather than a long climb. A model for a stair to your roof deck.",
+ levels:[["Station square","public"],["Stair","circ"],["Stair","circ"],["Roof deck","out"]],
+ src:[["Scaffmag","https://scaffmag.com/scaffolding-news/global-news/europe/dutch-scaffolders-complete-giant-scaffolding-staircase-in-rotterdam-city-centre/"],["Dezeen","https://www.dezeen.com/2016/04/07/mvrdv-the-stairs-giant-scaffolding-staircase-rotterdam-netherlands/"]]},
+{id:"rose",name:"Shakespeare's Rose Theatre",who:"Lunchbox Theatrical, York",yr:"2018–19",tags:["Three tiers","Scaffold + corrugated iron"],match:false,
+ sys:"Scaffold frame with corrugated iron and timber, modelled on the 1587 Rose Theatre in London.",
+ prog:"Three covered tiers seat 560 around an open yard for 340 standing.",
+ up:"Stairs in the scaffold behind the tiers.",
+ borrow:"Galleries stacked around an open well, which is close to your section: units on tiers around the ruin's open interior, with every door facing the void.",
+ levels:[["Yard: 340 standing","public"],["Tier 1","public"],["Tier 2","public"],["Tier 3 + roof","public"]],
+ src:[["British Theatre Guide","https://www.britishtheatreguide.info/news/shakespeare-s-rose-theatre-in-10830"],["York Calling","https://yorkcalling.co.uk/2018/06/29/shakespeares-rose-theatre-opens-in-york/"]]},
+{id:"peris",name:"Glòries information point",who:"Peris+Toral, Barcelona",yr:"2015",tags:["Layher","€168,579"],match:false,
+ sys:"Layher scaffold as both structure and finished form, with timber and steel. About 300 m², built for €168,579, fully demountable and reusable.",
+ prog:"A single tourist information point; the scaffold grid sets the rooms and the facade.",
+ up:"Ground level.",
+ borrow:"Shows that a catalogue scaffold system can be detailed as finished architecture, and gives a real cost reference for a demountable building.",
+ levels:[["Information point","public"],["Scaffold roof frame","out",1]],
+ src:[["ArchDaily (plans, sections, axo)","https://www.archdaily.com/796646/a-scaffolding-system-for-a-temporary-facility-peris-plus-torarquitectes"]]}
+];
+
+function svgStack(levels,w=272){
+  const h=34,g=6,top=8,n=levels.length,H=top+n*(h+g)+18;
+  let s=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Stacking diagram">`;
+  // scaffold standards
+  [6,w-6].forEach(x=>s+=`<line x1="${x}" y1="${top-4}" x2="${x}" y2="${H-14}" stroke="var(--steel)" stroke-width="3"/>`);
+  levels.slice().reverse().forEach((L,i)=>{
+    const y=top+i*(h+g),[lab,cat,inf]=L;
+    s+=`<line x1="6" y1="${y+h+g/2}" x2="${w-6}" y2="${y+h+g/2}" stroke="var(--steel)" stroke-width="1.5" opacity=".7"/>`;
+    s+=inf?`<rect x="14" y="${y}" width="${w-28}" height="${h}" rx="2" fill="${C[cat]}" fill-opacity=".28" stroke="${C[cat]}" stroke-width="1.5" stroke-dasharray="5 3"/>`
+          :`<rect x="14" y="${y}" width="${w-28}" height="${h}" rx="2" fill="${C[cat]}"/>`;
+    s+=`<text x="22" y="${y+h/2+4}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="${inf?'var(--ink)':'#fff'}">${lab.replace(/&/g,'&amp;')}</text>`;
+  });
+  s+=`<line x1="0" y1="${H-12}" x2="${w}" y2="${H-12}" stroke="var(--ink)" stroke-width="2"/>`;
+  return s+`</svg>`;
+}
+
+const list=document.getElementById("list");
+P.forEach(p=>{
+  const el=document.createElement("article");el.className="prec";el.id=p.id;
+  el.innerHTML=`<div class="txt">
+    <div class="meta"><span>${p.yr}</span><span>${p.who}</span></div>
+    <h3>${p.name}</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${p.tags.map((t,i)=>`<span class="tag${p.match&&i===0?' hot':''}">${t}</span>`).join("")}</div>
+    <dl class="facts"><dt>Structure</dt><dd>${p.sys}</dd><dt>Program</dt><dd>${p.prog}</dd><dt>Going up</dt><dd>${p.up}</dd></dl>
+    <div class="borrow"><b>For your hostel</b>${p.borrow}</div>
+    <div class="src">${p.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div>
+  </div>
+  <div class="dia">${svgStack(p.levels)}<div class="cap">Stacking, ground at bottom. Schematic, not to scale.</div></div>`;
+  list.appendChild(el);
+});
+
+const M=[
+["Métavilla","Upper scaffold decks (cabins)","Ground floor","Roof","Sauna, pool, sun deck","Outside stairs"],
+["add on","Separate side wing","Grade + lower decks","Mid decks (bath)","Rooftop landscape","Open public stairs"],
+["Hotel Shabbyshabby","One lifted room per tower","Off site","Off site","The room","Own stair or ladder"],
+["Grand Parc","All upper floors","New ground halls","In flats","Flats","Old stairs + new lifts"],
+["Kibera School","Upper boxes (classrooms)","Ground + the stair","Ground","Canopy","One wide seat-stair"],
+["Teatro del Mondo","n/a","Stage level","n/a","View balcony","Corner stairs"],
+["Floating University","n/a","Ground platforms","Ground (filters)","Lookout","Steel stairs"],
+["The Stairs","n/a","n/a","n/a","Roof deck","The stair itself"],
+["Rose Theatre","n/a","Yard","n/a","Tier 3","Stairs behind tiers"]];
+document.getElementById("matrix").innerHTML=M.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+document.getElementById("hostelDia").innerHTML=svgStack([
+ ["F1 (ruin): lobby, café, bike/luggage","public"],
+ ["F2 (ruin): kitchen, lounge, study","shared",1],
+ ["F3 (ruin): units + showers","sleep"],
+ ["F4 (scaffold): units + showers","sleep",1],
+ ["F5 (scaffold): units + showers","sleep",1],
+ ["Roof deck: view to Manhattan","out",1]
+],320)+`<div class="cap">Proposed stacking. F1–F3 inside the ruin at 12' floor to floor; F4 at +36', F5 at +48' on a free-standing scaffold frame. Dashed = proposed change.</div>`;
+</script>

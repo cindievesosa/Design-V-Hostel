@@ -1,0 +1,110 @@
+{
+ "name": "Golden hour: dusty blue accent, honey timber, limestone (example)",
+ "roles": {
+  "paper": "#FCFCFA",
+  "sky": "#F6EEE2",
+  "sky_light": "#FFFFFF",
+  "ceiling": "#F4ECDF",
+  "floor": "#DCCBB6",
+  "accent_wall": "#8E9DAE",
+  "white_wall": "#F8F2E8",
+  "structure": "#C9A173",
+  "masonry": "#E8DFD2",
+  "furniture": "#AA8C6C",
+  "soil": "#4D3B2E",
+  "glass": "#ECE4D8",
+  "light_lens": "#FFF8EC",
+  "light_housing": "#4B4A48",
+  "massing": "#EAE2D6",
+  "ink": "#3D3229"
+ },
+ "layer_roles": [
+  [
+   "light_lens",
+   "lens|diffuser"
+  ],
+  [
+   "light_housing",
+   "light|lamp|fixture|cable"
+  ],
+  [
+   "glass",
+   "glass|glazing|window"
+  ],
+  [
+   "soil",
+   "soil|dirt|bed fill"
+  ],
+  [
+   "furniture",
+   "planter|furniture|bench|table"
+  ],
+  [
+   "structure",
+   "timber|column|beam|structure|clt|glulam"
+  ],
+  [
+   "masonry",
+   "masonry|ruin|stone|brick"
+  ],
+  [
+   "accent_wall",
+   "accent|core|feature"
+  ],
+  [
+   "white_wall",
+   "white|partition|gypsum"
+  ],
+  [
+   "ceiling",
+   "ceiling|roof|soffit"
+  ],
+  [
+   "floor",
+   "floor|slab|ground|paving"
+  ],
+  [
+   "layer",
+   "massing"
+  ]
+ ],
+ "default_role": "massing",
+ "hide": "",
+ "edges": {
+  "opacity": 0.28,
+  "angle": 30,
+  "skip": "light_lens|glass"
+ },
+ "light": {
+  "ambient": 2.4,
+  "sky": 0.7,
+  "sun": 3.4,
+  "sun_color": "#FFE2B8",
+  "sun_dir": [
+   0.95,
+   0.2,
+   0.1
+  ]
+ },
+ "grade": {
+  "floor_blur": 6,
+  "dapple": 0.1,
+  "dapple_scale": 0.06,
+  "lift": 14,
+  "fade_contrast": 0.88,
+  "desaturate": 0.82,
+  "warm": 0.012,
+  "grain": 4.0,
+  "lines": 2.5,
+  "line_period": 4
+ },
+ "atmosphere": {
+  "glow": "#FFDDAA",
+  "shaft": "#FFE7C2",
+  "pollen": "#FFEFD2",
+  "warmth": 0.012,
+  "glow_strength": 0.34,
+  "shaft_strength": 0.09,
+  "pollen_per_mpx": 32
+ }
+}

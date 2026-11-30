@@ -1,0 +1,157 @@
+<title>Lobby Sliding Glass</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* Layout: one drawing sheet. Title block, then elevation over plan, sharing one 60 ft scale; controls in a strip above. */
+:root{
+  --bg:#f6f3ee; --paper:#fbfaf7; --ink:#2b2622; --muted:#6f655c; --rule:#d9d1c6;
+  --timber:#b07d4f; --timber-dk:#8a5d38; --glass:#bcd9e6; --glass-edge:#8fb6c7; --track:#8d8f93; --stone:#cfc6b8; --accent:#9b5c3c;
+  --display:"Cormorant Garamond", "Cormorant", Georgia, serif;
+  --body:"Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d1a17; --paper:#24201c; --ink:#efe8df; --muted:#b2a597; --rule:#3d3630;
+  --timber:#c08b5b; --timber-dk:#9a6a43; --glass:#4f7383; --glass-edge:#7fa6b6; --track:#9a9ca0; --stone:#5a5249; --accent:#d48a62; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d1a17; --paper:#24201c; --ink:#efe8df; --muted:#b2a597; --rule:#3d3630;
+  --timber:#c08b5b; --timber-dk:#9a6a43; --glass:#4f7383; --glass-edge:#7fa6b6; --track:#9a9ca0; --stone:#5a5249; --accent:#d48a62; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;border-bottom:1px solid var(--rule);padding-bottom:14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0;text-wrap:balance}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.meta{font-size:12px;color:var(--muted);display:grid;gap:2px;text-align:right}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+button{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.04em;background:var(--accent);color:var(--paper);border:0;border-radius:4px;padding:9px 16px;cursor:pointer;min-width:130px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.state{font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink);min-width:9ch}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px;display:grid;gap:6px}
+.sheet h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0}
+.sheet p.cap{margin:0;font-size:12px;color:var(--muted)}
+.draw{overflow-x:auto}
+svg{display:block;width:100%;min-width:640px;height:auto}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px;font-size:13px}
+.notes div{min-width:0}
+.notes b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Smallpox Hostel · Floor 1 Lobby · North glass wall</p>
+      <h1>Lobby Sliding Glass</h1>
+    </div>
+    <div class="meta"><span>12 lift-and-slide panels, 5'-0" each, 2 tracks</span><span>Glass to 9'-0", timber transom to 12'-0"</span><span>Scale: 60'-0" wall between fire stairs</span></div>
+  </header>
+
+  <div class="controls">
+    <button id="toggle" type="button" aria-pressed="false">Open for summer</button>
+    <label for="amt">Closed <input id="amt" type="range" min="0" max="100" value="0" step="1"> Open</label>
+    <span class="state" id="state">Closed · 0'-0" open</span>
+  </div>
+
+  <section class="sheet">
+    <h2>Elevation, from the lobby</h2>
+    <p class="cap">Outer-track panels slide behind their inner neighbours, so half of the wall opens. Timber head beam and transom stay fixed above.</p>
+    <div class="draw"><svg id="elev" viewBox="0 0 1000 300" role="img" aria-label="Elevation of the sliding glass wall"></svg></div>
+  </section>
+
+  <section class="sheet">
+    <h2>Plan, at the sill track</h2>
+    <p class="cap">Inner track faces the lobby, outer track faces the courtyard. Panels overlap 2" at the interlocks when closed.</p>
+    <div class="draw"><svg id="plan" viewBox="0 0 1000 120" role="img" aria-label="Plan of the two sill tracks and panels"></svg></div>
+  </section>
+
+  <section class="notes">
+    <div><b>Panels</b>Timber stiles 3½" wide, 2¾" deep. Bottom rail 6", top rail 4". Double-glazed 1" IGU (¼" + ½" air + ¼" low-E).</div>
+    <div><b>Track</b>Recessed aluminum sill track, flush with the floor, with a drained outer upstand. Aluminum head track inside the timber head beam.</div>
+    <div><b>Above</b>Timber head beam 9'-0" to 9'-9", solid timber transom with battens to 12'-0", glulam roof beams 6"×12" at 5'-0" on centre.</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg", WALL=60, N=12, PW=5;
+  const X0=40, SC=(1000-2*X0)/WALL;            // px per foot, shared by both drawings
+  const elev=document.getElementById('elev'), plan=document.getElementById('plan');
+  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||elev).appendChild(e);return e};
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  // elevation: z in feet -> y px (ground at 270, 12 ft at 270-12*20)
+  const ZS=19, G=272, Y=z=>G-z*ZS, X=x=>X0+x*SC;
+  let parts=[];
+  function build(){
+    elev.innerHTML=""; plan.innerHTML=""; parts=[];
+    // stair cores either side
+    el('rect',{x:0,y:Y(13.6),width:X0,height:13.6*ZS,fill:css('--stone')});
+    el('rect',{x:1000-X0,y:Y(13.6),width:X0,height:13.6*ZS,fill:css('--stone')});
+    el('line',{x1:0,y1:G,x2:1000,y2:G,stroke:css('--ink'),'stroke-width':1.5});
+    // roof deck + beam ends
+    el('rect',{x:X(0),y:Y(13.25),width:WALL*SC,height:.25*ZS,fill:css('--timber-dk')});
+    for(let i=0;i<=N;i++){const x=Math.min(Math.max(i*PW-.25,0),WALL-.5);el('rect',{x:X(x),y:Y(13),width:.5*SC,height:ZS,fill:css('--timber')})}
+    el('rect',{x:X(0),y:Y(13),width:WALL*SC,height:ZS,fill:'none',stroke:css('--timber-dk'),'stroke-width':.6});
+    // transom + battens + head beam
+    el('rect',{x:X(0),y:Y(12),width:WALL*SC,height:2.25*ZS,fill:css('--timber')});
+    for(let x=0;x<=WALL;x+=5) el('rect',{x:X(x)-2,y:Y(12),width:4,height:2.25*ZS,fill:css('--timber-dk')});
+    el('rect',{x:X(0),y:Y(9.75),width:WALL*SC,height:.75*ZS,fill:css('--timber-dk')});
+    // sill track
+    el('rect',{x:X(0),y:G-2,width:WALL*SC,height:4,fill:css('--track')});
+    // panels (inner track drawn first so outer panels pass in front from the lobby side? lobby sees inner track in front)
+    const order=[...Array(N).keys()].sort((a,b)=>(b%2)-(a%2)); // outer (odd) first, inner on top
+    for(const i of order){
+      const g=el('g',{});
+      const ov=1/6, a=Math.max(0,i*PW-(i?ov/2:0)), w=Math.min(WALL,(i+1)*PW+(i<N-1?ov/2:0))-a;
+      el('rect',{x:0,y:Y(9),width:w*SC,height:9*ZS,fill:css('--timber')},g);
+      el('rect',{x:.29*SC,y:Y(9)+ .33*ZS,width:(w-.58)*SC,height:(9-.83)*ZS,fill:css('--glass'),stroke:css('--glass-edge'),'stroke-width':.8,'fill-opacity':i%2?.85:.7},g);
+      const hx=i%2? .15*SC : (w-.15)*SC - 3; el('rect',{x:hx,y:Y(4.5),width:3,height:1.5*ZS,fill:css('--ink')},g);
+      g.setAttribute('transform',`translate(${X(a)},0)`);
+      // plan
+      const pg=document.createElementNS(NS,'g'); plan.appendChild(pg);
+      const ty=i%2? 46:62;
+      const r=document.createElementNS(NS,'rect'); Object.entries({x:0,y:ty,width:w*SC,height:12,fill:css('--timber')}).forEach(([k,v])=>r.setAttribute(k,v)); pg.appendChild(r);
+      const gl=document.createElementNS(NS,'rect'); Object.entries({x:.29*SC,y:ty+5,width:(w-.58)*SC,height:2,fill:css('--glass-edge')}).forEach(([k,v])=>gl.setAttribute(k,v)); pg.appendChild(gl);
+      pg.setAttribute('transform',`translate(${X(a)},0)`);
+      parts.push({i,a,g,pg});
+    }
+    // plan context
+    const pe=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);plan.appendChild(e);return e};
+    pe('rect',{x:0,y:20,width:X0,height:80,fill:css('--stone')}); pe('rect',{x:1000-X0,y:20,width:X0,height:80,fill:css('--stone')});
+    pe('line',{x1:X0,y1:59,x2:1000-X0,y2:59,stroke:css('--track'),'stroke-width':1,'stroke-dasharray':'4 3'});
+    const tx=(s,x,y,anchor)=>{const e=pe('text',{x,y,'font-size':11,'font-family':'Montserrat, Arial, sans-serif',fill:css('--muted'),'text-anchor':anchor||'start'});e.textContent=s};
+    tx('COURTYARD (outside)',X0,30); tx('LOBBY (inside)',X0,102); tx('outer track',1000-X0-6,42,'end'); tx('inner track',1000-X0-6,88,'end');
+    plan.insertBefore(plan.lastChild,plan.firstChild);
+    // elevation labels + dims
+    const t=(s,x,y,anchor,size)=>{const e=el('text',{x,y,'font-size':size||11,'font-family':'Montserrat, Arial, sans-serif',fill:css('--muted'),'text-anchor':anchor||'start'});e.textContent=s};
+    t('12\'-0"',X0-4,Y(12)+4,'end',10); t('9\'-0"',X0-4,Y(9)+4,'end',10); t('0\'-0"',X0-4,G-4,'end',10);
+    t('5\'-0" typ.',X(2.5),G+18,'middle',10); t('stair',X0/2,Y(5),'middle',9); t('stair',1000-X0/2,Y(5),'middle',9);
+    apply(cur);
+  }
+  let cur=0, target=0, raf=null;
+  function apply(f){
+    for(const p of parts){
+      const dx = (p.i%2 ? -PW*f : 0);           // outer panels slide over their inner neighbour
+      p.g.setAttribute('transform',`translate(${X(p.a+dx)},0)`);
+      p.pg.setAttribute('transform',`translate(${X(p.a+dx)},0)`);
+    }
+    const ft=Math.round(f*30*12), feet=Math.floor(ft/12), inch=ft%12;
+    document.getElementById('state').textContent=(f<=0.001?'Closed':f>=0.999?'Open':'Sliding')+` · ${feet}'-${inch}" open`;
+    document.getElementById('amt').value=Math.round(f*100);
+    const b=document.getElementById('toggle'); b.textContent= f>0.5?'Close for winter':'Open for summer'; b.setAttribute('aria-pressed',String(f>0.5));
+  }
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animate(){
+    if(reduce){cur=target;apply(cur);return}
+    cancelAnimationFrame(raf);
+    const step=()=>{const d=target-cur; if(Math.abs(d)<.004){cur=target;apply(cur);return} cur+=Math.sign(d)*Math.min(Math.abs(d),.012); apply(cur); raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step);
+  }
+  document.getElementById('toggle').addEventListener('click',()=>{target=cur>0.5?0:1;animate()});
+  document.getElementById('amt').addEventListener('input',e=>{cancelAnimationFrame(raf);cur=target=e.target.value/100;apply(cur)});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',build);
+  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  build();
+})();
+</script>

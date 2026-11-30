@@ -1,0 +1,79 @@
+<title>Fruit on the Trunk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* One reading column: hero render, palette, three views, the wall detail, precedents. */
+:root{--bg:#f6f2f0;--paper:#fffcfa;--ink:#2f2428;--muted:#76666c;--rule:#e2d6d6;--accent:#8a6a74;
+  --display:"Cormorant Garamond",Georgia,serif;--body:"Montserrat","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1f191c;--paper:#2a2226;--ink:#f1e7ea;--muted:#bba9b0;--rule:#3f3338;--accent:#d6a9b8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f191c;--paper:#2a2226;--ink:#f1e7ea;--muted:#bba9b0;--rule:#3f3338;--accent:#d6a9b8;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-size:24px}
+.eb{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+p{margin:0;max-width:66ch} .lede{font-size:17px}
+section,header{display:grid;gap:20px}
+img{width:100%;max-width:100%;height:auto;display:block;border-radius:6px}
+.cap{font-size:12px;color:var(--muted)}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.sw{display:grid;gap:6px}.sw i{display:block;height:72px;border-radius:4px;border:1px solid var(--rule)}
+.sw b{font-size:13px;font-weight:600}.sw span{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+figure{margin:0;display:grid;gap:6px} figcaption{font-size:12px;color:var(--muted)}
+dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:0;font-size:14px}dt{color:var(--muted)}dd{margin:0}
+.prec{list-style:none;margin:0;padding:0}.prec li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:6px 28px;padding:16px 0;border-top:1px solid var(--rule)}
+.prec .who{font-size:12px;color:var(--muted);margin-top:4px}.prec a{color:var(--accent)}
+@media (max-width:700px){.prec li{grid-template-columns:1fr}dl{grid-template-columns:100px 1fr}}
+</style>
+<div class="wrap">
+  <header>
+    <p class="eb">Design V · Hostel units · facade</p>
+    <h1>Fruit on the Trunk</h1>
+    <p class="lede">The CLT frame is the trunk, left as plain wood. The units hung on it are the fruit, wrapped in tinted, corrugated polycarbonate: soft and milky by day, glowing like lanterns under the pines at night. The waves give each face depth, so it catches light and shadow as you walk along the bridges.</p>
+    <img src="renders_v8/Poly_wave_near_v8.jpg" alt="Top-floor units wrapped in wavy tinted polycarbonate in chalk, olive, slate blue and soft pink, on a plain CLT frame among pale umbrella pines">
+    <p class="cap">Top two levels of the east wing: Chalk privates, olive 6-bed, slate 4-beds, soft pink 8-bed. Corrugated polycarbonate, about 7" wave and 2" deep, tinted by unit type.</p>
+  </header>
+
+  <section>
+    <div><p class="eb">Palette</p><h2>Chalk, slate, olive and one soft pink</h2></div>
+    <p>Most of the building is Chalk, with slate blue and olive grounding it so it stays soft without reading as too sweet. Pink is kept to the eight-bed dorms only, as one warm accent. All the tints are muted and cooler than the timber, so the CLT still reads clearly as wood.</p>
+    <div class="pal">
+      <div class="sw"><i style="background:#EEE9DF"></i><b>Chalk</b><span>#EEE9DF · private rooms</span></div>
+      <div class="sw"><i style="background:#8E9DA7"></i><b>Slate blue</b><span>#8E9DA7 · 4-bed dorms</span></div>
+      <div class="sw"><i style="background:#969B76"></i><b>Olive</b><span>#969B76 · 6-bed dorms</span></div>
+      <div class="sw"><i style="background:#D8BDB7"></i><b>Soft pink</b><span>#D8BDB7 · 8-bed dorms</span></div>
+      <div class="sw"><i style="background:#D6AD78"></i><b>CLT</b><span>#D6AD78 · frame and bridges</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div><p class="eb">Views</p><h2>Day and dusk</h2></div>
+    <div class="two">
+      <figure><img src="renders_v8/Poly_wave_court_v8.jpg" alt="The east wing seen from under the pines by day" loading="lazy"><figcaption>From the south-east, under the pines</figcaption></figure>
+      <figure><img src="renders_v8/Poly_wave_near_dusk_v8.jpg" alt="The same units at dusk, glowing through the polycarbonate" loading="lazy"><figcaption>Dusk: a warm LED strip in the cavity lights each unit from inside the skin</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div><p class="eb">Detail</p><h2>How the skin is built</h2></div>
+    <p>From the inside out: the CLT wall exposed in the room, wood-fibre insulation, a cream breather membrane, battens with a ventilated cavity, aluminium rails, and the corrugated tinted polycarbonate clipped on with no screws through the face. The cream membrane is what you see through the tint, which keeps the colour soft.</p>
+    <dl>
+      <dt>Sheet</dt><dd>Corrugated polycarbonate, about 7" pitch and 2" deep, UV-stable, tinted through</dd>
+      <dt>Weight</dt><dd>About 0.3 to 0.6 lb/sf, the lightest skin we looked at</dd>
+      <dt>Light</dt><dd>Milky and translucent by day; glows at night from the cavity LED</dd>
+      <dt>Watch</dt><dd>Fire rating near the bridges and exits; thermal movement at the sheet laps</dd>
+    </dl>
+    <img src="renders_v3/Facade_A_Polycarbonate_Detail_v2.jpg" alt="Exploded corner of the polycarbonate rainscreen with eleven labelled layers" loading="lazy">
+    <p class="cap">Exploded layers. This drawing still shows flat panels; the sheet itself is now corrugated.</p>
+  </section>
+
+  <section>
+    <div><p class="eb">Precedents</p><h2>Buildings that already do this</h2></div>
+    <ul class="prec">
+      <li><div><h3>Laban Dance Centre</h3><p class="who">Herzog &amp; de Meuron with Michael Craig-Martin · London, 2003</p></div><p>Tinted translucent polycarbonate over glass. A soft wash of colour by day; at night the building glows from inside. <a href="https://en.wikipedia.org/wiki/Laban_Dance_Centre">Read about it</a></p></li>
+      <li><div><h3>Maison Latapie</h3><p class="who">Lacaton &amp; Vassal · Floirac, France, 1993</p></div><p>A light frame wrapped in corrugated polycarbonate. Proof that a cheap, wavy translucent sheet can be beautiful. <a href="https://en.wikipedia.org/wiki/Lacaton_%26_Vassal">Read about it</a></p></li>
+      <li><div><h3>La Muralla Roja</h3><p class="who">Ricardo Bofill Taller de Arquitectura · Calpe, Spain, 1973</p></div><p>Stacked rooms joined by bridges and stairs, with colour marking which surfaces you live in and which you move through. <a href="https://en.wikipedia.org/wiki/La_Muralla_Roja">Read about it</a></p></li>
+    </ul>
+  </section>
+</div>

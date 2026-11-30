@@ -1,0 +1,110 @@
+{
+ "name": "Cool morning: sage accent, ash timber, concrete (example)",
+ "roles": {
+  "paper": "#FCFCFA",
+  "sky": "#EEF1F0",
+  "sky_light": "#FFFFFF",
+  "ceiling": "#F1F2EF",
+  "floor": "#D3D3CC",
+  "accent_wall": "#8FA394",
+  "white_wall": "#F5F6F2",
+  "structure": "#CBB28F",
+  "masonry": "#E2E2DE",
+  "furniture": "#A39C8C",
+  "soil": "#4A4038",
+  "glass": "#DDE6EA",
+  "light_lens": "#FFF8EC",
+  "light_housing": "#48494B",
+  "massing": "#E4E5E1",
+  "ink": "#33363A"
+ },
+ "layer_roles": [
+  [
+   "light_lens",
+   "lens|diffuser"
+  ],
+  [
+   "light_housing",
+   "light|lamp|fixture|cable"
+  ],
+  [
+   "glass",
+   "glass|glazing|window"
+  ],
+  [
+   "soil",
+   "soil|dirt|bed fill"
+  ],
+  [
+   "furniture",
+   "planter|furniture|bench|table"
+  ],
+  [
+   "structure",
+   "timber|column|beam|structure|clt|glulam"
+  ],
+  [
+   "masonry",
+   "masonry|ruin|stone|brick"
+  ],
+  [
+   "accent_wall",
+   "accent|core|feature"
+  ],
+  [
+   "white_wall",
+   "white|partition|gypsum"
+  ],
+  [
+   "ceiling",
+   "ceiling|roof|soffit"
+  ],
+  [
+   "floor",
+   "floor|slab|ground|paving"
+  ],
+  [
+   "layer",
+   "massing"
+  ]
+ ],
+ "default_role": "massing",
+ "hide": "",
+ "edges": {
+  "opacity": 0.28,
+  "angle": 30,
+  "skip": "light_lens|glass"
+ },
+ "light": {
+  "ambient": 2.4,
+  "sky": 0.7,
+  "sun": 3.0,
+  "sun_color": "#F7FAFF",
+  "sun_dir": [
+   0.9,
+   0.28,
+   0.12
+  ]
+ },
+ "grade": {
+  "floor_blur": 6,
+  "dapple": 0.1,
+  "dapple_scale": 0.06,
+  "lift": 14,
+  "fade_contrast": 0.88,
+  "desaturate": 0.82,
+  "warm": 0.0,
+  "grain": 4.0,
+  "lines": 2.5,
+  "line_period": 4
+ },
+ "atmosphere": {
+  "glow": "#FFF3DE",
+  "shaft": "#F4F8FF",
+  "pollen": "#FFFBF0",
+  "warmth": 0.0,
+  "glow_strength": 0.3,
+  "shaft_strength": 0.07,
+  "pollen_per_mpx": 32
+ }
+}

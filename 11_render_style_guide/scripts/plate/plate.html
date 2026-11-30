@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>plate</title>
+<style>html,body{margin:0;background:#fff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"http://plate.local/three/build/three.module.js","three/addons/":"http://plate.local/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// STEP 2: the "plate" - a flat-shaded, softly lit, faintly inked base render of the model.
+// Driven entirely by style.json (palette roles, layer -> role map, camera, sun). Two passes:
+//   ?pass=color  the plate itself
+//   ?pass=mask   every role in a flat ID colour (for the grade + collage scripts), no light, no edges
+//   ?pass=depth  view-space distance per pixel (collage.py uses it to scale cutouts and hide what is behind the model)
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const Q = new URLSearchParams(location.search);
+const PASS = Q.get("pass") || "color";
+const S = await (await fetch("http://plate.local/scene/style.json")).json();
+const C = S.camera, R = S.roles;
+const W = C.width || 2980, H = C.height || 2200;
+
+// ID colours for the mask pass. Keep in sync with grade_plate.py / collage.py.
+const MASK_ID = { floor: "#ff0000", soil: "#00ff00", glass: "#0000ff", light_lens: "#ffff00", ceiling: "#ff00ff", paper: "#000000" };
+
+const DEPTH_MAT = new THREE.ShaderMaterial({ side: THREE.DoubleSide,
+  vertexShader: "varying float vD; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }",
+  fragmentShader: "varying float vD; void main(){ float d = clamp(vD / 256.0, 0.0, 0.99998); float hi = floor(d * 255.0) / 255.0; float lo = fract(d * 255.0); gl_FragColor = vec4(hi, lo, 0.0, 1.0); }" });
+if (PASS === "depth") THREE.ColorManagement.enabled = false;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = PASS === "depth" ? THREE.LinearSRGBColorSpace : THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = PASS === "color"; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PASS === "color" ? (R.sky || R.paper) : (PASS === "depth" ? "#ffffff" : "#000000"));
+
+// ---- model
+const gltf = await new GLTFLoader().loadAsync("http://plate.local/scene/model.glb");
+const root = gltf.scene; scene.add(root);
+const rules = (S.layer_roles || []).map(([role, rx]) => [role, new RegExp(rx, "i")]);
+const hide = S.hide ? new RegExp(S.hide, "i") : null;
+function nameChain(o) { const n = []; for (let p = o; p; p = p.parent) { if (p.name) n.push(p.name); if (p.material && p.material.name) n.push(p.material.name); } return n.join(" / "); }
+const roleOf = (o) => { const n = nameChain(o); for (const [role, rx] of rules) if (rx.test(n)) return role; return S.default_role || "massing"; };
+const edgeMat = new THREE.LineBasicMaterial({ color: R.ink || "#3a332c", transparent: true, opacity: (S.edges && S.edges.opacity) ?? 0.3 });
+const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
+const used = {};
+for (const o of meshes) {
+  const n = nameChain(o);
+  if (hide && hide.test(n)) { o.visible = false; continue; }
+  const role = roleOf(o); used[role] = (used[role] || 0) + 1;
+  // "layer" role keeps the model's own layer colour (e.g. program massing colour-coding)
+  let col;
+  if (role === "layer") col = (o.material.color ? o.material.color.clone() : new THREE.Color(R.massing));
+  else col = new THREE.Color(R[role] || R.massing || "#e8e4dc");
+  if (o.geometry.attributes.color && role === "layer") {
+    const c = o.geometry.attributes.color; col = new THREE.Color().setRGB(c.getX(0), c.getY(0), c.getZ(0), THREE.SRGBColorSpace);
+  }
+  if (o.geometry.attributes.color) o.geometry.deleteAttribute("color");
+  // flat faces: un-index and recompute normals (many exporters write none, which renders black)
+  o.geometry = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry; o.geometry.computeVertexNormals();
+  if (PASS === "mask") {
+    o.material = new THREE.MeshBasicMaterial({ color: MASK_ID[role] || "#ffffff", side: THREE.DoubleSide });
+    continue;
+  }
+  if (PASS === "depth") {   // view distance in metres, 0..256 m packed into R (coarse) + G (fine); glass is see-through
+    if (role === "glass") { o.visible = false; continue; }
+    o.material = DEPTH_MAT; continue;
+  }
+  const emissive = role === "light_lens";
+  o.material = emissive
+    ? new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
+    : new THREE.MeshLambertMaterial({ color: col, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+        transparent: role === "glass", opacity: role === "glass" ? 0.35 : 1, depthWrite: role !== "glass" });
+  o.castShadow = role !== "glass" && role !== "light_lens"; o.receiveShadow = true;
+  const ink = S.edges && S.edges.skip && new RegExp(S.edges.skip, "i").test(role) ? null : edgeMat;
+  if (ink) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, (S.edges && S.edges.angle) || 30), ink); o.add(e); }
+}
+
+// ---- camera (accepts Rhino Z-up coordinates in model units, or glTF Y-up metres)
+const k = C.space === "rhino" ? (C.unit_to_m || 1) : 1;
+const toGL = (p) => C.space === "rhino" ? new THREE.Vector3(p[0] * k, p[2] * k, -p[1] * k) : new THREE.Vector3(...p);
+const eye = toGL(C.eye), tgt = toGL(C.target);
+if (C.two_point !== false) tgt.y = eye.y;          // level camera: verticals stay vertical
+const cam = new THREE.PerspectiveCamera(C.fov || 60, W / H, 0.05, 2000);
+cam.position.copy(eye); cam.lookAt(tgt);
+if (C.shift) cam.setViewOffset(W, H, 0, -C.shift * H, W, H);   // + shift = show more ceiling
+cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+
+// ---- light: bright sky dome + one soft sun through the windows. No other lights.
+if (PASS === "color") {
+  const L = S.light || {};
+  // interiors get almost no sky through the openings, so an even ambient fill keeps every surface
+  // close to its palette colour (pastel, never muddy); the sun only adds the window patches + shadows
+  scene.add(new THREE.AmbientLight("#ffffff", L.ambient ?? 2.4));
+  scene.add(new THREE.HemisphereLight(R.sky_light || "#ffffff", R.floor || "#d9cfc3", L.sky ?? 0.9));
+  const sun = new THREE.DirectionalLight(L.sun_color || "#fff3e2", L.sun ?? 1.3);
+  const box = new THREE.Box3().setFromObject(root), ctr = box.getCenter(new THREE.Vector3()), rad = box.getSize(new THREE.Vector3()).length() / 2;
+  const d = new THREE.Vector3(...(L.sun_dir || [0.6, 0.8, 0.35])).normalize();
+  sun.position.copy(ctr).addScaledVector(d, rad * 2); sun.target.position.copy(ctr); scene.add(sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.radius = 6;
+  Object.assign(sun.shadow.camera, { left: -rad, right: rad, top: rad, bottom: -rad, near: 0.1, far: rad * 4 });
+  scene.add(sun);
+}
+renderer.render(scene, cam);
+
+// camera for the collage script (sizes cutouts from real heights)
+window.CAMERA = { width: W, height: H, eye: eye.toArray(), fov: cam.fov,
+  view: cam.matrixWorldInverse.elements, proj: cam.projectionMatrix.elements, roles_used: used };
+window.DONE = true;
+</script></body></html>
