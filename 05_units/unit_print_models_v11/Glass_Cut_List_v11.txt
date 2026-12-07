@@ -1,0 +1,12 @@
+1 mm glass panes for the 1/8in = 1ft unit prints (v11). The glass pocket is now closed inside the wall (no slot through the roof).
+Insert each pane during the print: pause at the layer just before the pocket closes (about 1 mm above the top of the window opening), drop the pane into the pocket, then resume.
+Pane = opening + 1 mm pocket each side - 0.25 mm clearance, in both directions.
+unit | wall | pane width mm | pane height mm | window opening w x h mm
+8-BED DORM | end wall | 37.8 | 26.9 | 36.0 x 25.1
+8-BED DORM | long wall | 44.0 | 26.9 | 42.3 x 25.1
+6-BED DORM | long wall | 45.2 | 26.9 | 43.5 x 25.1
+4-BED DORM | long wall | 44.5 | 26.9 | 42.8 x 25.1
+4-BED DORM | end wall | 30.9 | 26.9 | 29.2 x 25.1
+PRIVATE ROOM | end wall | 29.1 | 28.4 | 27.3 x 26.6
+PRIVATE ROOM | long wall | 34.5 | 26.9 | 32.7 x 25.1
+ADA PRIVATE ROOM | end wall | 28.9 | 26.9 | 27.2 x 25.1

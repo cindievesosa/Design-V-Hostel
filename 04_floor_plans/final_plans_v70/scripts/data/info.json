@@ -1,0 +1,291 @@
+{
+ "F3": {
+  "summary": [
+   "Floor +24'-0\"  \u00b7  5 units  \u00b7  12 guests",
+   "2 ADA privates, 2 single privates, 1 four-bed bunk room",
+   "The ruin walls rise past this floor, so the plan cuts through the masonry at +28'.",
+   "Gaps in the cut walls are the original window openings.",
+   "The bridge runs 4 ft further to reach each ADA door."
+  ],
+  "schedule": [
+   [
+    "ADA-1",
+    "ADA PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "ADA BATH, ROLL-IN SHOWER"
+   ],
+   [
+    "ADA-2",
+    "ADA PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "ADA BATH, ROLL-IN SHOWER"
+   ],
+   [
+    "P-5",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-6",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "4B-8",
+    "4-BED BUNK",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ]
+  ],
+  "notes": [
+   "Units: 6\" CLT walls, floor and roof, wrapped in corrugated polycarbonate, with a 1 ft spruce band at the top.",
+   "Windows: pop-in glass set 6\" behind the facade, white metal mullions, spruce frames and spruce entry doors.",
+   "Every entry door is centred on the bridge that leads to it. Bridges are 8\" CLT decks, 5 ft wide, with rings around tree trunks.",
+   "Showers for the privates and the bunk room are in the shared shower rooms on F4 and F5."
+  ]
+ },
+ "F4": {
+  "summary": [
+   "Floor +36'-0\"  \u00b7  15 units  \u00b7  48 guests",
+   "7 four-bed rooms (2 queen rooms), 4 privates, 2 six-bed dorms, 2 shower rooms",
+   "Most of the ruin tops out just below this floor (outline). The higher pieces rise as low parapets (light grey).",
+   "Only the tallest masonry, in the centre bar, is cut at +40'.",
+   "Columns continue on the structural grid; the bridges pass between them."
+  ],
+  "schedule": [
+   [
+    "4B-1",
+    "4-BED BUNK",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "4B-2",
+    "4-BED BUNK",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "4B-4",
+    "4-BED BUNK",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "4B-6",
+    "4-BED BUNK",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "4B-7",
+    "4-BED BUNK",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "4B-3",
+    "QUEEN ROOM",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "4B-5",
+    "QUEEN ROOM",
+    "10'-6\" x 20'-1\"",
+    "4",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-1",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-2",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-3",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-4",
+    "TWIN PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "6B-1",
+    "6-BED DORM",
+    "11'-6\" x 23'-5\"",
+    "6",
+    "2 WCs, SHOWER, DOUBLE VANITY"
+   ],
+   [
+    "6B-2",
+    "6-BED DORM",
+    "11'-6\" x 23'-5\"",
+    "6",
+    "2 WCs, SHOWER, DOUBLE VANITY"
+   ],
+   [
+    "SR-1",
+    "SHOWER ROOM",
+    "10'-8\" x 21'-0\"",
+    "-",
+    "SHARED SHOWERS"
+   ],
+   [
+    "SR-2",
+    "SHOWER ROOM",
+    "10'-8\" x 21'-0\"",
+    "-",
+    "SHARED SHOWERS"
+   ]
+  ],
+  "notes": [
+   "Units: 6\" CLT walls, floor and roof, wrapped in corrugated polycarbonate, with a 1 ft spruce band at the top.",
+   "Windows: pop-in glass set 6\" behind the facade, white metal mullions, spruce frames and spruce entry doors.",
+   "Every entry door is centred on the bridge that leads to it. Bridges are 8\" CLT decks, 5 ft wide, with rings around tree trunks.",
+   "The shower rooms SR-1 and SR-2 serve the privates and four-bed rooms on F3 and F4."
+  ]
+ },
+ "F5": {
+  "summary": [
+   "Floor +48'-0\"  \u00b7  14 units  \u00b7  56 guests",
+   "4 eight-bed dorms, 2 six-bed dorms, 6 privates, 2 shower rooms",
+   "Top floor: the whole ruin is below this level (tops at +36' to +40'), shown in outline.",
+   "Every unit looks out over the ruin walls.",
+   "The glulam frame stops at +48'; the top floor units sit on it."
+  ],
+  "schedule": [
+   [
+    "8B-1",
+    "8-BED DORM",
+    "12'-3\" x 23'-6\"",
+    "8",
+    "2 WCs, SHOWER, DOUBLE SINK"
+   ],
+   [
+    "8B-2",
+    "8-BED DORM",
+    "12'-3\" x 23'-6\"",
+    "8",
+    "2 WCs, SHOWER, DOUBLE SINK"
+   ],
+   [
+    "8B-3",
+    "8-BED DORM",
+    "12'-3\" x 23'-6\"",
+    "8",
+    "2 WCs, SHOWER, DOUBLE SINK"
+   ],
+   [
+    "8B-4",
+    "8-BED DORM",
+    "12'-3\" x 23'-6\"",
+    "8",
+    "2 WCs, SHOWER, DOUBLE SINK"
+   ],
+   [
+    "6B-3",
+    "6-BED DORM",
+    "11'-6\" x 23'-5\"",
+    "6",
+    "2 WCs, SHOWER, DOUBLE VANITY"
+   ],
+   [
+    "6B-4",
+    "6-BED DORM",
+    "11'-6\" x 23'-5\"",
+    "6",
+    "2 WCs, SHOWER, DOUBLE VANITY"
+   ],
+   [
+    "P-7",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-9",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-10",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-12",
+    "SINGLE PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-8",
+    "TWIN PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "P-11",
+    "TWIN PRIVATE",
+    "10'-0\" x 20'-4\"",
+    "2",
+    "POWDER ROOM (WC + SINK)"
+   ],
+   [
+    "SR-3",
+    "SHOWER ROOM",
+    "10'-8\" x 21'-0\"",
+    "-",
+    "SHARED SHOWERS"
+   ],
+   [
+    "SR-4",
+    "SHOWER ROOM",
+    "10'-8\" x 21'-0\"",
+    "-",
+    "SHARED SHOWERS"
+   ]
+  ],
+  "notes": [
+   "Units: 6\" CLT walls, floor and roof, wrapped in corrugated polycarbonate, with a 1 ft spruce band at the top.",
+   "Windows: pop-in glass set 6\" behind the facade, white metal mullions, spruce frames and spruce entry doors.",
+   "Every entry door is centred on the bridge that leads to it. Bridges are 8\" CLT decks, 5 ft wide, with rings around tree trunks.",
+   "The shower rooms SR-3 and SR-4 serve the top floor privates."
+  ]
+ }
+}

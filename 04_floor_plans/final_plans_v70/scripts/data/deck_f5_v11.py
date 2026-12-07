@@ -1,0 +1,22 @@
+import pickle
+from shapely.geometry import box
+from shapely.ops import unary_union
+D='/mnt/project-files/floor_plans_v1/data/'
+w=pickle.load(open(D+'deck_f5_w.pkl','rb')); e=pickle.load(open(D+'deck_f5_e.pkl','rb'))
+units=[(795.5,75.3,819.01,87.55),(795.5,-11.45,819.01,0.8),(931.99,75.3,955.5,87.55),(931.99,-11.45,955.5,0.8),
+ (795.5,35.55,815.84,45.55),(935.16,60.55,955.5,70.55),(935.16,45.55,955.5,55.55),(935.16,30.55,955.5,40.55),
+ (795.5,48.84,807.0,72.26),(944.0,3.84,955.5,27.26),(825.5,57.88,846.5,68.55),(905.5,57.88,926.5,68.55)]
+U=unary_union([box(*u) for u in units])
+env=box(795.5,-11.45,955.5,87.55)
+addW=[box(819.01,75.0,825.4,87.3),    # A (as drawn) porch east of 8B-1
+      box(819.01,-11.45,826.2,0.1),   # B (as drawn) porch east of 8B-2
+      box(820.8,43.7,825.5,52.7),     # E rectangle east of spine at Tree B
+      box(820.5,36.8,829.0,38.7)]     # F join the two elevator bridges
+addE=[box(924.1,74.2,931.99,87.55),   # C (as drawn) porch west of 8B-3
+      box(925.9,-11.45,931.99,-1.6),  # D (as drawn) porch west of 8B-4
+      box(931.9,47.4,935.16,56.2)]    # H landing to P-11
+subW=box(809.0,44.6,815.84,52.8)      # G remove west half of Tree B ring
+w2=unary_union([w]+addW).difference(subW).difference(U).intersection(env).buffer(0.01).buffer(-0.01)
+e2=unary_union([e]+addE).difference(U).intersection(env).buffer(0.01).buffer(-0.01)
+pickle.dump(w2,open(D+'deck_f5_w_v11.pkl','wb')); pickle.dump(e2,open(D+'deck_f5_e_v11.pkl','wb'))
+print('W',round(w.area),'->',round(w2.area),w2.geom_type,'E',round(e.area),'->',round(e2.area),e2.geom_type)

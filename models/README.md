@@ -15,6 +15,8 @@ Download from the repo's **Releases** page, release `models-2026-11-30`.
 ## In the repo
 | File | What it is |
 |---|---|
+| `models/Hostel_Whole_Building_v9.3dm` | **Newest whole-building model** (no site). The final floor plans are cut from it |
+| `05_units/unit_print_models_v11/Unit_Types_Print_1-8in_v11.3dm` | 1/8" 3D-print lineup of the 6 unit types (hollow, 1/8" walls), with STLs and a glass cut list |
 | `05_units/8-bed_dorm/model/8Bed_Dorm_v3.3dm` | 8-bed dorm, standalone (v3; the settled v25 isn't modeled yet) |
 | `05_units/8-bed_dorm/model/Bathroom_8Bed_v3.3dm` | 8-bed shared bathroom study, ADA where it fits |
 | `05_units/ada_private_room/model/ADA_Room_D2_Oak_Blue_v6.3dm` | ADA private room, D2 Oak + Blue, standalone |
