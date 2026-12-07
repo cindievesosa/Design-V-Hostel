@@ -9,6 +9,6 @@ Plans of every floor (cut 4 ft above the floor, 1" = 10'): [`04_floor_plans/base
 | F3 | +24' | Private rooms incl. the 2 ADA rooms at the south end, bridges |
 | F4 | +36' | **Done.** 7 four-beds, 2 six-beds, 4 privates, 2 shower rooms. Sheet + plan v14 in [`04_floor_plans/F4_fourth_floor`](../04_floor_plans/F4_fourth_floor) |
 | F5 | +48' | **Settled.** 4 eight-beds at the corners, 6 privates, 2 six-beds, 2 shower rooms. Sheet v37 in [`04_floor_plans/F5_top_floor`](../04_floor_plans/F5_top_floor) |
-| Roofs | +60' | White solar panels on top-floor roofs; flower roofs on 48 ft roofs beside the bridges |
+| Roofs | +60' | Solar panels tilted 35° south on the top units; sedum roofs on the lower units (not drawn unless asked) |
 
 Orientation: in the Rhino model, true north is +x, and Manhattan (west) is +y. Earlier massing drawings were rotated 180° when the hostel was placed on the site, so plan north on those older drawings is flipped.
