@@ -1,0 +1,48 @@
+<!doctype html><html><body style="margin:0;background:#ffffff"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const Q=new URLSearchParams(location.search); const W=+Q.get('w'),H=+Q.get('h');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true}); R.setSize(W,H); R.outputColorSpace=THREE.SRGBColorSpace; R.setClearColor(0xffffff,0); document.body.appendChild(R.domElement);
+R.localClippingEnabled=true;
+const S=new THREE.Scene(); const dir=Q.get('d');
+const cam=JSON.parse(Q.get('cam')); // {p:[x,y,z], t:[x,y,z], fov, n:[nx,ny,nz], c}
+const clip=[new THREE.Plane(new THREE.Vector3(...cam.n),cam.c)];
+const fog=+Q.get('fog')||0; if(fog) S.fog=new THREE.Fog('#ffffff',cam.near0||fog*0.45,fog);
+const EK=+(Q.get('edges')||0.5);
+const G=await (await fetch(dir+'/groups.json')).json();
+for(const g of G){
+ const v=new Float32Array(await (await fetch(`${dir}/${g.name}_v.bin`)).arrayBuffer()); const f=new Uint32Array(await (await fetch(`${dir}/${g.name}_f.bin`)).arrayBuffer());
+ const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(v,3)); geo.setIndex(new THREE.BufferAttribute(f,1)); geo.computeVertexNormals();
+ const tree=g.kind==='canopy';
+ let map=null; let geoU=geo;
+ if(g.kind==='beam'||g.kind==='column'){ // speckle grain like the plan beams/columns (#B5A386 / #F3EEE6 dots)
+   geoU=geo.toNonIndexed(); const p=geoU.attributes.position.array, uv=new Float32Array(p.length/3*2);
+   for(let i=0;i<p.length;i+=9){ const ax=p[i+3]-p[i],ay=p[i+4]-p[i+1],az=p[i+5]-p[i+2],bx=p[i+6]-p[i],by=p[i+7]-p[i+1],bz=p[i+8]-p[i+2];
+     const nx=Math.abs(ay*bz-az*by), ny=Math.abs(az*bx-ax*bz), nz=Math.abs(ax*by-ay*bx);
+     for(let k=0;k<3;k++){ const x=p[i+3*k],y=p[i+3*k+1],z=p[i+3*k+2]; const a=nz>=Math.max(nx,ny)?[x,y]:(nx>ny?[y,z]:[x,z]); uv[(i/3+k)*2]=a[0]/2.5; uv[(i/3+k)*2+1]=a[1]/2.5; } }
+   geoU.setAttribute('uv',new THREE.BufferAttribute(uv,2)); geoU.computeVertexNormals();
+   const cv=document.createElement('canvas'); cv.width=cv.height=34; const cx=cv.getContext("2d"); cx.fillStyle=g.color; cx.fillRect(0,0,34,34);
+   let sd=7; const rnd=()=>{sd=(sd*16807)%2147483647; return sd/2147483647;};
+   for(let n=0;n<90;n++){ cx.fillStyle=rnd()<0.55?"#B5A386":"#F3EEE6"; cx.globalAlpha=0.7+0.3*rnd(); cx.fillRect(Math.floor(rnd()*34),Math.floor(rnd()*34),1,1);} cx.globalAlpha=1;
+   map=new THREE.CanvasTexture(cv); map.wrapS=map.wrapT=THREE.RepeatWrapping; map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=1; map.minFilter=THREE.NearestFilter; map.magFilter=THREE.NearestFilter; map.generateMipmaps=false; }
+ else if(g.kind==='skin'){ // corrugated panels: vertical ribs in the unit colour over off-white, ~0.6 ft pitch (world uv)
+   geoU=geo.toNonIndexed(); const p=geoU.attributes.position.array, uv=new Float32Array(p.length/3*2);
+   for(let i=0;i<p.length;i+=9){ const ax=p[i+3]-p[i],ay=p[i+4]-p[i+1],az=p[i+5]-p[i+2],bx=p[i+6]-p[i],by=p[i+7]-p[i+1],bz=p[i+8]-p[i+2];
+     const nx=Math.abs(ay*bz-az*by), ny=Math.abs(az*bx-ax*bz);
+     for(let k=0;k<3;k++){ const x=p[i+3*k],y=p[i+3*k+1],z=p[i+3*k+2]; uv[(i/3+k)*2]=(nx>ny?y:x)/0.6; uv[(i/3+k)*2+1]=z; } }
+   geoU.setAttribute('uv',new THREE.BufferAttribute(uv,2)); geoU.computeVertexNormals();
+   const cv=document.createElement('canvas'); cv.width=64; cv.height=4; const cx=cv.getContext('2d');
+   const c0=new THREE.Color('#F7F7F4'), c1=new THREE.Color(g.color);
+   for(let x=0;x<64;x++){ const t=0.5-0.5*Math.cos(2*Math.PI*x/64); const c=c0.clone().lerp(c1,0.25+0.75*t); cx.fillStyle='#'+c.getHexString(); cx.fillRect(x,0,1,4);}
+   map=new THREE.CanvasTexture(cv); map.wrapS=map.wrapT=THREE.RepeatWrapping; map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=8; }
+ const cp=g.clip?clip:[];
+ const m=new THREE.MeshLambertMaterial({map:map,color:new THREE.Color(map?'#ffffff':g.color),side:THREE.DoubleSide,transparent:g.op<1,opacity:g.op,depthWrite:g.op>=1,clippingPlanes:cp,flatShading:!tree,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ const mesh=new THREE.Mesh(geoU,m); if(g.op<1) mesh.renderOrder=2; S.add(mesh);
+ if(['ruin','beam','column','deck','pv','stair','canopy','trunk'].includes(g.kind)){
+  const ls=new THREE.LineSegments(new THREE.EdgesGeometry(geo,tree?50:28),new THREE.LineBasicMaterial({color:tree?'#7A8F6B':(g.kind==='ruin'?'#8B9097':'#4E5661'),transparent:true,opacity:(tree?0.35:(g.kind==='ruin'?0.45:0.6))*EK,clippingPlanes:cp})); ls.renderOrder=3; S.add(ls);}
+}
+S.add(new THREE.HemisphereLight(0xffffff,0xeef0f3,1.75)); const d1=new THREE.DirectionalLight(0xffffff,1.25); d1.position.set(...(cam.sun||[-120,160,220])); S.add(d1); const d2=new THREE.DirectionalLight(0xeef4ff,0.4); d2.position.set(150,-80,60); S.add(d2);
+const C=new THREE.PerspectiveCamera(cam.fov,W/H,1,3000); C.up.set(0,0,1);
+C.position.set(...cam.p); C.lookAt(...cam.t); if(cam.sy) C.setViewOffset(W,H,0,cam.sy,W,H);
+R.render(S,C); window.DONE=1;
+</script></body></html>

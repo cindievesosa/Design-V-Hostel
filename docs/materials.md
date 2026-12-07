@@ -6,7 +6,7 @@
 
 | Unit | Colour | Hex |
 |---|---|---|
-| Private rooms | Chalk | #EEE9DF |
+| Private rooms + ADA | Chalk | #E9E2D5 (no purple on any unit, 7 Dec) |
 | 4-bed | Slate blue | #8E9DA7 |
 | 6-bed | Olive | #969B76 |
 | 8-bed | Soft pink | #D8BDB7 |

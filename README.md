@@ -20,7 +20,7 @@ A hostel built inside and above the ruin of the Smallpox Hospital at the south t
 | [`01_project/`](01_project) | Midterm presentation and assignment PDFs, program matrix, bubble diagrams, unit size study |
 | [`02_site/`](02_site) | Site renders, site plans, existing trees plan |
 | [`03_massing_and_structure/`](03_massing_and_structure) | Massing diagram, exploded axons, sections A and B, tree-units study |
-| [`04_floor_plans/`](04_floor_plans) | **Final F1 to F5 plans (`final_plans_v70/`)**, F1 to F5 base plans, the finished 4th floor, the settled top floor, midterm F1 to F3 plans |
+| [`04_floor_plans/`](04_floor_plans) | **Final F1 to F5 plans (`final_plans_v78/`, latest; v70 kept)**, F1 to F5 base plans, the finished 4th floor, the settled top floor, midterm F1 to F3 plans |
 | [`05_units/`](05_units) | Every unit type: 8-bed, 6-bed, 4-bed, private, ADA private, shower rooms (plans, renders, Rhino files) |
 | [`06_facades_and_materials/`](06_facades_and_materials) | Corrugated tinted polycarbonate skin, unit colour palette, window boxes, roofs |
 | [`07_substructure_bridges/`](07_substructure_bridges) | Bridge plans for F2 to F5 and stacked axons |
@@ -28,7 +28,9 @@ A hostel built inside and above the ruin of the Smallpox Hospital at the south t
 | [`09_physical_site_model/`](09_physical_site_model) | 1/16" laser cut + 3D printed site model of Roosevelt Island |
 | [`10_precedents/`](10_precedents) | Scaffold building precedents and whole-building image precedents |
 | [`11_render_style_guide/`](11_render_style_guide) | The pastel collage "Indoor Garden" render style, with scripts |
-| [`12_final_presentation/`](12_final_presentation) | **Final review deck (11x17 .pptx + PDF)**, presentation renders, colour palette |
+| [`12_final_presentation/`](12_final_presentation) | **Final review deck v47 (11x17 .pptx + PDF)**, presentation renders, colour palette |
+| [`13_perspective_sections/`](13_perspective_sections) | Perspective long section A, cut key, cut editor, scripts |
+| [`14_furniture/`](14_furniture) | Furniture taxonomy (every piece counted and coded) and the furniture layout editor |
 | [`models/`](models) | Site model v12, whole-building model v9, and an index of every Rhino file |
 | [`docs/`](docs) | Project notes: program, floors, units, materials, decisions |
 

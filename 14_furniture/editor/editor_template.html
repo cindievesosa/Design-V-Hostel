@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design V Hostel · Furniture Layout Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{--ink:#1F2328;--mid:#5E6973;--line:#DAD6CF;--soft:#F7F7F4;--acc:#52796F;--sel:#C06A5C;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font:13px/1.35 Montserrat,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+  #app{display:grid;grid-template-columns:1fr 330px;grid-template-rows:48px 1fr;height:100vh}
+  header{grid-column:1/3;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+  header h1{font-size:14px;font-weight:600;margin:0 14px 0 0;white-space:nowrap}
+  .tabs{display:flex;gap:4px}
+  button,select{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:var(--mid)}
+  button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sp{flex:1}
+  #stage{position:relative;overflow:hidden;background:#fff;cursor:grab}
+  #stage.panning{cursor:grabbing}
+  svg{display:block;width:100%;height:100%;user-select:none}
+  .piece{cursor:move}
+  .piece .hit{fill:transparent;stroke:none}
+  .piece:hover .hit{fill:rgba(82,121,111,.08)}
+  .piece.sel .hit{fill:rgba(192,106,92,.10);stroke:var(--sel);stroke-dasharray:.4 .25}
+  .lbl{font-size:.75px;fill:var(--acc);pointer-events:none;font-weight:600}
+  aside{border-left:1px solid var(--line);overflow:auto;padding:12px;background:#fff}
+  aside h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);margin:16px 0 6px}
+  aside h2:first-child{margin-top:0}
+  .card{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--soft)}
+  .row{display:flex;gap:6px;align-items:center;margin:4px 0}
+  .row label{width:58px;color:var(--mid)}
+  .row input{flex:1;min-width:0;font:inherit;border:1px solid var(--line);border-radius:5px;padding:4px 6px}
+  .muted{color:var(--mid)}
+  .cat{margin:6px 0}
+  .cat>summary{cursor:pointer;font-weight:600;padding:3px 0}
+  .item{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer}
+  .item:hover{background:var(--soft)}
+  .item svg{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:4px;background:#fff}
+  .item .n{margin-left:auto;color:var(--mid);font-variant-numeric:tabular-nums}
+  #search{width:100%;font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+  .keys{font-size:12px;color:var(--mid)}
+  .keys b{color:var(--ink);font-weight:600}
+  #toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 12px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Design V Hostel · Furniture Layout</h1>
+    <div class="tabs" id="tabs"></div>
+    <span class="sp"></span>
+    <button id="undo" title="Ctrl+Z">Undo</button>
+    <button id="redo" title="Ctrl+Y">Redo</button>
+    <select id="snap" title="Snap grid">
+      <option value="0">No snap</option><option value="0.0833">Snap 1"</option><option value="0.25" selected>Snap 3"</option><option value="0.5">Snap 6"</option><option value="1">Snap 1'</option>
+    </select>
+    <button id="labels">Labels</button>
+    <button id="export">Export layout</button>
+    <button id="import">Import</button>
+    <button id="svgout">Save floor SVG</button>
+    <button id="reset" title="Back to the plan as drawn">Reset floor</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </header>
+  <div id="stage"><svg id="svg"></svg><div id="toast"></div></div>
+  <aside>
+    <h2>Selected</h2>
+    <div class="card" id="selbox"><span class="muted">Click a piece of furniture. Shift-click to pick more than one.</span></div>
+    <h2>Add furniture</h2>
+    <input id="search" placeholder="Search types (bed, chair, sink...)">
+    <div id="lib"></div>
+    <h2>Keys</h2>
+    <div class="keys">
+      <b>Drag</b> move · <b>R</b> / <b>Shift+R</b> rotate 90° · <b>E</b> / <b>Q</b> rotate 15° · <b>F</b> mirror ·
+      <b>Arrows</b> nudge 1" (Shift 6") · <b>Ctrl+D</b> duplicate · <b>Delete</b> remove · <b>Esc</b> deselect ·
+      <b>Wheel</b> zoom · <b>Drag empty space</b> pan · <b>0</b> fit plan
+    </div>
+  </aside>
+</div>
+<script>
+const DATA=/*__DATA__*/null;
+const FLOORS=Object.keys(DATA.floors);
+const SRC={};                                  // source pieces by id (shapes)
+for(const F of FLOORS) for(const p of DATA.floors[F].pieces) SRC[p.id]=p;
+const KEY='dv-furniture-layout-v1';
+let state=load()||fresh();
+let floor='F1', sel=new Set(), hist=[], fut=[], showLabels=false;
+function fresh(){const s={};for(const F of FLOORS)s[F]=DATA.floors[F].pieces.map(p=>({id:p.id,src:p.id,type:p.type,cat:p.cat,zone:p.zone,unit:p.unit,cx:p.cx,cy:p.cy,rot:0,flip:0}));return s}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.F1?s:null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function snapshot(){hist.push(JSON.stringify(state[floor]));if(hist.length>200)hist.shift();fut=[]}
+const svg=document.getElementById('svg'), NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let vb={x:0,y:0,w:100,h:100};
+function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function fit(){const m=DATA.floors[floor].map;const r=svg.getBoundingClientRect();const k=Math.max(m.W/r.width,m.H/r.height);vb={w:r.width*k,h:r.height*k,x:(m.W-r.width*k)/2,y:(m.H-r.height*k)/2};setVB()}
+function pathD(xy,codes,closed){
+  let d='',i=0;
+  if(!codes){xy.forEach((v,k)=>d+=(k?'L':'M')+v[0]+' '+v[1]);return d+(closed?'Z':'')}
+  while(i<xy.length){const c=codes[i];
+    if(c===1){d+='M'+xy[i][0]+' '+xy[i][1];i++}
+    else if(c===2){d+='L'+xy[i][0]+' '+xy[i][1];i++}
+    else if(c===3){d+='Q'+xy[i][0]+' '+xy[i][1]+' '+xy[i+1][0]+' '+xy[i+1][1];i+=2}
+    else if(c===4){d+='C'+xy[i][0]+' '+xy[i][1]+' '+xy[i+1][0]+' '+xy[i+1][1]+' '+xy[i+2][0]+' '+xy[i+2][1];i+=3}
+    else {d+='Z';i++}}
+  return d}
+function dash(ls,lw,ftpt){
+  if(!ls||ls==='-'||ls==='solid'||ls==='None')return null;
+  const nums=(ls.match(/[\d.]+/g)||[]).map(Number);
+  let pat=ls==='--'||ls==='dashed'?[3.7,1.6]:ls===':'||ls==='dotted'?[1,1.65]:ls==='-.'?[6.4,1.6,1,1.6]:nums.slice(1);
+  if(!pat.length)return null;return pat.map(v=>v*lw*ftpt).join(' ')}
+function drawShape(g,src,ftpt){
+  for(const [xy,codes,fc,ec,lw,ls,closed] of src.prims){
+    const a={d:pathD(xy,codes,closed),fill:closed?fc:'none',stroke:ec,'stroke-width':Math.max(lw,0.2)*ftpt,'stroke-linejoin':'miter'};
+    const da=dash(ls,lw,ftpt); if(da)a['stroke-dasharray']=da;
+    el('path',a,g)}}
+let root,layer;
+function render(){
+  svg.innerHTML='';const F=DATA.floors[floor],m=F.map;
+  el('image',{href:F.bg,x:0,y:0,width:m.W,height:m.H},svg);
+  root=el('g',{transform:`matrix(${m.sx},0,0,${m.sy},${m.ox},${m.oy})`},svg);
+  const ftpt=DATA.ptpx/m.sx;
+  layer=el('g',{},root);
+  for(const it of state[floor]){
+    const s=SRC[it.src];if(!s)continue;
+    const g=el('g',{class:'piece'+(sel.has(it.id)?' sel':''),'data-id':it.id,transform:tf(it)},layer);
+    el('rect',{class:'hit',x:-s.w/2-.15,y:-s.h/2-.15,width:s.w+.3,height:s.h+.3,'stroke-width':.06},g);
+    drawShape(g,s,ftpt);
+    if(showLabels){const t=el('text',{class:'lbl',x:-s.w/2,y:0,transform:'scale(1,-1)'},g);t.textContent=it.type}
+  }
+  renderSel();renderLib();
+}
+function tf(it){return `translate(${it.cx},${it.cy}) rotate(${it.rot}) scale(${it.flip?-1:1},1)`}
+function update(it){const g=layer.querySelector(`[data-id="${it.id}"]`);if(g)g.setAttribute('transform',tf(it))}
+function toPlan(evt){const p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;return p.matrixTransform(root.getScreenCTM().inverse())}
+function find(id){return state[floor].find(i=>i.id===id)}
+const snapv=()=>+document.getElementById('snap').value;
+const sn=v=>{const s=snapv();return s?Math.round(v/s)*s:v};
+// ---- interaction
+let drag=null,pan=null;
+svg.addEventListener('pointerdown',e=>{
+  const g=e.target.closest('.piece');
+  if(g&&e.button===0){
+    const id=g.dataset.id;
+    if(e.shiftKey){sel.has(id)?sel.delete(id):sel.add(id)}else if(!sel.has(id)){sel=new Set([id])}
+    const p=toPlan(e);snapshot();
+    drag={p0:p,items:[...sel].map(i=>{const it=find(i);return {it,cx:it.cx,cy:it.cy}}),moved:false};
+    svg.setPointerCapture(e.pointerId);refreshSel();return}
+  pan={x:e.clientX,y:e.clientY,vb:{...vb},moved:false};document.getElementById('stage').classList.add('panning');svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{
+  if(drag){const p=toPlan(e);const dx=p.x-drag.p0.x,dy=p.y-drag.p0.y;drag.moved=true;
+    for(const d of drag.items){d.it.cx=sn(d.cx+dx);d.it.cy=sn(d.cy+dy);update(d.it)}renderSel();return}
+  if(pan){const r=svg.getBoundingClientRect(),k=vb.w/r.width;vb.x=pan.vb.x-(e.clientX-pan.x)*k;vb.y=pan.vb.y-(e.clientY-pan.y)*k;pan.moved=true;setVB()}});
+svg.addEventListener('pointerup',e=>{
+  if(drag){if(!drag.moved)hist.pop();else save();drag=null}
+  if(pan){if(!pan.moved){sel.clear();refreshSel()}pan=null;document.getElementById('stage').classList.remove('panning')}});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();const k=Math.exp(e.deltaY*0.0015);
+  const mx=vb.x+(e.clientX-r.left)/r.width*vb.w,my=vb.y+(e.clientY-r.top)/r.height*vb.h;
+  vb.w*=k;vb.h*=k;vb.x=mx-(e.clientX-r.left)/r.width*vb.w;vb.y=my-(e.clientY-r.top)/r.height*vb.h;setVB()},{passive:false});
+function refreshSel(){layer.querySelectorAll('.piece').forEach(g=>g.classList.toggle('sel',sel.has(g.dataset.id)));renderSel()}
+function act(fn){if(!sel.size)return;snapshot();for(const id of sel){const it=find(id);if(it)fn(it)}save();for(const id of sel){const it=find(id);if(it)update(it)}renderSel()}
+const rotate=a=>act(it=>{it.rot=((it.rot+a)%360+360)%360});
+function remove(){if(!sel.size)return;snapshot();state[floor]=state[floor].filter(i=>!sel.has(i.id));sel.clear();save();render();toast('Removed')}
+let nNew=0;
+function newId(){let k;do{k=`${floor}-N${String(++nNew).padStart(3,'0')}`}while(state[floor].some(i=>i.id===k));return k}
+function duplicate(){if(!sel.size)return;snapshot();const ns=new Set();for(const id of sel){const it=find(id);const c={...it,id:newId(),cx:it.cx+1,cy:it.cy-1};state[floor].push(c);ns.add(c.id)}sel=ns;save();render()}
+function addType(type){
+  // representative = first source piece of that type (this floor first)
+  const all=FLOORS.flatMap(F=>DATA.floors[F].pieces);const s=DATA.floors[floor].pieces.find(p=>p.type===type)||all.find(p=>p.type===type);
+  const ex=state[floor].find(i=>i.type===type);
+  const r=svg.getBoundingClientRect(),m=DATA.floors[floor].map;
+  const cx=(vb.x+vb.w/2-m.ox)/m.sx,cy=(vb.y+vb.h/2-m.oy)/m.sy;
+  snapshot();const it={id:newId(),src:ex?ex.src:s.id,type,cat:(ex||s).cat,zone:'',unit:'',cx:sn(cx),cy:sn(cy),rot:0,flip:0};
+  state[floor].push(it);sel=new Set([it.id]);save();render();toast('Added '+type+' at the centre of the view')}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo();return}
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='y'){e.preventDefault();redo();return}
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='d'){e.preventDefault();duplicate();return}
+  if(k==='Delete'||k==='Backspace'){e.preventDefault();remove();return}
+  if(k==='r'||k==='R'){rotate(e.shiftKey?-90:90);return}
+  if(k==='e'||k==='E'){rotate(15);return}
+  if(k==='q'||k==='Q'){rotate(-15);return}
+  if(k==='f'||k==='F'){act(it=>it.flip=it.flip?0:1);return}
+  if(k==='Escape'){sel.clear();refreshSel();return}
+  if(k==='0'){fit();return}
+  const st=e.shiftKey?0.5:1/12;
+  const mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,st],ArrowDown:[0,-st]}[k];
+  if(mv){e.preventDefault();act(it=>{it.cx+=mv[0];it.cy+=mv[1]})}});
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(state[floor]));state[floor]=JSON.parse(hist.pop());save();render()}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(state[floor]));state[floor]=JSON.parse(fut.pop());save();render()}
+const fi=v=>{const t=Math.round(Math.abs(v)*12);return `${Math.floor(t/12)}'-${t%12}"`};
+function renderSel(){
+  const b=document.getElementById('selbox');
+  if(!sel.size){b.innerHTML='<span class="muted">Click a piece of furniture. Shift-click to pick more than one.</span>';return}
+  if(sel.size>1){b.innerHTML=`<b>${sel.size} pieces</b><div class="row" style="margin-top:8px"><button onclick="rotate(90)">Rotate 90°</button><button onclick="duplicate()">Duplicate</button><button onclick="remove()">Remove</button></div>`;return}
+  const it=find([...sel][0]);if(!it)return;const s=SRC[it.src];
+  b.innerHTML=`<div style="font-weight:600;font-size:14px;margin-bottom:6px">${it.type}</div>
+   <div class="muted">${s.code?s.code+' · ':''}${it.cat}${it.zone?' · '+it.zone:''}${it.unit?' · unit '+it.unit:''}</div>
+   <div class="muted">Size ${fi(s.w)} × ${fi(s.h)} · id ${it.id}</div>
+   <div class="row" style="margin-top:8px"><label>Type</label><input id="tname" value="${it.type.replace(/"/g,'&quot;')}"></div>
+   <div class="row"><label></label><button id="ren1">Rename this</button><button id="renall">Rename all like it</button></div>
+   <div class="row"><label>X (ft)</label><input id="ix" type="number" step="0.25" value="${it.cx.toFixed(2)}"><label style="width:auto">Y</label><input id="iy" type="number" step="0.25" value="${it.cy.toFixed(2)}"></div>
+   <div class="row"><label>Rotate</label><input id="ir" type="number" step="15" value="${it.rot}"></div>
+   <div class="row" style="margin-top:6px"><button onclick="rotate(90)">⟲ 90°</button><button onclick="act(i=>i.flip=i.flip?0:1)">Mirror</button><button onclick="duplicate()">Duplicate</button><button onclick="remove()">Remove</button></div>`;
+  const set=(f)=>{snapshot();f();save();update(it)};
+  document.getElementById('ix').onchange=e=>set(()=>it.cx=+e.target.value);
+  document.getElementById('iy').onchange=e=>set(()=>it.cy=+e.target.value);
+  document.getElementById('ir').onchange=e=>set(()=>it.rot=+e.target.value);
+  document.getElementById('ren1').onclick=()=>{snapshot();it.type=document.getElementById('tname').value.trim()||it.type;save();render()};
+  document.getElementById('renall').onclick=()=>{const old=it.type,nw=document.getElementById('tname').value.trim();if(!nw)return;snapshot();for(const F of FLOORS)for(const i of state[F])if(i.type===old)i.type=nw;save();render();toast('Renamed every '+old)};
+}
+function thumb(s){const pad=.3,w=s.w+pad*2,h=s.h+pad*2,k=Math.max(w,h);
+  const t=document.createElementNS(NS,'svg');t.setAttribute('viewBox',`${-k/2} ${-k/2} ${k} ${k}`);
+  const g=el('g',{transform:'scale(1,-1)'},t);drawShape(g,s,DATA.ptpx/DATA.floors[floor].map.sx*1.6);return t}
+function renderLib(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const byType={};
+  for(const F of FLOORS)for(const it of state[F]){const k=it.type;(byType[k]=byType[k]||{cat:it.cat,n:0,here:0,src:it.src}).n++;if(F===floor)byType[k].here++}
+  const cats={};for(const [t,v] of Object.entries(byType)){if(q&&!t.toLowerCase().includes(q)&&!v.cat.toLowerCase().includes(q))continue;(cats[v.cat]=cats[v.cat]||[]).push([t,v])}
+  const lib=document.getElementById('lib');lib.innerHTML='';
+  for(const c of Object.keys(cats).sort()){
+    const d=document.createElement('details');d.className='cat';d.open=!!q;
+    const tot=cats[c].reduce((a,[,v])=>a+v.n,0);
+    d.innerHTML=`<summary>${c} <span class="muted">(${tot})</span></summary>`;
+    for(const [t,v] of cats[c].sort()){
+      const r=document.createElement('div');r.className='item';r.title='Click to add one to this floor';
+      r.appendChild(thumb(SRC[v.src]));const sp=document.createElement('span');sp.textContent=t;r.appendChild(sp);
+      const n=document.createElement('span');n.className='n';n.textContent=`${v.here} here · ${v.n}`;r.appendChild(n);
+      r.onclick=()=>addType(t);d.appendChild(r)}
+    lib.appendChild(d)}}
+document.getElementById('search').oninput=renderLib;
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1600)}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.getElementById('export').onclick=()=>{
+  const out={format:'dv-furniture-layout',version:1,based_on:'Floor plans v76',saved:new Date().toISOString(),floors:{}};
+  for(const F of FLOORS)out.floors[F]=state[F].map(i=>({id:i.id,src:i.src,code:(SRC[i.src]||{}).code||'',type:i.type,cat:i.cat,zone:i.zone,unit:i.unit,cx:+i.cx.toFixed(3),cy:+i.cy.toFixed(3),rot:i.rot,flip:i.flip}));
+  download('DV_Furniture_Layout.json',JSON.stringify(out,null,1),'application/json');toast('Layout saved as DV_Furniture_Layout.json')};
+document.getElementById('import').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!j.floors)return toast('Not a layout file');
+  for(const F of FLOORS)if(j.floors[F])state[F]=j.floors[F].filter(i=>SRC[i.src]);save();sel.clear();render();toast('Layout loaded')})};
+document.getElementById('reset').onclick=()=>{if(!confirm('Put '+floor+' back to the plan as drawn? Your changes on this floor are lost (other floors are kept).'))return;snapshot();state[floor]=fresh()[floor];sel.clear();save();render()};
+document.getElementById('labels').onclick=e=>{showLabels=!showLabels;e.target.classList.toggle('on',showLabels);render()};
+document.getElementById('undo').onclick=undo;document.getElementById('redo').onclick=redo;
+document.getElementById('svgout').onclick=()=>{const s=svg.cloneNode(true);const m=DATA.floors[floor].map;s.setAttribute('viewBox',`0 0 ${m.W} ${m.H}`);s.setAttribute('xmlns',NS);s.querySelectorAll('.hit').forEach(r=>r.remove());
+  download(`Floor_${floor[1]}_Furniture_Layout.svg`,new XMLSerializer().serializeToString(s),'image/svg+xml')};
+const tabs=document.getElementById('tabs');
+for(const F of FLOORS){const b=document.createElement('button');b.textContent='Floor '+F[1];b.onclick=()=>{floor=F;sel.clear();hist=[];fut=[];[...tabs.children].forEach(c=>c.classList.toggle('on',c===b));render();fit()};if(F===floor)b.classList.add('on');tabs.appendChild(b)}
+window.addEventListener('resize',fit);
+render();fit();
+</script>
+</body>
+</html>

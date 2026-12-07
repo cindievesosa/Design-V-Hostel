@@ -1,0 +1,540 @@
+Piece id,Code,Type,Category,Floor,Room / unit,Unit type,X (ft),Y (ft),W (ft),D (ft)
+F1-018,BTH-08,Stall partition / grab bar,Bath fixtures,F1,BATHS 104/105,,821.23,72.45,2.05,0.4
+F1-019,BTH-08,Stall partition / grab bar,Bath fixtures,F1,BATHS 104/105,,821.23,80.1,2.05,0.6
+F1-020,SEA-02,Bar stool,Seating,F1,CAFE KITCHEN 103,,819.8,5.71,1.3,1.22
+F1-021,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,896.0,37.45,1.5,1.3
+F1-022,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,896.0,42.55,1.5,1.3
+F1-023,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,898.5,37.45,1.5,1.3
+F1-024,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,898.5,42.55,1.5,1.3
+F1-025,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,901.0,37.45,1.5,1.3
+F1-026,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,901.0,42.55,1.5,1.3
+F1-027,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,933.3,77.6,1.4,1.4
+F1-028,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,937.3,77.6,1.4,1.4
+F1-029,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,939.3,77.6,1.4,1.4
+F1-030,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,943.3,77.6,1.4,1.4
+F1-031,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,953.9,73.45,1.4,1.4
+F1-032,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,953.9,77.45,1.4,1.4
+F1-033,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,953.9,81.25,1.4,1.4
+F1-034,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,933.3,73.0,1.4,1.4
+F1-035,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,937.3,73.0,1.4,1.4
+F1-036,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,939.3,73.0,1.4,1.4
+F1-037,SEA-04,Chair / cushion seat,Seating,F1,LIBRARY 110,,943.3,73.0,1.4,1.4
+F1-038,SEA-10,Office chair,Seating,F1,OFFICE 106,,848.15,34.55,1.5,1.5
+F1-039,SEA-10,Office chair,Seating,F1,OFFICE 106,,852.85,34.55,1.5,1.5
+F1-040,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,894.45,34.55,1.5,1.5
+F1-041,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,900.45,34.55,1.5,1.5
+F1-042,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,894.45,46.75,1.5,1.5
+F1-043,SEA-10,Office chair,Seating,F1,ADMIN SUITE 107,,900.45,46.75,1.5,1.5
+F1-044,BTH-12,WC (toilet),Bath fixtures,F1,BATHS 104/105,,823.88,73.05,1.84,1.3
+F1-045,BTH-12,WC (toilet),Bath fixtures,F1,BATHS 104/105,,823.88,75.85,1.84,1.3
+F1-046,BTH-12,WC (toilet),Bath fixtures,F1,BATHS 104/105,,823.88,80.65,1.84,1.3
+F1-047,BTH-12,WC (toilet),Bath fixtures,F1,BATHS 104/105,,823.88,83.85,1.84,1.3
+F1-048,PLT-01,Planting (mound),Planting,F1,CAFE 102,,797.18,59.32,1.72,1.72
+F1-049,BTH-08,Stall partition / grab bar,Bath fixtures,F1,BATHS 104/105,,822.5,85.83,4.6,0.65
+F1-050,BTH-08,Stall partition / grab bar,Bath fixtures,F1,BATHS 104/105,,822.5,77.83,4.6,0.65
+F1-051,PLT-01,Planting (mound),Planting,F1,CAFE 102,,797.18,71.22,1.82,1.82
+F1-052,PLT-01,Planting (mound),Planting,F1,CAFE 102,,797.18,46.82,1.82,1.82
+F1-053,OTH-02,Office item,Other,F1,ADMIN SUITE 107,,892.5,43.0,1.8,2.0
+F1-054,PLT-01,Planting (mound),Planting,F1,CAFE 102,,797.18,23.32,1.96,1.96
+F1-055,STO-06,Storage cabinet / shelf,Storage,F1,OFFICE 106,,854.35,37.05,0.9,5.1
+F1-056,PLT-01,Planting (mound),Planting,F1,CAFE 102,,797.17,33.82,2.17,2.17
+F1-057,PLT-01,Planting (mound),Planting,F1,CAFE 102,,814.81,70.36,2.19,2.15
+F1-058,PLT-01,Planting (mound),Planting,F1,CAFE 102,,813.52,70.43,2.18,2.17
+F1-059,BTH-10,Vanity + basins,Bath fixtures,F1,BATHS 104/105,,822.5,75.08,4.6,1.05
+F1-060,SEA-11,Reading chair,Seating,F1,LIBRARY 110,,953.95,71.6,2.5,2.0
+F1-061,SEA-11,Reading chair,Seating,F1,LIBRARY 110,,953.95,75.6,2.5,2.0
+F1-062,SEA-11,Reading chair,Seating,F1,LIBRARY 110,,953.95,79.4,2.5,2.0
+F1-063,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,819.6,61.45,2.3,2.2
+F1-064,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,800.0,33.05,2.3,2.2
+F1-065,SEA-06,Courtyard lounge chair,Seating,F1,COURTYARD,,810.0,80.95,2.3,2.2
+F1-066,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,820.8,25.95,2.3,2.2
+F1-067,STO-01,Book stack / shelf,Storage,F1,LIBRARY 110,,937.3,85.4,1.6,3.6
+F1-068,STO-01,Book stack / shelf,Storage,F1,LIBRARY 110,,943.4,85.4,1.6,3.6
+F1-069,BTH-10,Vanity + basins,Bath fixtures,F1,BATHS 104/105,,822.5,82.95,4.6,1.3
+F1-070,STO-02,"Bookshelf (low, void edge)",Storage,F1,LIBRARY 110,,952.15,69.2,6.3,1.0
+F1-071,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,814.15,70.38,2.7,2.35
+F1-072,BTH-10,Vanity + basins,Bath fixtures,F1,BATHS 104/105,,818.1,86.0,3.8,1.7
+F1-073,BTH-10,Vanity + basins,Bath fixtures,F1,BATHS 104/105,,818.1,73.1,3.8,1.7
+F1-074,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,952.45,85.6,2.1,3.2
+F1-075,SEA-12,Two-seat bench / sofa,Seating,F1,LIBRARY 110,,954.4,85.33,1.8,3.85
+F1-076,SEA-12,Two-seat bench / sofa,Seating,F1,LIBRARY 110,,950.5,85.33,1.8,3.85
+F1-077,KIT-04,Refrigerator / pantry (tall),Kitchen,F1,CAFE KITCHEN 103,,823.55,-0.2,2.5,2.8
+F1-078,KIT-04,Refrigerator / pantry (tall),Kitchen,F1,CAFE KITCHEN 103,,823.55,2.6,2.5,2.8
+F1-079,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,935.3,73.0,2.2,3.2
+F1-080,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,941.3,73.0,2.2,3.2
+F1-081,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,935.3,77.6,2.2,3.2
+F1-082,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,941.3,77.6,2.2,3.2
+F1-083,TAB-11,Round low table,Tables + desks,F1,CAFE 102,,811.2,63.0,2.7,2.7
+F1-084,TAB-11,Round low table,Tables + desks,F1,CAFE 102,,820.8,23.5,2.7,2.7
+F1-085,TAB-12,Round table,Tables + desks,F1,COURTYARD,,801.6,75.5,2.7,2.7
+F1-086,TAB-12,Round table,Tables + desks,F1,COURTYARD,,810.0,78.5,2.7,2.7
+F1-087,TAB-11,Round low table,Tables + desks,F1,CAFE 102,,801.4,63.5,2.7,2.7
+F1-088,TAB-11,Round low table,Tables + desks,F1,CAFE 102,,800.0,30.6,2.7,2.7
+F1-089,TAB-11,Round low table,Tables + desks,F1,CAFE 102,,819.6,59.0,2.7,2.7
+F1-090,TAB-10,Reception desk (part),Tables + desks,F1,LOBBY 101,,853.75,42.5,2.5,3.0
+F1-091,SEA-12,Two-seat bench / sofa,Seating,F1,LIBRARY 110,,947.7,85.33,2.0,3.85
+F1-092,SEA-12,Two-seat bench / sofa,Seating,F1,LIBRARY 110,,941.6,85.33,2.0,3.85
+F1-093,SEA-12,Two-seat bench / sofa,Seating,F1,LIBRARY 110,,935.5,85.33,2.0,3.85
+F1-094,SEA-12,Two-seat bench / sofa,Seating,F1,LIBRARY 110,,931.0,85.33,2.0,3.85
+F1-095,STO-02,"Bookshelf (low, void edge)",Storage,F1,LIBRARY 110,,948.6,74.9,1.2,6.6
+F1-096,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,933.25,85.6,2.5,3.2
+F1-097,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,939.35,85.6,2.5,3.2
+F1-098,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,945.45,85.6,2.5,3.2
+F1-099,KIT-03,Prep table / counter,Kitchen,F1,CAFE KITCHEN 103,,819.95,-9.7,5.9,1.4
+F1-100,STO-02,"Bookshelf (low, void edge)",Storage,F1,LIBRARY 110,,938.65,69.2,8.3,1.0
+F1-101,SEA-08,Lounge chair,Seating,F1,LIBRARY 110,,930.7,70.4,2.6,3.2
+F1-102,KIT-02,Kitchen equipment,Kitchen,F1,CAFE KITCHEN 103,,819.4,-1.55,2.8,3.2
+F1-103,TAB-09,Office desk (small),Tables + desks,F1,OFFICE 106,,848.15,32.45,3.9,2.4
+F1-104,TAB-09,Office desk (small),Tables + desks,F1,OFFICE 106,,852.85,32.45,3.9,2.4
+F1-105,SEA-05,Courtyard furniture,Seating,F1,COURTYARD,,797.2,82.85,2.0,4.7
+F1-106,SEA-06,Courtyard lounge chair,Seating,F1,COURTYARD,,807.88,77.28,3.05,3.09
+F1-107,SEA-06,Courtyard lounge chair,Seating,F1,COURTYARD,,812.12,77.28,3.05,3.09
+F1-108,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,802.12,29.38,3.05,3.09
+F1-109,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,817.48,57.77,3.05,3.09
+F1-110,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,822.92,22.27,3.05,3.09
+F1-111,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,821.72,57.77,3.06,3.09
+F1-112,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,818.68,22.27,3.06,3.09
+F1-113,STO-06,Storage cabinet / shelf,Storage,F1,ADMIN SUITE 107,,904.35,38.5,0.9,11.0
+F1-114,SEA-06,Courtyard lounge chair,Seating,F1,COURTYARD,,799.87,77.23,3.18,3.18
+F1-115,SEA-06,Courtyard lounge chair,Seating,F1,COURTYARD,,799.87,73.77,3.18,3.18
+F1-116,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,803.13,65.23,3.18,3.18
+F1-117,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,803.13,61.77,3.18,3.18
+F1-118,SEA-06,Courtyard lounge chair,Seating,F1,COURTYARD,,803.33,77.23,3.18,3.18
+F1-119,SEA-06,Courtyard lounge chair,Seating,F1,COURTYARD,,803.33,73.77,3.18,3.18
+F1-120,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,799.67,65.23,3.18,3.18
+F1-121,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,812.93,64.73,3.18,3.18
+F1-122,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,809.47,64.73,3.18,3.18
+F1-123,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,799.67,61.77,3.18,3.18
+F1-124,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,809.47,61.27,3.18,3.18
+F1-125,SEA-09,Low lounge chair,Seating,F1,CAFE 102,,812.93,61.27,3.18,3.18
+F1-126,TAB-10,Reception desk (part),Tables + desks,F1,LOBBY 101,,853.75,46.08,2.5,4.15
+F1-127,STO-02,"Bookshelf (low, void edge)",Storage,F1,LIBRARY 110,,930.2,77.0,1.2,8.8
+F1-128,PLA-01,Low planter,Planters,F1,CAFE 102,,797.2,69.25,2.0,5.5
+F1-129,TAB-08,Office desk,Tables + desks,F1,ADMIN SUITE 107,,894.5,48.75,5.0,2.2
+F1-130,TAB-08,Office desk,Tables + desks,F1,ADMIN SUITE 107,,900.5,48.75,5.0,2.2
+F1-131,STO-01,Book stack / shelf,Storage,F1,LIBRARY 110,,927.65,70.4,3.5,3.2
+F1-132,KIT-03,Prep table / counter,Kitchen,F1,CAFE KITCHEN 103,,823.67,-6.75,1.55,7.3
+F1-133,TAB-08,Office desk,Tables + desks,F1,ADMIN SUITE 107,,894.5,32.45,5.0,2.4
+F1-134,TAB-08,Office desk,Tables + desks,F1,ADMIN SUITE 107,,900.5,32.45,5.0,2.4
+F1-135,SRV-03,Trash / recycling bin,Service,F1,TRASH 109,,943.5,-8.8,4.0,3.6
+F1-136,KIT-03,Prep table / counter,Kitchen,F1,CAFE KITCHEN 103,,805.0,-3.35,6.0,2.5
+F1-137,KIT-03,Prep table / counter,Kitchen,F1,CAFE KITCHEN 103,,812.5,-3.35,6.0,2.5
+F1-138,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,797.2,56.0,2.0,8.0
+F1-139,TAB-06,Meeting table,Tables + desks,F1,ADMIN SUITE 107,,898.5,40.0,7.0,3.0
+F1-140,TAB-10,Reception desk (part),Tables + desks,F1,LOBBY 101,,850.5,49.4,9.0,2.5
+F1-141,KIT-01,Kitchen counter run (with appliances),Kitchen,F1,CAFE KITCHEN 103,,806.0,5.35,12.0,2.0
+F1-142,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,797.8,26.71,3.21,8.42
+F1-143,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,797.2,40.25,2.0,14.5
+F1-144,SRV-03,Trash / recycling bin,Service,F1,TRASH 109,,951.4,-8.35,6.8,4.5
+F1-145,SRV-03,Trash / recycling bin,Service,F1,TRASH 109,,951.4,-2.85,6.8,4.5
+F1-146,SRV-03,Trash / recycling bin,Service,F1,TRASH 109,,951.4,2.65,6.8,4.5
+F1-147,KIT-01,Kitchen counter run (with appliances),Kitchen,F1,CAFE KITCHEN 103,,797.3,-2.2,2.2,17.1
+F1-148,PLA-03,Wall planter / coffee bar,Planters,F1,CAFE 102,,807.0,8.4,14.2,2.7
+F1-151,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,819.7,46.25,6.8,6.8
+F1-152,KIT-01,Kitchen counter run (with appliances),Kitchen,F1,CAFE KITCHEN 103,,807.2,-9.0,17.6,3.5
+F1-153,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,817.85,46.25,6.3,10.0
+F1-154,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,805.18,54.06,9.2,9.2
+F1-155,PLA-03,Wall planter / coffee bar,Planters,F1,CAFE 102,,807.64,18.02,15.04,8.27
+F1-156,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,807.75,19.32,18.02,8.86
+F1-157,PLA-02,Planter island + seat ledge (with planting),Planters,F1,CAFE 102,,809.52,33.62,12.62,20.28
+F2-001,BTH-08,Stall partition / grab bar,Bath fixtures,F2,205/206,,846.38,34.73,0.35,2.05
+F2-002,BTH-08,Stall partition / grab bar,Bath fixtures,F2,205/206,,854.08,34.73,0.65,2.05
+F2-003,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,818.75,-0.6,1.35,1.35
+F2-004,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,818.75,-2.85,1.35,1.35
+F2-005,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,818.75,1.65,1.35,1.35
+F2-006,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,818.75,3.9,1.35,1.35
+F2-007,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,818.75,-5.1,1.35,1.35
+F2-008,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,800.2,6.5,1.35,1.35
+F2-009,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,802.64,6.5,1.35,1.35
+F2-010,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,805.08,6.5,1.35,1.35
+F2-011,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,807.52,6.5,1.35,1.35
+F2-012,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,809.96,6.5,1.35,1.35
+F2-013,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,812.4,6.5,1.35,1.35
+F2-014,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,823.45,-0.6,1.35,1.35
+F2-015,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,807.2,-0.2,1.35,1.35
+F2-016,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,809.4,-0.2,1.35,1.35
+F2-017,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,811.6,-0.2,1.35,1.35
+F2-018,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,823.45,-2.85,1.35,1.35
+F2-019,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,823.45,1.65,1.35,1.35
+F2-020,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,823.45,3.9,1.35,1.35
+F2-021,SEA-02,Bar stool,Seating,F2,GUEST KITCHEN 201,,823.45,-5.1,1.35,1.35
+F2-022,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 110 GALLERY,,953.9,72.85,1.4,1.4
+F2-023,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,931.4,53.2,1.4,1.4
+F2-024,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,931.4,57.6,1.4,1.4
+F2-025,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,933.6,53.2,1.4,1.4
+F2-026,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,933.6,57.6,1.4,1.4
+F2-027,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,931.4,59.8,1.4,1.4
+F2-028,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,933.6,59.8,1.4,1.4
+F2-029,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,936.9,56.2,1.4,1.4
+F2-030,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,936.9,60.6,1.4,1.4
+F2-031,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,939.1,56.2,1.4,1.4
+F2-032,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,939.1,60.6,1.4,1.4
+F2-033,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 110 GALLERY,,953.9,77.05,1.4,1.4
+F2-034,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 110 GALLERY,,953.9,81.25,1.4,1.4
+F2-035,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,931.4,64.2,1.4,1.4
+F2-036,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,933.6,64.2,1.4,1.4
+F2-037,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,944.0,53.1,1.4,1.4
+F2-038,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,944.0,58.4,1.4,1.4
+F2-039,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,946.0,53.1,1.4,1.4
+F2-040,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,946.0,58.4,1.4,1.4
+F2-041,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,948.0,53.1,1.4,1.4
+F2-042,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,948.0,58.4,1.4,1.4
+F2-043,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,950.0,53.1,1.4,1.4
+F2-044,SEA-04,Chair / cushion seat,Seating,F2,LIBRARY 210,,950.0,58.4,1.4,1.4
+F2-045,BTH-12,WC (toilet),Bath fixtures,F2,205/206,,847.0,32.17,1.3,1.84
+F2-046,BTH-12,WC (toilet),Bath fixtures,F2,205/206,,849.9,32.17,1.3,1.84
+F2-047,BTH-12,WC (toilet),Bath fixtures,F2,205/206,,857.9,32.17,1.3,1.84
+F2-048,BTH-12,WC (toilet),Bath fixtures,F2,205/206,,854.7,32.17,1.3,1.84
+F2-049,BTH-08,Stall partition / grab bar,Bath fixtures,F2,205/206,,859.88,33.5,0.65,4.5
+F2-050,BTH-08,Stall partition / grab bar,Bath fixtures,F2,205/206,,851.88,33.5,0.65,4.5
+F2-051,SEA-03,Bench,Seating,F2,LOCKERS 203,,798.8,75.3,1.0,3.4
+F2-052,SEA-03,Bench,Seating,F2,LOCKERS 203,,798.8,80.7,1.0,3.4
+F2-053,SRV-02,Mop sink / shelf,Service,F2,JANITOR 204,,797.2,62.25,2.0,2.0
+F2-054,BTH-09,Vanity + basin,Bath fixtures,F2,LOCKERS 203,,803.8,70.12,2.4,1.75
+F2-055,BTH-09,Vanity + basin,Bath fixtures,F2,LOCKERS 203,,803.8,85.88,2.4,1.75
+F2-056,KIT-02,Kitchen equipment,Kitchen,F2,GUEST KITCHEN 201,,823.95,-9.47,1.7,2.55
+F2-057,SEA-11,Reading chair,Seating,F2,LIBRARY 110 GALLERY,,953.95,71.0,2.5,2.0
+F2-058,SEA-11,Reading chair,Seating,F2,LIBRARY 110 GALLERY,,953.95,75.2,2.5,2.0
+F2-059,SEA-11,Reading chair,Seating,F2,LIBRARY 110 GALLERY,,953.95,79.4,2.5,2.0
+F2-060,FIT-01,Dumbbell rack,Fitness,F2,FITNESS 202,,815.5,73.15,4.0,1.3
+F2-061,FIT-01,Dumbbell rack,Fitness,F2,FITNESS 202,,815.5,77.15,4.0,1.3
+F2-062,BTH-10,Vanity + basins,Bath fixtures,F2,205/206,,849.05,33.5,1.2,4.5
+F2-063,SRV-02,Mop sink / shelf,Service,F2,JANITOR 204,,796.95,66.0,1.5,3.7
+F2-064,LAU-02,Washer / dryer,Laundry,F2,LAUNDRY 208,,953.6,19.5,2.4,2.4
+F2-065,LAU-02,Washer / dryer,Laundry,F2,LAUNDRY 208,,953.6,24.7,2.4,2.4
+F2-066,LAU-02,Washer / dryer,Laundry,F2,LAUNDRY 208,,953.6,11.7,2.4,2.4
+F2-067,LAU-02,Washer / dryer,Laundry,F2,LAUNDRY 208,,953.6,14.3,2.4,2.4
+F2-068,LAU-02,Washer / dryer,Laundry,F2,LAUNDRY 208,,953.6,16.9,2.4,2.4
+F2-069,LAU-02,Washer / dryer,Laundry,F2,LAUNDRY 208,,953.6,22.1,2.4,2.4
+F2-070,BTH-10,Vanity + basins,Bath fixtures,F2,205/206,,856.98,33.5,1.35,4.5
+F2-071,OTH-01,Bath item,Other,F2,205/206,,855.45,38.95,3.4,1.8
+F2-072,KIT-04,Refrigerator / pantry (tall),Kitchen,F2,GUEST KITCHEN 201,,819.27,-9.47,2.55,2.55
+F2-073,KIT-04,Refrigerator / pantry (tall),Kitchen,F2,GUEST KITCHEN 201,,821.83,-9.47,2.55,2.55
+F2-074,BTH-10,Vanity + basins,Bath fixtures,F2,205/206,,848.02,38.95,3.65,1.8
+F2-075,STO-05,Shelving / sink,Storage,F2,HOUSEKEEPING 209,,946.75,-7.0,5.5,1.2
+F2-076,STO-05,Shelving / sink,Storage,F2,HOUSEKEEPING 209,,946.75,-2.6,5.5,1.2
+F2-077,STO-02,"Bookshelf (low, void edge)",Storage,F2,LIBRARY 210,,944.1,63.25,1.2,5.5
+F2-078,SEA-11,Reading chair,Seating,F2,LIBRARY 210,,946.9,62.3,2.6,2.6
+F2-079,SEA-11,Reading chair,Seating,F2,LIBRARY 210,,946.9,65.6,2.6,2.6
+F2-080,BTH-10,Vanity + basins,Bath fixtures,F2,LOCKERS 203,,796.95,75.3,1.5,4.6
+F2-081,BTH-10,Vanity + basins,Bath fixtures,F2,LOCKERS 203,,796.95,80.7,1.5,4.6
+F2-082,FIT-03,Treadmill / bike,Fitness,F2,FITNESS 202,,814.05,85.35,2.7,3.0
+F2-083,FIT-03,Treadmill / bike,Fitness,F2,FITNESS 202,,809.85,85.35,2.7,3.0
+F2-084,FIT-03,Treadmill / bike,Fitness,F2,FITNESS 202,,818.25,85.35,2.7,3.0
+F2-085,SEA-08,Lounge chair,Seating,F2,LIBRARY 110 GALLERY,,930.7,70.4,2.6,3.2
+F2-086,TAB-01,Carrel desk + seat,Tables + desks,F2,LIBRARY 110 GALLERY,,944.66,85.85,2.93,3.0
+F2-087,TAB-01,Carrel desk + seat,Tables + desks,F2,LIBRARY 110 GALLERY,,938.07,85.85,2.93,3.0
+F2-088,TAB-01,Carrel desk + seat,Tables + desks,F2,LIBRARY 110 GALLERY,,947.97,85.85,2.93,3.0
+F2-089,TAB-01,Carrel desk + seat,Tables + desks,F2,LIBRARY 110 GALLERY,,931.47,85.85,2.93,3.0
+F2-090,TAB-01,Carrel desk + seat,Tables + desks,F2,LIBRARY 110 GALLERY,,941.37,85.85,2.93,3.0
+F2-091,TAB-01,Carrel desk + seat,Tables + desks,F2,LIBRARY 110 GALLERY,,934.76,85.85,2.93,3.0
+F2-092,LAU-01,Folding counter / sink,Laundry,F2,LAUNDRY 208,,943.5,23.15,7.0,1.3
+F2-093,SRV-01,Housekeeping cart,Service,F2,HOUSEKEEPING 209,,930.3,-4.0,2.6,4.0
+F2-094,SRV-01,Housekeeping cart,Service,F2,HOUSEKEEPING 209,,933.8,-4.0,2.6,4.0
+F2-095,SRV-01,Housekeeping cart,Service,F2,HOUSEKEEPING 209,,937.3,-4.0,2.6,4.0
+F2-096,SRV-01,Housekeeping cart,Service,F2,HOUSEKEEPING 209,,940.8,-4.0,2.6,4.0
+F2-097,BTH-07,Shower stall (tiled pan),Bath fixtures,F2,LOCKERS 203,,797.7,71.0,3.0,3.5
+F2-098,BTH-07,Shower stall (tiled pan),Bath fixtures,F2,LOCKERS 203,,797.7,85.0,3.0,3.5
+F2-099,STO-01,Book stack / shelf,Storage,F2,LIBRARY 110 GALLERY,,927.65,70.4,3.5,3.2
+F2-100,BTH-07,Shower stall (tiled pan),Bath fixtures,F2,LOCKERS 203,,800.9,71.0,3.2,3.5
+F2-101,BTH-07,Shower stall (tiled pan),Bath fixtures,F2,LOCKERS 203,,800.9,85.0,3.2,3.5
+F2-102,TAB-05,Library table,Tables + desks,F2,LIBRARY 210,,932.5,62.0,4.4,2.6
+F2-103,TAB-05,Library table,Tables + desks,F2,LIBRARY 210,,932.5,55.4,4.4,2.6
+F2-104,TAB-05,Library table,Tables + desks,F2,LIBRARY 210,,938.0,58.4,4.4,2.6
+F2-105,STO-07,Storage shelving,Storage,F2,STORAGE 207,,900.9,44.05,7.8,1.6
+F2-106,STO-05,Shelving / sink,Storage,F2,HOUSEKEEPING 209,,946.75,-4.8,5.5,2.4
+F2-107,LAU-01,Folding counter / sink,Laundry,F2,LAUNDRY 208,,938.5,28.35,5.0,3.0
+F2-108,STO-07,Storage shelving,Storage,F2,STORAGE 207,,899.65,36.0,10.3,1.6
+F2-109,STO-07,Storage shelving,Storage,F2,STORAGE 207,,899.65,40.0,10.3,1.6
+F2-110,STO-07,Storage shelving,Storage,F2,STORAGE 207,,899.65,32.05,10.3,1.6
+F2-111,STO-02,"Bookshelf (low, void edge)",Storage,F2,LIBRARY 210,,944.85,50.25,18.5,1.0
+F2-112,STO-02,"Bookshelf (low, void edge)",Storage,F2,LIBRARY 210,,954.7,58.77,1.2,16.05
+F2-113,STO-02,"Bookshelf (low, void edge)",Storage,F2,LIBRARY 210,,926.3,58.27,1.2,17.05
+F2-114,LAU-01,Folding counter / sink,Laundry,F2,LAUNDRY 208,,943.5,15.5,7.0,3.0
+F2-115,KIT-01,Kitchen counter run (with appliances),Kitchen,F2,GUEST KITCHEN 201,,806.3,8.1,14.6,1.5
+F2-116,STO-04,Linen shelving,Storage,F2,HOUSEKEEPING 209,,927.0,-3.0,1.6,14.0
+F2-117,STO-04,Linen shelving,Storage,F2,HOUSEKEEPING 209,,954.2,-0.95,1.2,19.6
+F2-118,STO-05,Shelving / sink,Storage,F2,HOUSEKEEPING 209,,944.0,4.0,8.0,3.0
+F2-119,STO-02,"Bookshelf (low, void edge)",Storage,F2,LIBRARY 210,,939.45,67.95,20.1,1.2
+F2-120,TAB-05,Library table,Tables + desks,F2,LIBRARY 210,,947.0,55.75,8.0,3.5
+F2-121,FIT-04,Weight bench / rack,Fitness,F2,FITNESS 202,,810.5,74.0,4.0,8.0
+F2-122,FIT-02,Exercise mat area,Fitness,F2,FITNESS 202,,823.15,75.5,3.3,10.0
+F2-123,TAB-05,Library table,Tables + desks,F2,LIBRARY 110 GALLERY,,927.65,76.75,3.5,9.5
+F2-124,KIT-01,Kitchen counter run (with appliances),Kitchen,F2,GUEST KITCHEN 201,,821.1,-0.6,3.0,11.2
+F2-125,TAB-04,Dining / island table,Tables + desks,F2,GUEST KITCHEN 201,,808.0,-3.0,11.0,4.0
+F2-128,KIT-01,Kitchen counter run (with appliances),Kitchen,F2,GUEST KITCHEN 201,,797.55,-1.88,2.7,17.75
+F2-129,KIT-01,Kitchen counter run (with appliances),Kitchen,F2,GUEST KITCHEN 201,,808.05,-9.45,19.5,2.6
+F3-001,SOF-01,Curtain track,Soft furnishings,F3,P-5,SINGLE PRIVATE,952.53,83.65,0.0,2.1
+F3-002,SOF-01,Curtain track,Soft furnishings,F3,P-5,SINGLE PRIVATE,952.53,81.45,0.0,2.1
+F3-003,SOF-01,Curtain track,Soft furnishings,F3,P-6,SINGLE PRIVATE,952.53,-7.55,0.0,2.1
+F3-004,SOF-01,Curtain track,Soft furnishings,F3,P-6,SINGLE PRIVATE,952.53,-5.35,0.0,2.1
+F3-005,BTH-03,Floor drain,Bath fixtures,F3,ADA-2,ADA PRIVATE,800.42,82.55,0.32,0.32
+F3-006,BTH-03,Floor drain,Bath fixtures,F3,ADA-2,ADA PRIVATE,798.94,85.53,0.32,0.32
+F3-007,BTH-03,Floor drain,Bath fixtures,F3,ADA-1,ADA PRIVATE,800.42,-6.45,0.32,0.32
+F3-008,BTH-03,Floor drain,Bath fixtures,F3,ADA-1,ADA PRIVATE,798.94,-9.43,0.32,0.32
+F3-009,BTH-01,Compact wall sink,Bath fixtures,F3,4B-8,4-BED BUNK,871.52,64.85,0.96,1.0
+F3-010,BTH-13,Wall-hung sink,Bath fixtures,F3,ADA-2,ADA PRIVATE,797.17,85.55,1.3,1.3
+F3-011,BTH-13,Wall-hung sink,Bath fixtures,F3,ADA-1,ADA PRIVATE,797.17,-9.45,1.3,1.3
+F3-012,BTH-13,Wall-hung sink,Bath fixtures,F3,P-5,SINGLE PRIVATE,936.6,83.7,1.31,1.5
+F3-013,BTH-13,Wall-hung sink,Bath fixtures,F3,P-6,SINGLE PRIVATE,936.6,-7.6,1.31,1.5
+F3-014,BTH-12,WC (toilet),Bath fixtures,F3,4B-8,4-BED BUNK,872.0,66.91,1.2,1.71
+F3-015,SEA-07,Desk chair / stool,Seating,F3,P-6,SINGLE PRIVATE,950.86,-7.9,1.5,1.4
+F3-016,SEA-07,Desk chair / stool,Seating,F3,P-5,SINGLE PRIVATE,950.86,84.0,1.5,1.4
+F3-017,BTH-12,WC (toilet),Bath fixtures,F3,P-6,SINGLE PRIVATE,936.93,-9.43,1.96,1.35
+F3-018,BTH-12,WC (toilet),Bath fixtures,F3,P-5,SINGLE PRIVATE,936.93,85.53,1.96,1.35
+F3-019,BTH-06,Shower seat (fold-down),Bath fixtures,F3,ADA-2,ADA PRIVATE,801.47,79.19,1.7,1.71
+F3-020,BTH-06,Shower seat (fold-down),Bath fixtures,F3,ADA-1,ADA PRIVATE,801.47,-3.1,1.7,1.71
+F3-021,BTH-14,Wall-hung sink (ADA),Bath fixtures,F3,ADA-1,ADA PRIVATE,797.6,-3.7,2.35,1.5
+F3-022,BTH-14,Wall-hung sink (ADA),Bath fixtures,F3,ADA-2,ADA PRIVATE,797.6,79.8,2.35,1.5
+F3-023,STO-03,Hanger bench (slatted),Storage,F3,ADA-1,ADA PRIVATE,805.75,-3.98,1.67,3.45
+F3-024,STO-03,Hanger bench (slatted),Storage,F3,ADA-2,ADA PRIVATE,805.75,80.08,1.67,3.45
+F3-025,TAB-02,Desk,Tables + desks,F3,P-5,SINGLE PRIVATE,950.86,85.85,3.2,1.9
+F3-026,TAB-02,Desk,Tables + desks,F3,P-6,SINGLE PRIVATE,950.86,-9.75,3.2,1.9
+F3-027,STO-03,Hanger bench (slatted),Storage,F3,4B-8,4-BED BUNK,879.14,65.35,1.62,4.7
+F3-028,TAB-03,Desk / table,Tables + desks,F3,4B-8,4-BED BUNK,872.5,61.75,2.9,3.5
+F3-029,SEA-01,Armchair,Seating,F3,4B-8,4-BED BUNK,872.73,54.3,3.35,3.5
+F3-030,SEA-13,Window seat / daybed ledge,Seating,F3,P-5,SINGLE PRIVATE,953.67,82.55,2.05,8.1
+F3-031,SEA-13,Window seat / daybed ledge,Seating,F3,P-6,SINGLE PRIVATE,953.67,-6.45,2.05,8.1
+F3-032,BTH-04,Roll-in shower area,Bath fixtures,F3,ADA-1,ADA PRIVATE,808.37,-6.7,2.7,6.2
+F3-033,BTH-04,Roll-in shower area,Bath fixtures,F3,ADA-2,ADA PRIVATE,808.37,82.8,2.7,6.2
+F3-034,BED-01,Bunk bed (twin over twin),Beds,F3,4B-8,4-BED BUNK,878.04,59.48,3.42,6.83
+F3-035,BED-01,Bunk bed (twin over twin),Beds,F3,4B-8,4-BED BUNK,878.04,52.63,3.42,6.83
+F3-036,BED-04,Queen bed,Beds,F3,ADA-1,ADA PRIVATE,812.42,-7.24,5.1,6.48
+F3-037,BED-04,Queen bed,Beds,F3,ADA-2,ADA PRIVATE,812.42,83.34,5.1,6.48
+F3-038,BED-03,Full bed + nightstand,Beds,F3,P-6,SINGLE PRIVATE,944.86,-7.45,5.95,6.5
+F3-039,BED-03,Full bed + nightstand,Beds,F3,P-5,SINGLE PRIVATE,944.86,83.55,5.95,6.5
+F4-001,SOF-01,Curtain track,Soft furnishings,F4,P-1,SINGLE PRIVATE,798.47,67.98,0.0,2.1
+F4-002,SOF-01,Curtain track,Soft furnishings,F4,P-1,SINGLE PRIVATE,798.47,65.78,0.0,2.1
+F4-003,SOF-01,Curtain track,Soft furnishings,F4,P-2,SINGLE PRIVATE,808.13,83.65,0.0,2.1
+F4-004,SOF-01,Curtain track,Soft furnishings,F4,P-2,SINGLE PRIVATE,808.13,81.45,0.0,2.1
+F4-005,SOF-01,Curtain track,Soft furnishings,F4,P-3,SINGLE PRIVATE,951.93,67.98,0.0,2.1
+F4-006,SOF-01,Curtain track,Soft furnishings,F4,P-3,SINGLE PRIVATE,951.93,65.78,0.0,2.1
+F4-007,SOF-01,Curtain track,Soft furnishings,F4,P-4,TWIN PRIVATE,951.93,7.95,0.0,2.1
+F4-008,SOF-01,Curtain track,Soft furnishings,F4,P-4,TWIN PRIVATE,951.93,10.15,0.0,2.1
+F4-009,BTH-03,Floor drain,Bath fixtures,F4,6B-1,6-BED DORM,800.49,-2.22,0.32,0.32
+F4-010,BTH-03,Floor drain,Bath fixtures,F4,SR-1,SHOWERS,816.83,17.8,0.32,0.32
+F4-011,BTH-03,Floor drain,Bath fixtures,F4,SR-1,SHOWERS,816.83,21.3,0.32,0.32
+F4-012,BTH-03,Floor drain,Bath fixtures,F4,SR-1,SHOWERS,816.83,24.8,0.32,0.32
+F4-013,BTH-03,Floor drain,Bath fixtures,F4,SR-1,SHOWERS,816.83,28.3,0.32,0.32
+F4-014,BTH-03,Floor drain,Bath fixtures,F4,SR-2,SHOWERS,934.75,-2.78,0.32,0.32
+F4-015,BTH-03,Floor drain,Bath fixtures,F4,SR-2,SHOWERS,938.25,-2.78,0.32,0.32
+F4-016,BTH-03,Floor drain,Bath fixtures,F4,SR-2,SHOWERS,941.75,-2.78,0.32,0.32
+F4-017,BTH-03,Floor drain,Bath fixtures,F4,SR-2,SHOWERS,945.25,-2.78,0.32,0.32
+F4-018,BTH-03,Floor drain,Bath fixtures,F4,SR-2,SHOWERS,944.5,-9.7,0.32,0.32
+F4-019,BTH-03,Floor drain,Bath fixtures,F4,SR-1,SHOWERS,823.75,27.55,0.32,0.32
+F4-020,BTH-03,Floor drain,Bath fixtures,F4,6B-2,6-BED DORM,928.43,78.32,0.32,0.32
+F4-021,BTH-01,Compact wall sink,Bath fixtures,F4,4B-4,4-BED BUNK,869.15,31.82,1.0,0.96
+F4-022,BTH-01,Compact wall sink,Bath fixtures,F4,4B-3,QUEEN ROOM,851.52,64.1,0.96,1.0
+F4-023,BTH-01,Compact wall sink,Bath fixtures,F4,4B-1,4-BED BUNK,804.73,55.5,0.96,1.0
+F4-024,BTH-01,Compact wall sink,Bath fixtures,F4,4B-2,4-BED BUNK,804.73,31.4,0.96,1.0
+F4-025,BTH-01,Compact wall sink,Bath fixtures,F4,4B-6,4-BED BUNK,946.27,55.7,0.96,1.0
+F4-026,BTH-01,Compact wall sink,Bath fixtures,F4,4B-7,4-BED BUNK,946.27,31.4,0.96,1.0
+F4-027,BTH-01,Compact wall sink,Bath fixtures,F4,4B-5,QUEEN ROOM,897.48,52.16,0.96,1.0
+F4-028,TAB-07,Nightstand,Tables + desks,F4,4B-5,QUEEN ROOM,897.17,62.05,1.54,0.98
+F4-029,TAB-07,Nightstand,Tables + desks,F4,4B-3,QUEEN ROOM,859.17,54.21,1.54,0.98
+F4-030,TAB-07,Nightstand,Tables + desks,F4,4B-3,QUEEN ROOM,859.17,60.6,1.54,1.0
+F4-031,TAB-07,Nightstand,Tables + desks,F4,4B-5,QUEEN ROOM,897.17,55.66,1.54,1.0
+F4-032,BTH-13,Wall-hung sink,Bath fixtures,F4,P-1,SINGLE PRIVATE,814.4,68.03,1.31,1.5
+F4-033,BTH-13,Wall-hung sink,Bath fixtures,F4,P-2,SINGLE PRIVATE,824.05,83.7,1.31,1.5
+F4-034,BTH-13,Wall-hung sink,Bath fixtures,F4,P-3,SINGLE PRIVATE,936.0,68.03,1.31,1.5
+F4-035,BTH-13,Wall-hung sink,Bath fixtures,F4,P-4,TWIN PRIVATE,936.0,7.9,1.31,1.5
+F4-036,BTH-12,WC (toilet),Bath fixtures,F4,6B-1,6-BED DORM,799.7,-9.37,1.71,1.2
+F4-037,BTH-12,WC (toilet),Bath fixtures,F4,6B-1,6-BED DORM,803.8,-9.37,1.71,1.2
+F4-038,BTH-12,WC (toilet),Bath fixtures,F4,4B-4,4-BED BUNK,867.1,32.3,1.71,1.2
+F4-039,BTH-12,WC (toilet),Bath fixtures,F4,6B-2,6-BED DORM,931.75,85.47,1.71,1.2
+F4-040,BTH-12,WC (toilet),Bath fixtures,F4,6B-2,6-BED DORM,927.64,85.47,1.71,1.2
+F4-041,BTH-12,WC (toilet),Bath fixtures,F4,4B-1,4-BED BUNK,804.25,57.55,1.2,1.71
+F4-042,BTH-12,WC (toilet),Bath fixtures,F4,4B-5,QUEEN ROOM,897.0,50.1,1.2,1.71
+F4-043,BTH-12,WC (toilet),Bath fixtures,F4,4B-7,4-BED BUNK,946.75,33.45,1.2,1.71
+F4-044,BTH-12,WC (toilet),Bath fixtures,F4,4B-6,4-BED BUNK,946.75,57.76,1.2,1.71
+F4-045,BTH-12,WC (toilet),Bath fixtures,F4,4B-2,4-BED BUNK,804.25,33.45,1.2,1.71
+F4-046,BTH-12,WC (toilet),Bath fixtures,F4,4B-3,QUEEN ROOM,852.0,66.16,1.2,1.71
+F4-047,SEA-07,Desk chair / stool,Seating,F4,P-4,TWIN PRIVATE,950.26,7.6,1.5,1.4
+F4-048,SEA-07,Desk chair / stool,Seating,F4,SR-2,SHOWERS,946.15,-10.15,1.5,1.4
+F4-049,SEA-07,Desk chair / stool,Seating,F4,P-1,SINGLE PRIVATE,800.14,68.33,1.5,1.4
+F4-050,SEA-07,Desk chair / stool,Seating,F4,P-2,SINGLE PRIVATE,809.8,84.0,1.5,1.4
+F4-051,SEA-07,Desk chair / stool,Seating,F4,P-3,SINGLE PRIVATE,950.26,68.33,1.5,1.4
+F4-052,SEA-07,Desk chair / stool,Seating,F4,SR-1,SHOWERS,824.2,29.2,1.4,1.5
+F4-053,BTH-12,WC (toilet),Bath fixtures,F4,P-3,SINGLE PRIVATE,936.33,69.86,1.96,1.35
+F4-054,BTH-12,WC (toilet),Bath fixtures,F4,P-1,SINGLE PRIVATE,814.07,69.86,1.96,1.35
+F4-055,BTH-12,WC (toilet),Bath fixtures,F4,P-4,TWIN PRIVATE,936.33,6.08,1.96,1.35
+F4-056,BTH-12,WC (toilet),Bath fixtures,F4,P-2,SINGLE PRIVATE,823.73,85.53,1.96,1.35
+F4-057,BTH-05,Shower curtain / glass front,Bath fixtures,F4,SR-1,SHOWERS,818.42,15.8,6.17,0.5
+F4-058,BTH-05,Shower curtain / glass front,Bath fixtures,F4,SR-2,SHOWERS,932.75,-4.37,0.5,6.17
+F4-059,BTH-02,Double-basin vanity,Bath fixtures,F4,6B-2,6-BED DORM,932.38,77.47,3.77,1.25
+F4-060,BTH-02,Double-basin vanity,Bath fixtures,F4,6B-1,6-BED DORM,804.43,-1.38,3.77,1.25
+F4-061,STO-03,Hanger bench (slatted),Storage,F4,6B-1,6-BED DORM,811.88,-1.56,3.25,1.62
+F4-062,STO-03,Hanger bench (slatted),Storage,F4,6B-2,6-BED DORM,939.83,77.66,3.25,1.62
+F4-063,TAB-02,Desk,Tables + desks,F4,P-2,SINGLE PRIVATE,809.8,85.85,3.2,1.9
+F4-064,TAB-02,Desk,Tables + desks,F4,P-3,SINGLE PRIVATE,950.26,70.18,3.2,1.9
+F4-065,TAB-02,Desk,Tables + desks,F4,P-4,TWIN PRIVATE,950.26,5.75,3.2,1.9
+F4-066,TAB-02,Desk,Tables + desks,F4,P-1,SINGLE PRIVATE,800.14,70.18,3.2,1.9
+F4-067,STO-03,Hanger bench (slatted),Storage,F4,6B-2,6-BED DORM,927.67,81.97,1.76,3.55
+F4-068,STO-03,Hanger bench (slatted),Storage,F4,6B-1,6-BED DORM,799.72,-5.88,1.76,3.55
+F4-069,STO-03,Hanger bench (slatted),Storage,F4,4B-4,4-BED BUNK,873.55,39.44,4.7,1.62
+F4-070,STO-03,Hanger bench (slatted),Storage,F4,4B-6,4-BED BUNK,953.89,56.2,1.62,4.7
+F4-071,STO-03,Hanger bench (slatted),Storage,F4,4B-2,4-BED BUNK,797.11,31.9,1.62,4.7
+F4-072,STO-03,Hanger bench (slatted),Storage,F4,4B-7,4-BED BUNK,953.89,31.9,1.62,4.7
+F4-073,STO-03,Hanger bench (slatted),Storage,F4,4B-1,4-BED BUNK,797.11,56.0,1.62,4.7
+F4-074,STO-03,Hanger bench (slatted),Storage,F4,4B-3,QUEEN ROOM,859.14,64.6,1.62,4.7
+F4-075,SEA-01,Armchair,Seating,F4,4B-4,4-BED BUNK,882.41,38.58,3.5,3.35
+F4-076,SEA-01,Armchair,Seating,F4,4B-4,4-BED BUNK,878.28,38.58,3.5,3.35
+F4-077,SEA-01,Armchair,Seating,F4,4B-1,4-BED BUNK,803.52,43.07,3.35,3.5
+F4-078,SEA-01,Armchair,Seating,F4,4B-7,4-BED BUNK,947.48,18.97,3.35,3.5
+F4-079,SEA-01,Armchair,Seating,F4,4B-2,4-BED BUNK,803.52,18.97,3.35,3.5
+F4-080,SEA-01,Armchair,Seating,F4,4B-7,4-BED BUNK,947.48,23.93,3.35,3.5
+F4-081,SEA-01,Armchair,Seating,F4,4B-6,4-BED BUNK,947.48,43.27,3.35,3.5
+F4-082,SEA-01,Armchair,Seating,F4,4B-6,4-BED BUNK,947.48,48.23,3.35,3.5
+F4-083,SEA-01,Armchair,Seating,F4,4B-2,4-BED BUNK,803.52,23.93,3.35,3.5
+F4-084,SEA-01,Armchair,Seating,F4,4B-1,4-BED BUNK,803.52,48.03,3.35,3.5
+F4-085,BTH-11,"Vanity, 3 basins",Bath fixtures,F4,SR-1,SHOWERS,824.09,21.3,1.83,7.5
+F4-086,BTH-11,"Vanity, 3 basins",Bath fixtures,F4,SR-2,SHOWERS,938.25,-10.04,7.5,1.83
+F4-087,SEA-13,Window seat / daybed ledge,Seating,F4,P-2,SINGLE PRIVATE,806.99,82.55,2.05,8.1
+F4-088,SEA-13,Window seat / daybed ledge,Seating,F4,P-4,TWIN PRIVATE,953.07,9.05,2.05,8.1
+F4-089,SEA-13,Window seat / daybed ledge,Seating,F4,P-1,SINGLE PRIVATE,797.33,66.88,2.05,8.1
+F4-090,SEA-13,Window seat / daybed ledge,Seating,F4,P-3,SINGLE PRIVATE,953.07,66.88,2.05,8.1
+F4-091,BED-05,Twin bed,Beds,F4,P-4,TWIN PRIVATE,941.38,8.05,3.25,6.5
+F4-092,BED-01,Bunk bed (twin over twin),Beds,F4,4B-1,4-BED BUNK,798.21,50.13,3.42,6.83
+F4-093,BED-01,Bunk bed (twin over twin),Beds,F4,4B-2,4-BED BUNK,798.21,26.04,3.42,6.83
+F4-094,BED-01,Bunk bed (twin over twin),Beds,F4,4B-6,4-BED BUNK,952.79,50.34,3.42,6.83
+F4-095,BED-01,Bunk bed (twin over twin),Beds,F4,4B-6,4-BED BUNK,952.79,43.48,3.42,6.83
+F4-096,BED-01,Bunk bed (twin over twin),Beds,F4,4B-7,4-BED BUNK,952.79,26.04,3.42,6.83
+F4-097,BED-01,Bunk bed (twin over twin),Beds,F4,4B-2,4-BED BUNK,798.21,19.18,3.42,6.83
+F4-098,BED-01,Bunk bed (twin over twin),Beds,F4,4B-7,4-BED BUNK,952.79,19.18,3.42,6.83
+F4-099,BED-01,Bunk bed (twin over twin),Beds,F4,4B-4,4-BED BUNK,874.51,33.26,6.83,3.42
+F4-100,BED-01,Bunk bed (twin over twin),Beds,F4,4B-4,4-BED BUNK,881.37,33.26,6.83,3.42
+F4-101,BED-01,Bunk bed (twin over twin),Beds,F4,4B-1,4-BED BUNK,798.21,43.28,3.42,6.83
+F4-102,BED-01,Bunk bed (twin over twin),Beds,F4,6B-1,6-BED DORM,810.25,-8.74,6.83,3.42
+F4-103,BED-01,Bunk bed (twin over twin),Beds,F4,6B-2,6-BED DORM,945.11,78.56,6.83,3.42
+F4-104,BED-01,Bunk bed (twin over twin),Beds,F4,6B-2,6-BED DORM,945.11,84.84,6.83,3.42
+F4-105,BED-01,Bunk bed (twin over twin),Beds,F4,6B-1,6-BED DORM,817.15,-8.74,6.83,3.42
+F4-106,BED-01,Bunk bed (twin over twin),Beds,F4,6B-1,6-BED DORM,817.15,-2.46,6.83,3.42
+F4-107,BED-01,Bunk bed (twin over twin),Beds,F4,6B-2,6-BED DORM,938.21,84.84,6.83,3.42
+F4-108,BED-02,Full bed,Beds,F4,P-4,TWIN PRIVATE,945.31,8.05,4.4,6.5
+F4-109,BED-04,Queen bed,Beds,F4,4B-3,QUEEN ROOM,856.62,57.45,6.63,5.0
+F4-110,BED-04,Queen bed,Beds,F4,4B-3,QUEEN ROOM,856.62,50.97,6.63,5.0
+F4-111,BED-04,Queen bed,Beds,F4,4B-5,QUEEN ROOM,894.62,58.8,6.63,5.0
+F4-112,BED-04,Queen bed,Beds,F4,4B-5,QUEEN ROOM,894.62,65.28,6.63,5.0
+F4-113,BED-03,Full bed + nightstand,Beds,F4,P-2,SINGLE PRIVATE,815.79,83.55,5.95,6.5
+F4-114,BED-03,Full bed + nightstand,Beds,F4,P-3,SINGLE PRIVATE,944.26,67.88,5.95,6.5
+F4-115,BED-03,Full bed + nightstand,Beds,F4,P-1,SINGLE PRIVATE,806.14,67.88,5.95,6.5
+F5-001,SOF-01,Curtain track,Soft furnishings,F5,P-9,SINGLE PRIVATE,798.47,11.65,0.0,2.1
+F5-002,SOF-01,Curtain track,Soft furnishings,F5,P-9,SINGLE PRIVATE,798.47,9.45,0.0,2.1
+F5-003,SOF-01,Curtain track,Soft furnishings,F5,P-8,TWIN PRIVATE,798.47,26.65,0.0,2.1
+F5-004,SOF-01,Curtain track,Soft furnishings,F5,P-8,TWIN PRIVATE,798.47,24.45,0.0,2.1
+F5-005,SOF-01,Curtain track,Soft furnishings,F5,P-7,SINGLE PRIVATE,798.47,39.45,0.0,2.1
+F5-006,SOF-01,Curtain track,Soft furnishings,F5,P-7,SINGLE PRIVATE,798.47,41.65,0.0,2.1
+F5-007,SOF-01,Curtain track,Soft furnishings,F5,P-12,SINGLE PRIVATE,952.53,36.65,0.0,2.1
+F5-008,SOF-01,Curtain track,Soft furnishings,F5,P-12,SINGLE PRIVATE,952.53,34.45,0.0,2.1
+F5-009,SOF-01,Curtain track,Soft furnishings,F5,P-11,TWIN PRIVATE,952.53,49.45,0.0,2.1
+F5-010,SOF-01,Curtain track,Soft furnishings,F5,P-11,TWIN PRIVATE,952.53,51.65,0.0,2.1
+F5-011,SOF-01,Curtain track,Soft furnishings,F5,P-10,SINGLE PRIVATE,952.53,64.45,0.0,2.1
+F5-012,SOF-01,Curtain track,Soft furnishings,F5,P-10,SINGLE PRIVATE,952.53,66.65,0.0,2.1
+F5-013,BTH-03,Floor drain,Bath fixtures,F5,SR-3,SHOWERS,833.75,66.55,0.32,0.32
+F5-014,BTH-03,Floor drain,Bath fixtures,F5,SR-3,SHOWERS,837.25,66.55,0.32,0.32
+F5-015,BTH-03,Floor drain,Bath fixtures,F5,SR-3,SHOWERS,840.75,66.55,0.32,0.32
+F5-016,BTH-03,Floor drain,Bath fixtures,F5,SR-3,SHOWERS,844.25,66.55,0.32,0.32
+F5-017,BTH-03,Floor drain,Bath fixtures,F5,SR-4,SHOWERS,918.25,66.55,0.32,0.32
+F5-018,BTH-03,Floor drain,Bath fixtures,F5,SR-4,SHOWERS,914.75,66.55,0.32,0.32
+F5-019,BTH-03,Floor drain,Bath fixtures,F5,SR-4,SHOWERS,911.25,66.55,0.32,0.32
+F5-020,BTH-03,Floor drain,Bath fixtures,F5,SR-4,SHOWERS,907.75,66.55,0.32,0.32
+F5-021,BTH-03,Floor drain,Bath fixtures,F5,6B-3,6-BED DORM,804.73,69.82,0.32,0.32
+F5-022,BTH-03,Floor drain,Bath fixtures,F5,6B-4,6-BED DORM,946.27,6.28,0.32,0.32
+F5-023,BTH-03,Floor drain,Bath fixtures,F5,SR-3,SHOWERS,843.5,59.63,0.32,0.32
+F5-024,BTH-03,Floor drain,Bath fixtures,F5,SR-4,SHOWERS,908.5,59.63,0.32,0.32
+F5-025,BTH-03,Floor drain,Bath fixtures,F5,8B-2,8-BED DORM,797.68,-1.22,0.32,0.32
+F5-026,BTH-03,Floor drain,Bath fixtures,F5,8B-4,8-BED DORM,953.3,-1.22,0.32,0.32
+F5-027,BTH-03,Floor drain,Bath fixtures,F5,8B-1,8-BED DORM,797.68,77.32,0.32,0.32
+F5-028,BTH-03,Floor drain,Bath fixtures,F5,8B-3,8-BED DORM,953.3,77.32,0.32,0.32
+F5-029,BTH-13,Wall-hung sink,Bath fixtures,F5,P-9,SINGLE PRIVATE,814.4,11.7,1.31,1.5
+F5-030,BTH-13,Wall-hung sink,Bath fixtures,F5,P-8,TWIN PRIVATE,814.4,26.7,1.31,1.5
+F5-031,BTH-13,Wall-hung sink,Bath fixtures,F5,P-7,SINGLE PRIVATE,814.4,39.4,1.31,1.5
+F5-032,BTH-13,Wall-hung sink,Bath fixtures,F5,P-12,SINGLE PRIVATE,936.6,36.7,1.31,1.5
+F5-033,BTH-13,Wall-hung sink,Bath fixtures,F5,P-11,TWIN PRIVATE,936.6,49.4,1.31,1.5
+F5-034,BTH-13,Wall-hung sink,Bath fixtures,F5,P-10,SINGLE PRIVATE,936.6,64.4,1.31,1.5
+F5-035,BTH-12,WC (toilet),Bath fixtures,F5,6B-3,6-BED DORM,797.59,66.5,1.2,1.71
+F5-036,BTH-12,WC (toilet),Bath fixtures,F5,6B-3,6-BED DORM,797.59,70.61,1.2,1.71
+F5-037,BTH-12,WC (toilet),Bath fixtures,F5,6B-4,6-BED DORM,953.41,9.6,1.2,1.71
+F5-038,BTH-12,WC (toilet),Bath fixtures,F5,6B-4,6-BED DORM,953.41,5.49,1.2,1.71
+F5-039,SEA-07,Desk chair / stool,Seating,F5,P-9,SINGLE PRIVATE,800.14,12.0,1.5,1.4
+F5-040,SEA-07,Desk chair / stool,Seating,F5,P-8,TWIN PRIVATE,800.14,27.0,1.5,1.4
+F5-041,SEA-07,Desk chair / stool,Seating,F5,P-7,SINGLE PRIVATE,800.14,39.1,1.5,1.4
+F5-042,SEA-07,Desk chair / stool,Seating,F5,P-11,TWIN PRIVATE,950.86,49.1,1.5,1.4
+F5-043,SEA-07,Desk chair / stool,Seating,F5,P-10,SINGLE PRIVATE,950.86,64.1,1.5,1.4
+F5-044,SEA-07,Desk chair / stool,Seating,F5,P-12,SINGLE PRIVATE,950.86,37.0,1.5,1.4
+F5-045,SEA-07,Desk chair / stool,Seating,F5,SR-3,SHOWERS,845.15,59.18,1.5,1.4
+F5-046,SEA-07,Desk chair / stool,Seating,F5,SR-4,SHOWERS,906.85,59.18,1.5,1.4
+F5-047,BTH-12,WC (toilet),Bath fixtures,F5,P-8,TWIN PRIVATE,814.07,28.52,1.96,1.35
+F5-048,BTH-12,WC (toilet),Bath fixtures,F5,P-9,SINGLE PRIVATE,814.07,13.53,1.96,1.35
+F5-049,BTH-12,WC (toilet),Bath fixtures,F5,P-10,SINGLE PRIVATE,936.93,62.58,1.96,1.35
+F5-050,BTH-12,WC (toilet),Bath fixtures,F5,P-11,TWIN PRIVATE,936.93,47.58,1.96,1.35
+F5-051,BTH-12,WC (toilet),Bath fixtures,F5,P-12,SINGLE PRIVATE,936.93,38.52,1.96,1.35
+F5-052,BTH-12,WC (toilet),Bath fixtures,F5,P-7,SINGLE PRIVATE,814.07,37.58,1.96,1.35
+F5-053,BTH-12,WC (toilet),Bath fixtures,F5,8B-4,8-BED DORM,953.95,-9.6,2.0,1.4
+F5-054,BTH-12,WC (toilet),Bath fixtures,F5,8B-2,8-BED DORM,797.04,-9.6,2.0,1.4
+F5-055,BTH-12,WC (toilet),Bath fixtures,F5,8B-4,8-BED DORM,949.41,-9.6,2.0,1.4
+F5-056,BTH-12,WC (toilet),Bath fixtures,F5,8B-2,8-BED DORM,801.58,-9.6,2.0,1.4
+F5-057,BTH-12,WC (toilet),Bath fixtures,F5,8B-3,8-BED DORM,953.95,85.7,2.0,1.4
+F5-058,BTH-12,WC (toilet),Bath fixtures,F5,8B-1,8-BED DORM,797.04,85.7,2.0,1.4
+F5-059,BTH-12,WC (toilet),Bath fixtures,F5,8B-3,8-BED DORM,949.41,85.7,2.0,1.4
+F5-060,BTH-12,WC (toilet),Bath fixtures,F5,8B-1,8-BED DORM,801.58,85.7,2.0,1.4
+F5-061,BTH-05,Shower curtain / glass front,Bath fixtures,F5,SR-3,SHOWERS,831.75,64.97,0.5,6.17
+F5-062,BTH-05,Shower curtain / glass front,Bath fixtures,F5,SR-4,SHOWERS,920.25,64.97,0.5,6.17
+F5-063,BTH-02,Double-basin vanity,Bath fixtures,F5,6B-4,6-BED DORM,945.42,10.23,1.25,3.77
+F5-064,BTH-02,Double-basin vanity,Bath fixtures,F5,6B-3,6-BED DORM,805.58,65.87,1.25,3.77
+F5-065,STO-03,Hanger bench (slatted),Storage,F5,6B-3,6-BED DORM,805.39,58.43,1.62,3.25
+F5-066,STO-03,Hanger bench (slatted),Storage,F5,6B-4,6-BED DORM,945.61,17.67,1.62,3.25
+F5-067,BTH-02,Double-basin vanity,Bath fixtures,F5,8B-1,8-BED DORM,802.08,76.47,4.65,1.25
+F5-068,BTH-02,Double-basin vanity,Bath fixtures,F5,8B-2,8-BED DORM,802.08,-0.38,4.65,1.25
+F5-069,BTH-02,Double-basin vanity,Bath fixtures,F5,8B-3,8-BED DORM,948.91,76.47,4.65,1.25
+F5-070,BTH-02,Double-basin vanity,Bath fixtures,F5,8B-4,8-BED DORM,948.91,-0.38,4.65,1.25
+F5-071,TAB-02,Desk,Tables + desks,F5,P-12,SINGLE PRIVATE,950.86,38.85,3.2,1.9
+F5-072,TAB-02,Desk,Tables + desks,F5,P-9,SINGLE PRIVATE,800.14,13.85,3.2,1.9
+F5-073,TAB-02,Desk,Tables + desks,F5,P-8,TWIN PRIVATE,800.14,28.85,3.2,1.9
+F5-074,TAB-02,Desk,Tables + desks,F5,P-7,SINGLE PRIVATE,800.14,37.25,3.2,1.9
+F5-075,TAB-02,Desk,Tables + desks,F5,P-11,TWIN PRIVATE,950.86,47.25,3.2,1.9
+F5-076,TAB-02,Desk,Tables + desks,F5,P-10,SINGLE PRIVATE,950.86,62.25,3.2,1.9
+F5-077,STO-03,Hanger bench (slatted),Storage,F5,6B-4,6-BED DORM,949.92,5.51,3.55,1.76
+F5-078,STO-03,Hanger bench (slatted),Storage,F5,6B-3,6-BED DORM,801.08,70.59,3.55,1.76
+F5-079,STO-03,Hanger bench (slatted),Storage,F5,8B-1,8-BED DORM,796.92,81.42,1.76,4.05
+F5-080,STO-03,Hanger bench (slatted),Storage,F5,8B-3,8-BED DORM,954.07,81.42,1.76,4.05
+F5-081,STO-03,Hanger bench (slatted),Storage,F5,8B-2,8-BED DORM,796.92,-5.33,1.76,4.05
+F5-082,STO-03,Hanger bench (slatted),Storage,F5,8B-4,8-BED DORM,954.07,-5.33,1.76,4.05
+F5-083,BTH-11,"Vanity, 3 basins",Bath fixtures,F5,SR-3,SHOWERS,837.25,59.3,7.5,1.83
+F5-084,BTH-11,"Vanity, 3 basins",Bath fixtures,F5,SR-4,SHOWERS,914.75,59.3,7.5,1.83
+F5-085,SEA-13,Window seat / daybed ledge,Seating,F5,P-10,SINGLE PRIVATE,953.67,65.55,2.05,8.1
+F5-086,SEA-13,Window seat / daybed ledge,Seating,F5,P-9,SINGLE PRIVATE,797.33,10.55,2.05,8.1
+F5-087,SEA-13,Window seat / daybed ledge,Seating,F5,P-8,TWIN PRIVATE,797.33,25.55,2.05,8.1
+F5-088,SEA-13,Window seat / daybed ledge,Seating,F5,P-7,SINGLE PRIVATE,797.33,40.55,2.05,8.1
+F5-089,SEA-13,Window seat / daybed ledge,Seating,F5,P-12,SINGLE PRIVATE,953.67,35.55,2.05,8.1
+F5-090,SEA-13,Window seat / daybed ledge,Seating,F5,P-11,TWIN PRIVATE,953.67,50.55,2.05,8.1
+F5-091,BED-05,Twin bed,Beds,F5,P-11,TWIN PRIVATE,941.98,49.55,3.25,6.5
+F5-092,BED-05,Twin bed,Beds,F5,P-8,TWIN PRIVATE,809.02,26.55,3.25,6.5
+F5-093,BED-01,Bunk bed (twin over twin),Beds,F5,8B-2,8-BED DORM,815.21,-8.91,6.58,3.42
+F5-094,BED-01,Bunk bed (twin over twin),Beds,F5,8B-4,8-BED DORM,935.78,-8.91,6.58,3.42
+F5-095,BED-01,Bunk bed (twin over twin),Beds,F5,8B-2,8-BED DORM,815.21,-1.74,6.58,3.42
+F5-096,BED-01,Bunk bed (twin over twin),Beds,F5,8B-4,8-BED DORM,935.78,-1.74,6.58,3.42
+F5-097,BED-01,Bunk bed (twin over twin),Beds,F5,8B-1,8-BED DORM,815.21,77.84,6.58,3.42
+F5-098,BED-01,Bunk bed (twin over twin),Beds,F5,8B-1,8-BED DORM,815.21,85.01,6.58,3.42
+F5-099,BED-01,Bunk bed (twin over twin),Beds,F5,8B-3,8-BED DORM,935.78,77.84,6.58,3.42
+F5-100,BED-01,Bunk bed (twin over twin),Beds,F5,8B-3,8-BED DORM,935.78,85.01,6.58,3.42
+F5-101,BED-01,Bunk bed (twin over twin),Beds,F5,6B-3,6-BED DORM,798.21,60.05,3.42,6.83
+F5-102,BED-01,Bunk bed (twin over twin),Beds,F5,6B-3,6-BED DORM,798.21,53.15,3.42,6.83
+F5-103,BED-01,Bunk bed (twin over twin),Beds,F5,6B-4,6-BED DORM,952.79,22.95,3.42,6.83
+F5-104,BED-01,Bunk bed (twin over twin),Beds,F5,6B-4,6-BED DORM,952.79,16.05,3.42,6.83
+F5-105,BED-01,Bunk bed (twin over twin),Beds,F5,6B-3,6-BED DORM,804.49,53.15,3.42,6.83
+F5-106,BED-01,Bunk bed (twin over twin),Beds,F5,6B-4,6-BED DORM,946.51,22.95,3.42,6.83
+F5-107,BED-01,Bunk bed (twin over twin),Beds,F5,8B-2,8-BED DORM,808.37,-8.91,7.08,3.42
+F5-108,BED-01,Bunk bed (twin over twin),Beds,F5,8B-4,8-BED DORM,942.62,-8.91,7.08,3.42
+F5-109,BED-01,Bunk bed (twin over twin),Beds,F5,8B-2,8-BED DORM,808.37,-1.74,7.08,3.42
+F5-110,BED-01,Bunk bed (twin over twin),Beds,F5,8B-4,8-BED DORM,942.62,-1.74,7.08,3.42
+F5-111,BED-01,Bunk bed (twin over twin),Beds,F5,8B-1,8-BED DORM,808.37,77.84,7.08,3.42
+F5-112,BED-01,Bunk bed (twin over twin),Beds,F5,8B-1,8-BED DORM,808.37,85.01,7.08,3.42
+F5-113,BED-01,Bunk bed (twin over twin),Beds,F5,8B-3,8-BED DORM,942.62,77.84,7.08,3.42
+F5-114,BED-01,Bunk bed (twin over twin),Beds,F5,8B-3,8-BED DORM,942.62,85.01,7.08,3.42
+F5-115,BED-02,Full bed,Beds,F5,P-11,TWIN PRIVATE,945.91,49.55,4.4,6.5
+F5-116,BED-02,Full bed,Beds,F5,P-8,TWIN PRIVATE,805.09,26.55,4.4,6.5
+F5-117,BED-03,Full bed + nightstand,Beds,F5,P-9,SINGLE PRIVATE,806.14,11.55,5.95,6.5
+F5-118,BED-03,Full bed + nightstand,Beds,F5,P-10,SINGLE PRIVATE,944.86,64.55,5.95,6.5
+F5-119,BED-03,Full bed + nightstand,Beds,F5,P-12,SINGLE PRIVATE,944.86,36.55,5.95,6.5
+F5-120,BED-03,Full bed + nightstand,Beds,F5,P-7,SINGLE PRIVATE,806.14,39.55,5.95,6.5

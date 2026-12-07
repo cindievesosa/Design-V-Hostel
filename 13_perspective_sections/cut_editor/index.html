@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Section Cut Lines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet drafting tool, like the plan sheets themselves
+   IDEA: a trace sheet laid over each floor plan, cut line drawn in red pencil
+   PICTURE: the floor plan, large, with the orthogonal cut polyline on top
+   COLOUR and TYPE: white sheet, soft black ink, terracotta cut line (#B86A55), Montserrat
+   LAYOUT: slim toolbar on top, plan fills the width, export below */
+:root{color-scheme:light;--bg:#fcfcfa;--ink:#1f2328;--mut:#6e757d;--line:#dad6cf;--cut:#B86A55;--b:#52796F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif}
+header{padding:18px max(3vw,14px) 8px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}
+h1{font-weight:500;font-size:26px;margin:0;line-height:1.1}
+.hint{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px max(3vw,14px) 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+button{font:500 14px Montserrat,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{background:#f3f2ee}button:focus-visible{outline:2px solid var(--cut);outline-offset:1px}
+button.on{background:var(--ink);color:#fff}
+.sp{flex:1}
+.wrap{padding:10px max(3vw,14px)}
+.stage{position:relative;max-width:1500px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;touch-action:none}
+.stage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:13px;max-width:1500px;margin:8px auto 0}
+.out{max-width:1500px;margin:14px auto 40px;display:grid;gap:8px}
+textarea{width:100%;min-height:110px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{color:var(--b);font-size:13px}
+@media(max-width:600px){h1{font-size:22px}button{padding:0 10px;font-size:13px}}
+</style></head><body>
+<header><h1>Section Cut Lines</h1><span class="hint">Click to add points; every segment snaps orthogonal (0.5 ft, and onto grid lines). Drag a segment to slide it. Backspace = undo point.</span></header>
+<div class="bar">
+  <div class="seg" id="secs"><button data-s="A" class="on">A · long</button><button data-s="B">B · short</button></div>
+  <div class="seg" id="fls"></div>
+  <span class="sp"></span>
+  <button id="undo">Undo point</button><button id="clear">Clear this floor</button><button id="reset">Straight default</button><button id="all">Copy to all floors</button>
+</div>
+<div class="wrap">
+  <div class="stage" id="stage"><img id="img" alt="Floor plan"><svg id="svg" viewBox="0 0 1920 1310"></svg></div>
+  <div class="legend"><span><b style="color:var(--cut)">━</b> cut on this floor</span><span><b style="color:#b8bcc1">━</b> same cut on the floor below</span><span>Arrows show the view direction: A looks down the sheet, B looks right.</span></div>
+  <div class="out">
+    <div class="row"><button id="copy">Copy cut lines for Claude</button><span id="msg"></span></div>
+    <textarea id="json" readonly></textarea>
+  </div>
+</div>
+<script>
+{
+const X0=776,X1=968,Y0=-27,Y1=104,IW=1920,IH=1310,S=IW/(X1-X0);
+const GX=[795.5,825.5,845.5,865.5,885.5,905.5,925.5,955.5],GY=[-11.45,9.55,30.55,49.55,68.55,87.55];
+const toP=(x,y)=>[(x-X0)*S,(Y1-y)*S], toW=(px,py)=>[X0+px/S,Y1-py/S];
+const DEF={A:()=>[[786,45.7],[965,45.7]],B:()=>[[877,-21],[877,98]]};
+let st; try{st=JSON.parse(localStorage.getItem('dv-cuts-v1'))}catch(e){}
+if(!st||!st.A){st={A:{},B:{}};for(const s of 'AB')for(let f=1;f<=5;f++)st[s]['F'+f]=DEF[s]();}
+let sec='A',fl=1,hover=null,drag=null;
+const svg=document.getElementById('svg'),img=document.getElementById('img');
+const save=()=>{try{localStorage.setItem('dv-cuts-v1',JSON.stringify(st))}catch(e){};out()};
+const fls=document.getElementById('fls');
+fls.innerHTML=[1,2,3,4,5].map(f=>`<button data-f="${f}"${f===1?' class="on"':''}>Floor ${f}</button>`).join('');
+const snap=v=>Math.round(v*2)/2;
+function snapAxis(v,grid){for(const g of grid)if(Math.abs(v-g)<1.2)return g;return snap(v)}
+function constrain(prev,x,y){ if(!prev) return [snapAxis(x,GX),snapAxis(y,GY)];
+  return Math.abs(x-prev[0])>=Math.abs(y-prev[1])?[snapAxis(x,GX),prev[1]]:[prev[0],snapAxis(y,GY)];}
+const line=()=>st[sec]['F'+fl];
+function pts(L){return L.map(p=>toP(...p).map(v=>v.toFixed(1)).join(',')).join(' ')}
+function arrow(L){ if(L.length<2)return ''; const r=13, out=[];
+  for(const k of [0,L.length-1]){const [x,y]=toP(...L[k]);
+    const tri=sec==='A'?`${x-r},${y} ${x+r},${y} ${x},${y+r+16}`:`${x},${y-r} ${x},${y+r} ${x+r+16},${y}`;
+    out.push(`<polygon points="${tri}" fill="#1f2328"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#1f2328" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-family="Montserrat" font-weight="600">${sec}</text>`);}
+  return out.join('');}
+function draw(){
+  const L=line(), below=fl>1?st[sec]['F'+(fl-1)]:null; let h='';
+  if(below&&below.length>1)h+=`<polyline points="${pts(below)}" fill="none" stroke="#b8bcc1" stroke-width="4" stroke-dasharray="14 8"/>`;
+  if(L.length>1)h+=`<polyline id="pl" points="${pts(L)}" fill="none" stroke="#B86A55" stroke-width="5" stroke-dasharray="26 8 6 8" stroke-linejoin="miter"/>`;
+  // segments as fat hit areas for dragging
+  for(let i=0;i<L.length-1;i++){const [a,b]=[toP(...L[i]),toP(...L[i+1])];h+=`<line class="hit" data-i="${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="transparent" stroke-width="22" style="cursor:${L[i][0]===L[i+1][0]?'ew-resize':'ns-resize'}"/>`;}
+  for(const p of L){const [x,y]=toP(...p);h+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#fff" stroke="#B86A55" stroke-width="2"/>`;}
+  if(hover&&!drag){const last=L[L.length-1];const q=constrain(last,...hover);const [x,y]=toP(...q);
+    if(last){const [lx,ly]=toP(...last);h+=`<line x1="${lx}" y1="${ly}" x2="${x}" y2="${y}" stroke="#B86A55" stroke-width="3" opacity=".55"/>`;}
+    h+=`<circle cx="${x}" cy="${y}" r="6" fill="#B86A55" opacity=".7"/>`;}
+  h+=arrow(L); svg.innerHTML=h;}
+function evW(e){const r=svg.getBoundingClientRect();return toW((e.clientX-r.left)/r.width*IW,(e.clientY-r.top)/r.height*IH)}
+svg.addEventListener('pointerdown',e=>{const t=e.target;
+  if(t.classList&&t.classList.contains('hit')){const i=+t.dataset.i,L=line();drag={i,vert:L[i][0]===L[i+1][0]};svg.setPointerCapture(e.pointerId);return;}
+  const L=line();L.push(constrain(L[L.length-1],...evW(e)));save();draw();});
+svg.addEventListener('pointermove',e=>{const w=evW(e);
+  if(drag){const L=line(),i=drag.i;
+    if(drag.vert){const x=snapAxis(w[0],GX);L[i][0]=x;L[i+1][0]=x;} else {const y=snapAxis(w[1],GY);L[i][1]=y;L[i+1][1]=y;}
+    draw();return;}
+  hover=w;draw();});
+svg.addEventListener('pointerup',()=>{if(drag){drag=null;save();draw();}});
+svg.addEventListener('pointerleave',()=>{hover=null;draw();});
+document.getElementById('secs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.s;
+  for(const x of e.currentTarget.children)x.classList.toggle('on',x===b);draw();});
+fls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl=+b.dataset.f;
+  for(const x of fls.children)x.classList.toggle('on',x===b);img.src='F'+fl+'.jpg';draw();});
+document.getElementById('undo').onclick=()=>{line().pop();save();draw();};
+document.getElementById('clear').onclick=()=>{st[sec]['F'+fl]=[];save();draw();};
+document.getElementById('reset').onclick=()=>{st[sec]['F'+fl]=DEF[sec]();save();draw();};
+document.getElementById('all').onclick=()=>{const L=JSON.stringify(line());for(let f=1;f<=5;f++)st[sec]['F'+f]=JSON.parse(L);save();draw();msg('Copied this '+sec+' line to all five floors.');};
+document.addEventListener('keydown',e=>{if((e.key==='Backspace'||e.key==='Delete')&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();line().pop();save();draw();}});
+const ta=document.getElementById('json');
+function out(){ta.value=JSON.stringify({format:'dv-section-cuts',units:'plan feet (floor plan frame)',view:{A:'looks -y (down the sheet)',B:'looks +x (right)'},A:st.A,B:st.B});}
+function msg(t){const m=document.getElementById('msg');m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>m.textContent='',4000);}
+document.getElementById('copy').onclick=async()=>{out();try{await navigator.clipboard.writeText(ta.value);msg('Copied. Paste it into the chat.');}catch(e){ta.focus();ta.select();msg('Select all in the box below and copy it.');}};
+img.src='F1.jpg';out();draw();
+}
+</script></body></html>

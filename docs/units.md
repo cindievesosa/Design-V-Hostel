@@ -34,7 +34,7 @@ Folder: [`05_units/private_room`](../05_units/private_room)
 - Short ends face out: the back end has whole-wall glass over the ruin; the entry end meets the bridge.
 - Powder room (WC + sink, frosted pocket door), window bench with locking drawers, desk, mirror and 6 coat hooks on the dressing wall, glass that wraps the corner up to the hooks.
 - Variants: single (full bed), twin (2 twin beds, middle room of each wing), mirrored.
-- Skin: Chalk #EEE9DF.
+- Skin: Chalk #E9E2D5 (presentation colour since 7 Dec 2026; no purple on any unit).
 
 ## ADA private room (x2): v8
 Folder: [`05_units/ada_private_room`](../05_units/ada_private_room)
