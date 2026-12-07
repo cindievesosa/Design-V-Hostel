@@ -12,7 +12,7 @@ Folder: [`08_F1_lobby`](../08_F1_lobby)
 
 ## Bridges (substructure = branches)
 Folder: [`07_substructure_bridges`](../07_substructure_bridges)
-- 5 ft wide CLT bridges, 8" deep, no railings, no supports below, around the trees.
+- 5 ft wide CLT bridges, 8" deep, sitting on top of the beams, no supports below, around the trees. A rail line is drawn 4" in from every open edge; it stops at units, doors, cores and walls.
 - Hand sketched by Cindi on each floor plan (F2 to F5), then straightened to orthogonal centrelines.
 - 5 ft (ADA) ring around each tree trunk; pinch points noted where units come close (min 32" per ADA 403.5.1 for short lengths).
 - Modeled in `Design V Site Model_pines_2.1_v12.3dm`, layer "SUBSTRUCTURE (bridges v2, hand sketch)". The older top-floor bridges (v1) are kept but turned off.
