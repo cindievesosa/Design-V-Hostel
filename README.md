@@ -29,20 +29,20 @@ A hostel built inside and above the ruin of the Smallpox Hospital at the south t
 | [`10_precedents/`](10_precedents) | Scaffold building precedents and whole-building image precedents |
 | [`11_render_style_guide/`](11_render_style_guide) | The pastel collage "Indoor Garden" render style, with scripts |
 | [`12_final_presentation/`](12_final_presentation) | **Final review deck (11x17 .pptx + PDF)**, presentation renders, colour palette |
-| [`models/`](models) | Index of every Rhino file, including the big ones on the Release page |
+| [`models/`](models) | Site model v12, whole-building model v9, and an index of every Rhino file |
 | [`docs/`](docs) | Project notes: program, floors, units, materials, decisions |
 
 ## Most current 3D models
 
-The large models are over GitHub's 100 MB file limit, so they are attached to the **[Releases page](../../releases)** of this repo. See [`models/README.md`](models/README.md) for the full list.
+The newest site model is in [`models/`](models), stored with Git LFS because it is over GitHub's 100 MB limit. The other big models are kept in the Claude project files. See [`models/README.md`](models/README.md) for the full list.
 
 | File | Where | What it is |
 |---|---|---|
 | `models/Hostel_Whole_Building_v9.3dm` (69 MB) | In the repo | **Newest whole-building model.** Every plan update: bridges with tree-trunk holes, unit windows, F1/F2 rooms, cafe (no site) |
-| `Design V Site Model_pines_2.1_v12.3dm` (318 MB) | Release | Newest combined site model. Site + ruin + hostel massing 2.1 + umbrella pines + hand-sketched bridges F2 to F5 |
-| `Massing_Rhino_2.1.3dm` (78 MB) | Release | Latest hostel massing on its own |
-| `axon low file.3dm` (114 MB) | Release | Source of the exploded axon drawing |
-| `Design V Site Model.3dm` (118 MB) | Release | Clean base site model (no hostel) |
+| `Design V Site Model_pines_2.1_v12.3dm` (318 MB) | `models/` (LFS) | Newest combined site model. Site + ruin + hostel massing 2.1 + umbrella pines + hand-sketched bridges F2 to F5 |
+| `Massing_Rhino_2.1.3dm` (78 MB) | Project files only | Latest hostel massing on its own |
+| `axon low file.3dm` (114 MB) | Project files only | Source of the exploded axon drawing |
+| `Design V Site Model.3dm` (118 MB) | Project files only | Clean base site model (no hostel) |
 | Unit and detail files (under 3 MB each) | In the unit folders | 8-bed dorm, 8-bed shared bath, ADA room, shower rooms, lobby glass detail, physical site model |
 
 Ignore layers that are turned off in the Rhino files; they hold older versions.

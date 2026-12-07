@@ -2,12 +2,18 @@
 
 Units are feet unless noted. Ignore layers that are turned off; they hold older versions.
 
-## On the Releases page (too big for the repo)
-Download from the repo's **Releases** page, release `models-2026-11-30`.
+## Newest site model (in this folder, stored with Git LFS)
+Click the file on GitHub and press **Download raw file**. Cloning needs Git LFS installed.
 
 | File | Size | What it is |
 |---|---|---|
-| `Design V Site Model_pines_2.1_v12.3dm` | 318 MB | **Newest combined model.** Site + Smallpox ruin masonry + hostel massing 2.1 + 934 umbrella pines + F1 lobby + hand-sketched bridges F2 to F5 (layer "SUBSTRUCTURE (bridges v2, hand sketch)") |
+| `models/Design V Site Model_pines_2.1_v12.3dm` | 318 MB | **Newest combined site model.** Site + Smallpox ruin masonry + hostel massing 2.1 + 934 umbrella pines + F1 lobby + hand-sketched bridges F2 to F5 (layer "SUBSTRUCTURE (bridges v2, hand sketch)") |
+
+## Not uploaded (kept in the Claude project files)
+Too big for a normal GitHub file, and already contained in the v12 site model above.
+
+| File | Size | What it is |
+|---|---|---|
 | `Massing_Rhino_2.1.3dm` | 78 MB | Latest hostel massing on its own (F4/F5 frame, tree concept) |
 | `axon low file.3dm` | 114 MB | Source of the exploded axon drawing |
 | `Design V Site Model.3dm` | 118 MB | Clean base site model of Roosevelt Island (no hostel) |
