@@ -1,6 +1,6 @@
 # build render groups for a perspective section. usage: scene.py <axis y|x> <cut> <keep: -1 keep below cut, +1 above> <outdir>
 XBEAM=lambda d: 'Timber Roof' in d['layer'] and (d['V'][:,2].max()-d['V'][:,2].min())>0.9   # Cindi: only the original structure's beams (no lobby roof joists)
-NOFURN=lambda L: L[:2] in ('10','11') or 'furniture' in L.lower() or 'reception' in L.lower()   # Cindi: no interior furniture
+NOFURN=lambda L: os.environ.get('NOFURN') and (L[:2] in ('10','11') or 'furniture' in L.lower() or 'reception' in L.lower())   # set NOFURN=1 to hide furniture (Cindi showed it again 2026-12-07)
 import sys,os,json,pickle,colorsys,collections,numpy as np
 AX,CUT,KEEP,OUT=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; os.makedirs(OUT,exist_ok=True)
 ai=1 if AX=='y' else 0

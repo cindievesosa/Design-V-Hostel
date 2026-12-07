@@ -29,7 +29,7 @@ A hostel built inside and above the ruin of the Smallpox Hospital at the south t
 | [`10_precedents/`](10_precedents) | Scaffold building precedents and whole-building image precedents |
 | [`11_render_style_guide/`](11_render_style_guide) | The pastel collage "Indoor Garden" render style, with scripts |
 | [`12_final_presentation/`](12_final_presentation) | **Final review deck v47 (11x17 .pptx + PDF)**, presentation renders, colour palette |
-| [`13_perspective_sections/`](13_perspective_sections) | Perspective long section A, cut key, cut editor, scripts |
+| [`13_perspective_sections/`](13_perspective_sections) | Perspective long section A and short section B, cut key, cut editor, scripts |
 | [`14_furniture/`](14_furniture) | Furniture taxonomy (every piece counted and coded) and the furniture layout editor |
 | [`models/`](models) | Site model v12, whole-building model v9, and an index of every Rhino file |
 | [`docs/`](docs) | Project notes: program, floors, units, materials, decisions |
