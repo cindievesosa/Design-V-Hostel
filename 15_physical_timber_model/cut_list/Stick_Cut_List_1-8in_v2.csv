@@ -1,0 +1,21 @@
+Group,Member,Qty,Length mm,Length in
+Floor 1 (+0 to +14),Columns,43,40.12,1.580
+Floor 2 (+14 to +28),Columns,36,38.97,1.534
+Floor 3 (+28 to +42),Columns,36,38.97,1.534
+Floor 4 (+42 to +56),Columns,36,38.97,1.534
+Beams at +14,Beams E-W (20 ft bay),22,58.02,2.284
+Beams at +14,Beams E-W (30 ft bay),10,89.78,3.535
+Beams at +14,Beams N-S (19 ft bay),16,54.85,2.159
+Beams at +14,Beams N-S (21 ft bay),15,61.20,2.409
+Beams at +28,Beams E-W (20 ft bay),15,58.02,2.284
+Beams at +28,Beams E-W (30 ft bay),10,89.78,3.535
+Beams at +28,Beams N-S (19 ft bay),19,54.85,2.159
+Beams at +28,Beams N-S (21 ft bay),8,61.20,2.409
+Beams at +42,Beams E-W (20 ft bay),15,58.02,2.284
+Beams at +42,Beams E-W (30 ft bay),13,89.78,3.535
+Beams at +42,Beams N-S (19 ft bay),20,54.85,2.159
+Beams at +42,Beams N-S (21 ft bay),8,61.20,2.409
+Beams at +56,Beams E-W (20 ft bay),11,58.02,2.284
+Beams at +56,Beams E-W (30 ft bay),12,89.78,3.535
+Beams at +56,Beams N-S (19 ft bay),20,54.85,2.159
+Beams at +56,Beams N-S (21 ft bay),8,61.20,2.409

@@ -3,7 +3,7 @@
 **Student:** Cindi Sosa  
 **Course:** ARCH 3512, Design V  
 **Professor:** Miguel Maldonado  
-**Last organized:** 7 Dec 2026
+**Last organized:** 8 Dec 2026
 
 A hostel built inside and above the ruin of the Smallpox Hospital at the south tip of Roosevelt Island, next to Four Freedoms Park. The ruin's masonry walls stay; a mass-timber frame rises through them, and the sleeping units sit at different heights on that frame like fruit on a tree, linked by CLT bridges that weave around the existing trees.
 
@@ -31,6 +31,7 @@ A hostel built inside and above the ruin of the Smallpox Hospital at the south t
 | [`12_final_presentation/`](12_final_presentation) | **Final review deck v47 (11x17 .pptx + PDF)**, presentation renders, colour palette |
 | [`13_perspective_sections/`](13_perspective_sections) | Perspective long section A and short section B, cut key, cut editor, scripts |
 | [`14_furniture/`](14_furniture) | Furniture taxonomy (every piece counted and coded) and the furniture layout editor |
+| [`15_physical_timber_model/`](15_physical_timber_model) | **1/8" physical timber frame model:** joints to 3D print (print-ready Rhino file), wood stick cut list, frame + units Rhino file, 3D viewer |
 | [`models/`](models) | Site model v12, whole-building model v9, and an index of every Rhino file |
 | [`docs/`](docs) | Project notes: program, floors, units, materials, decisions |
 
