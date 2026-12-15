@@ -1,0 +1,3 @@
+v14: units true to the v78 plans: footprints clipped to the plan rectangles (stray P-5/P-6 pieces and 4B-2 extras dropped), 8B-3 moved 3.25 ft north to its plan spot (PV follows), all units scaled from 9-11 to 12 ft tall (PV lifted onto the 12 ft roofs), multi-pane glazing objects drawn as glass (6B-1 big window, 4B-4/4B-6/4B-7 glass walls were showing as solid skin). Footings under columns as v13.
+RES=3400 O3=232 OF=70 python3 axon_v12.py v14.pkl people.pkl ax12
+ICONS=1 ICONDIR=icons/muted/ python3 ../scripts_tree_building_v13/compose_v13.py tree_v8.png ax12.png ax12_view.json people.pkl Montserrat-500.ttf dia14

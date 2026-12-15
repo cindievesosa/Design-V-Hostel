@@ -1,0 +1,163 @@
+# Exploded axon of the whole hostel (v14 model) for the tree concept diagram.
+# usage: python3 axon.py v14.pkl people.pkl out_stem
+# layers bottom->top: ruin walls (bark), timber frame + cores (trunk), bridges (branches), units (fruit), PV (leaves)
+import sys, os, pickle, json, numpy as np, numba
+from PIL import Image
+SRC, PEOPLE, STEM = sys.argv[1:4]
+AZ = float(os.environ.get('AZ', 225))      # camera azimuth (deg, 0 = from +x)
+EL = float(os.environ.get('EL', 32))
+OFF = dict(ruin=0.0, frame=float(os.environ.get('O1', 70)), deck=float(os.environ.get('O2', 135)),
+           unit=float(os.environ.get('O3', 185)), pv=float(os.environ.get('O4', 240)))
+W = H = int(os.environ.get('RES', 3200))
+O = pickle.load(open(SRC, 'rb'))
+UNITC = {'8B': '#DDB7BF', '6B': '#C5D6C6', '4B': '#C2D1DC', 'P-': '#E9E2D5', 'AD': '#E9E2D5', 'SR': '#DCE8DB'}
+
+
+def classify(o):
+    L = o['layer']; last = L.split('::')[-1].lower(); e = np.ptp(o['V'], 0)
+    if L.startswith('01'): return 'ruin', '#E4E6E9'
+    if L.startswith('02'):
+        return ('frame', '#C9B79F') if e[2] > max(e[0], e[1]) else ('frame', '#DDD1BF')
+    if L.startswith('03'):
+        if 'railing' in last: return None
+        return 'frame', '#EEF0F2'
+    if L.startswith('14') and 'piers' in last: return 'frame', '#E6E8EA'
+    if L.startswith('13'): return ('frame', '#C2D1DC') if 'glass' in last else ('frame', '#E8EAEC')
+    if L.startswith('07'): return 'deck', '#EEE8DF'
+    if L.startswith('08') and last == 'shell':
+        code = L.split('::')[-2][:2]
+        return 'unit', UNITC.get(code, '#E9E2D5')
+    if L.startswith('12'): return ('pv', '#AEBBC8') if 'panel' in last else ('pv', '#9AA1A9')
+    return None
+
+
+TV, TK, TC, TO = [], [], [], []
+for i, o in enumerate(O):
+    k = classify(o)
+    if k is None: continue
+    V = o['V'].astype(np.float64)[o['F']].copy()
+    V[..., 2] += OFF[k[0]]
+    TV.append(V); TK += [k[0]] * len(V); TC += [k[1]] * len(V); TO.append(np.full(len(V), i))
+TV = np.concatenate(TV); TK = np.array(TK); TC = np.array(TC); TO = np.concatenate(TO)
+N = np.cross(TV[:, 1] - TV[:, 0], TV[:, 2] - TV[:, 0]); A = np.linalg.norm(N, axis=1); ok = A > 1e-10
+TV, TK, TC, TO, N = TV[ok], TK[ok], TC[ok], TO[ok], N[ok] / A[ok][:, None]
+
+# view frame
+az, el = np.radians(AZ), np.radians(EL)
+cam = np.array([np.cos(az) * np.cos(el), np.sin(az) * np.cos(el), np.sin(el)])   # towards camera
+D = -cam
+R = np.cross(D, [0, 0, 1.0]); R /= np.linalg.norm(R)
+U = np.cross(R, D)
+N = N * np.where((N @ D) > 0, -1, 1)[:, None]
+DP = (N * TV[:, 0]).sum(1)
+# facets: merge coplanar same-colour pieces; ruin keeps each stone object
+ck = np.unique(TC, return_inverse=True)[1]
+key = np.c_[np.where(TK == 'ruin', TO, -1), ck, np.round(N * 30).astype(int), np.round(DP * 4).astype(int)]
+_, FAC = np.unique(key, axis=0, return_inverse=True); FAC = FAC.reshape(-1).astype(np.int32)
+NF = FAC.max() + 1
+FK = np.empty(NF, object); FC = np.empty(NF, object); FN = np.zeros((NF, 3))
+FK[FAC] = TK; FC[FAC] = TC; FN[FAC] = N
+
+su, sv, sd = TV @ R, TV @ U, TV @ D
+pad = 0.04
+u0, u1, v0, v1 = su.min(), su.max(), sv.min(), sv.max()
+S = min(W * (1 - 2 * pad) / (u1 - u0), H * (1 - 2 * pad) / (v1 - v0))
+W = int((u1 - u0) * S / (1 - 2 * pad)); H = int((v1 - v0) * S / (1 - 2 * pad))
+ox, oy = W * pad - u0 * S, H * pad + v1 * S
+sx, sy = ox + su * S, oy - sv * S
+json.dump(dict(R=R.tolist(), U=U.tolist(), S=S, ox=ox, oy=oy, W=W, H=H, OFF=OFF), open(STEM + '_view.json', 'w'))
+
+
+@numba.njit(cache=True)
+def raster(sx, sy, d, fid, zb, ib):
+    Hh, Ww = zb.shape
+    for t in range(sx.shape[0]):
+        x0, x1, x2 = sx[t, 0], sx[t, 1], sx[t, 2]; y0, y1, y2 = sy[t, 0], sy[t, 1], sy[t, 2]
+        ar = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+        if abs(ar) < 1e-9: continue
+        xa = max(int(np.floor(min(x0, x1, x2))), 0); xb = min(int(np.ceil(max(x0, x1, x2))), Ww - 1)
+        ya = max(int(np.floor(min(y0, y1, y2))), 0); yb = min(int(np.ceil(max(y0, y1, y2))), Hh - 1)
+        for py in range(ya, yb + 1):
+            fy = py + 0.5
+            for px in range(xa, xb + 1):
+                fx = px + 0.5
+                w0 = ((x1 - fx) * (y2 - fy) - (x2 - fx) * (y1 - fy)) / ar
+                w1 = ((x2 - fx) * (y0 - fy) - (x0 - fx) * (y2 - fy)) / ar
+                w2 = 1.0 - w0 - w1
+                if w0 < -1e-7 or w1 < -1e-7 or w2 < -1e-7: continue
+                dd = w0 * d[t, 0] + w1 * d[t, 1] + w2 * d[t, 2]
+                if dd < zb[py, px]:
+                    zb[py, px] = dd; ib[py, px] = fid[t]
+
+
+glass = (TC == '#C2D1DC') & (TK != 'unit')
+def run(mask):
+    zb = np.full((H, W), np.inf); ib = np.full((H, W), -1, np.int32)
+    raster(sx[mask], sy[mask], sd[mask], FAC[mask], zb, ib); return zb, ib
+ZO, IO = run(~glass); ZG, IG = run(glass); IG[ZG >= ZO] = -1
+print('rendered', W, H)
+
+
+def rgb(h): h = h.lstrip('#'); return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
+FCOL = np.array([rgb(c) for c in FC])
+light = np.array([-0.35, -0.55, 0.76]); light /= np.linalg.norm(light)
+shade = 0.80 + 0.20 * np.clip(FN @ light, 0, 1)
+shade = np.where(np.abs(FN[:, 2]) > 0.95, 1.0, shade)          # tops stay full colour
+img = np.full((H, W, 3), 255.0); alpha = np.zeros((H, W))
+m = IO >= 0
+img[m] = FCOL[IO[m]] * shade[IO[m]][:, None]; alpha[m] = 1
+yy, xx = np.nonzero(m)
+fk = FK[IO[m]]
+# speckle grain on timber + stone
+rng = np.random.default_rng(3)
+for kd, rate, cols in (('frame', 0.01, ['#B5A386', '#F3EEE6']), ('ruin', 0.006, ['#9AA0A7', '#C3C8CD', '#FFFFFF'])):
+    sel = np.nonzero(fk == kd)[0]; n = int(len(sel) * rate)
+    s = rng.choice(sel, n, replace=False); cc = np.array([rgb(c) for c in cols])[rng.integers(0, len(cols), n)]
+    img[yy[s], xx[s]] = img[yy[s], xx[s]] * 0.4 + cc * 0.6
+gm = IG >= 0
+img[gm] = img[gm] * 0.5 + rgb('#C2D1DC') * 0.5; alpha[gm] = 1
+# lines from facet ids
+I = IO; Z = ZO
+ln = np.zeros((H, W))
+for a, b in (((slice(None), slice(1, None)), (slice(None), slice(None, -1))),
+             ((slice(1, None), slice(None)), (slice(None, -1), slice(None)))):
+    ia, ib_ = I[a], I[b]; diff = ia != ib_
+    bg = (ia < 0) | (ib_ < 0)
+    both_ruin = (~bg) & (FK[np.maximum(ia, 0)] == 'ruin') & (FK[np.maximum(ib_, 0)] == 'ruin')
+    jump = np.abs(np.where(bg, 1e9, Z[a] - Z[b])) > 1.5
+    w = np.where(diff & (bg | jump), 1.0, np.where(diff & both_ruin, 0.35, np.where(diff, 0.7, 0)))
+    ln[a] = np.maximum(ln[a], w); ln[b] = np.maximum(ln[b], w)
+LC = rgb('#4A5058')
+k = ln[..., None] * 0.85
+img = img * (1 - k) + LC * k
+alpha = np.maximum(alpha, ln * 0.85)
+np.save(STEM + '_depth.npy', np.where(np.isinf(ZO), 1e9, ZO).astype(np.float32))
+out = np.dstack([np.clip(img, 0, 255), alpha * 255]).astype(np.uint8)
+Image.fromarray(out, 'RGBA').save(STEM + '.png')
+print('saved', STEM + '.png')
+# anchors for the concept diagram: a visible pixel on the left side of each layer, + deck-top spots for people
+anc = {}
+for kd in ('ruin', 'frame', 'deck', 'unit', 'pv'):
+    sel = np.nonzero(fk == kd)[0]
+    if kd == 'frame':   # prefer columns (sandstone)
+        sel = sel[np.array([FC[i] == '#C9B79F' for i in IO[m][sel]])]
+    px_, py_ = xx[sel], yy[sel]
+    lim = np.percentile(px_, 12)
+    s2 = px_ <= lim
+    j = np.argsort(py_[s2])[len(py_[s2]) // 2]
+    anc[kd] = [int(px_[s2][j]), int(py_[s2][j])]
+up = (fk == 'deck') & (FN[IO[m]][:, 2] > 0.9)
+cand = np.c_[xx[up], yy[up]]
+rng2 = np.random.default_rng(int(os.environ.get('PSEED', 4)))
+rng2.shuffle(cand)
+spots = []
+for p in cand:
+    # need deck under the whole figure footprint (5 px either side)
+    x_, y_ = p
+    if all(abs(x_ - q[0]) > 120 or abs(y_ - q[1]) > 60 for q in spots):
+        ok_ = all(0 <= x_ + dx < W and IO[y_, x_ + dx] >= 0 and FK[IO[y_, x_ + dx]] == 'deck' for dx in (-12, 0, 12))
+        if ok_: spots.append([int(x_), int(y_)])
+    if len(spots) >= 14: break
+v = json.load(open(STEM + '_view.json')); v['anchors'] = anc; v['people_spots'] = spots
+json.dump(v, open(STEM + '_view.json', 'w'))
+print('anchors', anc, 'spots', len(spots))

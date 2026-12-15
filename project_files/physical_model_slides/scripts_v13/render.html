@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>render</title>
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-500-normal.woff);font-weight:500}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff);font-weight:700}
+html,body{margin:0;background:#0A0A0B;width:1700px;height:1100px;overflow:hidden;font-family:M,sans-serif;color:#E9E2D5}
+#c{position:absolute;inset:0}
+.cap{position:absolute;font-weight:500;letter-spacing:.02em}
+.small{font-size:15px;color:#9A968F;line-height:1.6}
+.big{font-size:22px;font-weight:700;color:#E9E2D5}
+.num{font-size:44px;font-weight:700;color:#C9B79F}
+svg{position:absolute;inset:0}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="c"></div><svg id="ov" width="1700" height="1100"></svg>
+<script type="module">
+import * as THREE from 'three';
+import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
+import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+const W=1700,H=1100, SQ=new URLSearchParams(location.search).get('s')||'1', S=+SQ||0;
+const UCOL={'8B':'#DDB7BF','6B':'#C5D6C6','4B':'#C2D1DC','P-':'#E9E2D5','AD':'#E9E2D5','SR':'#DCE8DB'};
+const WOOD='#C9B79F', CHALK='#E9E2D5';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(2);renderer.setSize(W,H);renderer.setClearColor(0x0A0A0B,1);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.getElementById('c').appendChild(renderer.domElement);
+
+// speckled wood grain texture
+function woodTex(){const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');
+ g.fillStyle=WOOD;g.fillRect(0,0,512,64);let r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+ for(let i=0;i<90;i++){const y=rnd()*64;g.strokeStyle=`rgba(${120+rnd()*40|0},${95+rnd()*30|0},${70+rnd()*20|0},${.10+rnd()*.18})`;g.lineWidth=.6+rnd()*1.6;
+  g.beginPath();g.moveTo(0,y);for(let x=0;x<=512;x+=32)g.lineTo(x,y+Math.sin(x/70+i)*1.5);g.stroke();}
+ for(let i=0;i<900;i++){g.fillStyle=`rgba(90,70,50,${rnd()*.25})`;g.fillRect(rnd()*512,rnd()*64,1+rnd()*2,1)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t}
+const WT=woodTex();
+const woodMat=new THREE.MeshStandardMaterial({map:WT,roughness:.85});
+const jointMat=new THREE.MeshStandardMaterial({color:CHALK,roughness:.6,flatShading:true});
+const edgeMat=new THREE.LineBasicMaterial({color:0x3a342c,transparent:true,opacity:.55});
+
+function stick(a,b,w,scene,mat=woodMat){ // a,b endpoints (Vector3), w width
+ const L=a.distanceTo(b);const g=new THREE.BoxGeometry(L,w,w);const uv=g.attributes.uv;
+ for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*L/40);
+ const m=new THREE.Mesh(g,mat);m.position.copy(a).add(b).multiplyScalar(.5);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),b.clone().sub(a).normalize());
+ m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+function meshFrom(o,mat,scene){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.v,3));g.setIndex(o.f);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+function lights(scene,target,R){
+ scene.add(new THREE.HemisphereLight(0xf2f4f7,0x8f8a84,1.6));
+ const d=new THREE.DirectionalLight(0xfff4e6,2.4);d.position.copy(target).add(new THREE.Vector3(-.6,-1,1.4).multiplyScalar(R));d.target.position.copy(target);
+ d.castShadow=true;d.shadow.mapSize.set(4096,4096);const s=d.shadow.camera;s.left=s.bottom=-R;s.right=s.top=R;s.near=1;s.far=R*5;d.shadow.bias=-0.0004;d.shadow.normalBias=.05;
+ scene.add(d,d.target);
+ const rim=new THREE.DirectionalLight(0xbfd2e6,.9);rim.position.copy(target).add(new THREE.Vector3(1,1,.4).multiplyScalar(R));scene.add(rim);}
+function ortho(dir,center,halfW,up=new THREE.Vector3(0,0,1)){const cam=new THREE.OrthographicCamera(-halfW,halfW,halfW*H/W,-halfW*H/W,1,5000);
+ cam.up.copy(up);cam.position.copy(center).add(dir.clone().normalize().multiplyScalar(1500));cam.lookAt(center);cam.updateProjectionMatrix();return cam}
+function shadowFloor(scene,z,size,cx,cy){const p=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity:.55,color:0x000000}));
+ p.position.set(cx,cy,z);p.receiveShadow=true;scene.add(p)}
+function fit(cam,pts,margin=1.08,offx=0,offy=0){cam.updateMatrixWorld();let a=[1e9,-1e9,1e9,-1e9];
+ for(const p of pts){const v=p.clone().applyMatrix4(cam.matrixWorldInverse);a[0]=Math.min(a[0],v.x);a[1]=Math.max(a[1],v.x);a[2]=Math.min(a[2],v.y);a[3]=Math.max(a[3],v.y)}
+ const cx=(a[0]+a[1])/2,cy=(a[2]+a[3])/2;let hw=(a[1]-a[0])/2*margin,hh=(a[3]-a[2])/2*margin;if(hw/hh<W/H)hw=hh*W/H;else hh=hw*H/W;
+ cam.left=cx-hw+offx*hw;cam.right=cx+hw+offx*hw;cam.top=cy+hh+offy*hh;cam.bottom=cy-hh+offy*hh;cam.updateProjectionMatrix()}
+function corners(b){const r=[];for(const x of [b[0],b[3]])for(const y of [b[1],b[4]])for(const z of [b[2],b[5]])r.push(new THREE.Vector3(x,y,z));return r}
+const ov=document.getElementById('ov');
+function txt(x,y,s,cls,anchor='start'){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',anchor);
+ t.setAttribute('class',cls);t.textContent=s;ov.appendChild(t);return t}
+function line(x1,y1,x2,y2,col='#8A857D',w=1.2,dash){const l=document.createElementNS('http://www.w3.org/2000/svg','line');Object.entries({x1,y1,x2,y2,stroke:col,'stroke-width':w}).forEach(([k,v])=>l.setAttribute(k,v));
+ if(dash)l.setAttribute('stroke-dasharray',dash);ov.appendChild(l)}
+const st=document.createElementNS('http://www.w3.org/2000/svg','style');
+st.textContent=`.s{font:500 15px M;fill:#9A968F;letter-spacing:.03em}.b{font:700 22px M;fill:#E9E2D5}.n{font:700 40px M;fill:#C9B79F}.d{font:500 16px M;fill:#E9E2D5}`;ov.appendChild(st);
+
+const geom=S==1||S==3||SQ=='1b'?await (await fetch('geom.json')).json():null;
+const scene=new THREE.Scene();let cam;
+function addFrame(filter=()=>true){
+ for(const s of geom.sticks){const c=[(s[0]+s[3])/2,(s[1]+s[4])/2,(s[2]+s[5])/2];const d=[s[3]-s[0],s[4]-s[1],s[5]-s[2]];const ax=d.indexOf(Math.max(...d));
+  if(!filter(c))continue;const a=new THREE.Vector3(...c),b=a.clone();a.setComponent(ax,c[ax]-d[ax]/2);b.setComponent(ax,c[ax]+d[ax]/2);stick(a,b,3.175,scene)}
+ for(const j of geom.joints){const m=meshFrom(j,jointMat,scene);}
+}
+function unitColor(n){const k=n.replace('UNIT ','').slice(0,2);return UCOL[k]||CHALK}
+function addUnits(filter=()=>true){for(const u of geom.units){const mat=new THREE.MeshStandardMaterial({color:unitColor(u.n),roughness:.75,flatShading:true,side:THREE.DoubleSide});const m=meshFrom(u,mat,scene);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,25),new THREE.LineBasicMaterial({color:0x2c2f33,transparent:true,opacity:.45}));scene.add(e)}}
+
+if(S==1){ // hero axon: frame + joints + units
+ addFrame();addUnits();
+ const ctr=new THREE.Vector3(-5,118,85);
+ shadowFloor(scene,0,1400,0,120);lights(scene,ctr,420);
+ cam=ortho(new THREE.Vector3(1.05,-1.25,1.0),ctr,330);fit(cam,corners([-262,-40,0,252,281,219]),1.12,-0.02,-0.04);
+ const fl=new THREE.DirectionalLight(0xffffff,.9);fl.position.copy(cam.position);scene.add(fl);
+ renderer.render(scene,cam);
+ txt(70,1010,'PHYSICAL MODEL  ·  1/8" = 1\'-0"','b');
+ txt(70,1040,'373 timber sticks  ·  151 printed joints  ·  34 printed units  ·  levels at 14 ft','s');
+}
+if(S==3){ // elevation from the west: units sitting in the 14 ft frame
+ const x0=-262,x1=-150;
+ addFrame(c=>c[0]>x0&&c[0]<x1);
+ for(const u of geom.units){const xs=u.v.filter((_,i)=>i%3==0);if(Math.min(...xs)<x1-20){const mat=new THREE.MeshStandardMaterial({color:unitColor(u.n),roughness:.8,flatShading:true});meshFrom(u,mat,scene)}}
+ const ctr=new THREE.Vector3(-200,121,92);lights(scene,ctr,420);
+ renderer.shadowMap.enabled=false;cam=ortho(new THREE.Vector3(-1,0,0),ctr,200);fit(cam,corners([-262,-40,0,-150,281,219]),1.0,0,0);
+ {const l=cam.left,r=cam.right,hw=(r-l)/2*1.32,cx=(l+r)/2;cam.left=cx-hw;cam.right=cx+hw;const hh=hw*H/W,cy=(cam.top+cam.bottom)/2+0.02*hh;cam.top=cy+hh;cam.bottom=cy-hh;cam.updateProjectionMatrix()}
+ const fl=new THREE.DirectionalLight(0xffffff,1.0);fl.position.copy(cam.position).add(new THREE.Vector3(0,-300,400));scene.add(fl);
+ renderer.render(scene,cam);
+ const P=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]};
+ const yL=292;const lv=[0,44.45,88.9,133.35,177.8];const nm=['+0','+14\'','+28\'','+42\'','+56\''];
+ lv.forEach((z,i)=>{const [x0,y]=P(-200,yL,z);const x=x0-20;line(x-90,y,x+12,y,'#6E6A64',1,'4 5');txt(x-100,y+6,nm[i],'d','end');
+  if(i){const [,yp]=P(-200,yL,lv[i-1]);line(x-40,y,x-40,yp,'#C9B79F',1.4);line(x-48,y,x-32,y,'#C9B79F',1.4);txt(x-52,(y+yp)/2+6,'14\'-0"','s','end');}});
+ // unit 12 ft dimension on right, using 8B-1 at top-right (y 238-279, z 178.9-218)
+ const yR=-46;const [xa,ya]=P(-200,yR,178.9),[,yb]=P(-200,yR,217.5);
+ line(xa+20,ya,xa+20,yb,'#DDB7BF',1.4);line(xa+12,ya,xa+28,ya,'#DDB7BF',1.4);line(xa+12,yb,xa+28,yb,'#DDB7BF',1.4);txt(xa+38,(ya+yb)/2+5,'12\'-0" unit','d');
+ txt(70,1040,'Units sit on the beams between the printed joints: 12 ft units in a 14 ft level','s');
+}
+if(S==2){ // the five printed joints with stick stubs
+ const J=await (await fetch('joints1.json')).json();
+ const info=[['3-way corner',15,'top corners'],['4-way T',43,'top T + middle corners, on its side'],['5-way cross',58,'top crosses + middle T, on its side'],['4-way flat cross',8,'middle straight runs'],['6-way',27,'middle crossings']];
+ const order=[0,1,3,2,4];const gap=39;
+ order.forEach((k,i)=>{const j=J[k];const g=new THREE.Group();scene.add(g);
+  const JC2=['#DDB7BF','#6E89A6','#7A8F6B','#A8BDA7','#A79AB2'];const m=meshFrom(j,new THREE.MeshStandardMaterial({color:JC2[k],roughness:.55,flatShading:true}),g);const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,30),new THREE.LineBasicMaterial({color:0x6d665c}));g.add(e);
+  const c=new THREE.Vector3(...j.core);
+  for(const [a,s] of j.arms){const d=new THREE.Vector3();d.setComponent(a,s);
+   const p0=c.clone().add(d.clone().multiplyScalar(2.7375+9.5)), p1=c.clone().add(d.clone().multiplyScalar(2.7375+9.5+10));
+   stick(p0,p1,3.175,g);
+   // dashed guide into the socket
+   const lg=new THREE.BufferGeometry().setFromPoints([c.clone().add(d.clone().multiplyScalar(2.7375)),p0]);const ln=new THREE.Line(lg,new THREE.LineDashedMaterial({color:0x9A968F,dashSize:.6,gapSize:.5}));ln.computeLineDistances();g.add(ln)}
+  g.position.set(i*gap,0,0)});
+ const ctr=new THREE.Vector3(2*gap,0,0);lights(scene,ctr,160);
+ const dir=new THREE.Vector3(1,-1.25,.95).normalize();
+ // shift view so all five sit in a row on screen: use camera right vector
+ cam=ortho(dir,ctr.clone().add(new THREE.Vector3(0,0,-14)),100);
+ // place groups along the camera's right axis instead of world x so they line up horizontally
+ const right=new THREE.Vector3().crossVectors(dir.clone().negate(),cam.up).normalize();
+ scene.children.filter(o=>o.isGroup).forEach((g,i)=>g.position.copy(right.clone().multiplyScalar((i-2)*gap)).add(ctr));
+ renderer.render(scene,cam);
+ order.forEach((k,i)=>{const x=W/2+(i-2)*gap*(W/2)/100;const y=800;
+  txt(x,y,info[k][0],'b','middle');txt(x,y+52,'× '+info[k][1],'n','middle');txt(x,y+86,info[k][2],'s','middle')});
+ txt(70,1040,'151 printed joints + 2 spares of each  ·  sockets 3.47 mm square for 1/8" sticks','s');
+}
+if(S==4){ // stick kit to scale
+ const K=[['W-01','Ground floor column',40.12,'1.580"',43],['W-02','Upper column, F2 to F4',38.97,'1.534"',108],['W-03','Beam, 30 ft bay',89.78,'3.535"',45],
+  ['W-04','Beam, 21 ft bay',61.20,'2.409"',39],['W-05','Beam, 20 ft bay',58.02,'2.284"',63],['W-06','Beam, 19 ft bay',54.85,'2.159"',75]];
+ const x0=0,dy=14;
+ K.forEach((k,i)=>{const y=-i*dy;const n=Math.min(5,Math.ceil(k[4]/20));
+  for(let j=0;j<n;j++){const a=new THREE.Vector3(x0,y-j*0.0,1.6+j*3.3),b=a.clone();b.x+=k[2];if(j==0)stick(a,b,3.175,scene)}});
+ shadowFloor(scene,0,600,40,-35);
+ const ctr=new THREE.Vector3(45,-35,0);lights(scene,ctr,160);
+ cam=ortho(new THREE.Vector3(0,-0.55,1),ctr,100);
+ const lo=[-55,-82,0,118,6,4];fit(cam,corners(lo),1.0,0,0);
+ renderer.render(scene,cam);
+ const P=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]};
+ K.forEach((k,i)=>{const y=-i*dy;const [xa,ya]=P(x0,y,1.6),[xb]=P(x0+k[2],y,1.6);
+  txt(xa-40,ya-4,k[0],'b','end');txt(xa-40,ya+22,k[1],'s','end');
+  line(xa,ya-34,xb,ya-34,'#6E6A64',1);line(xa,ya-42,xa,ya-26,'#6E6A64',1);line(xb,ya-42,xb,ya-26,'#6E6A64',1);
+  txt((xa+xb)/2,ya-44,k[2].toFixed(2)+' mm  ·  '+k[3],'s','middle');
+  const [xe]=P(112,y,1.6);txt(xe,ya+14,'× '+k[4],'n','end')});
+ txt(70,1040,'373 sticks, 1/8" square, cut to scale  ·  length = centre to centre minus 2.74 mm at each socket','s');
+}
+if(SQ=='1b'){ renderer.setClearColor(0xffffff,1);document.body.style.background='#fff';
+ st.textContent+=`.s{fill:#55524D}.b{fill:#1E1E1E}.d{fill:#1E1E1E}`; // v2 hero: frame + coloured joints + footings + grid, white outlines, section-detail wood
+ // wood texture from the beam-column node detail (connection/scripts_v3/node.js)
+ function nodeWood(hex,seed){const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.fillStyle=hex;g.fillRect(0,0,1024,1024);
+  let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<520;i++){const y=r()*1024,a=.03+r()*.07,dark=r()<.7;g.strokeStyle=dark?`rgba(120,95,65,${a})`:`rgba(255,250,240,${a})`;g.lineWidth=.6+r()*2.2;g.beginPath();
+   const amp=r()*5,f=.004+r()*.01,ph=r()*6;for(let x=-10;x<=1034;x+=16){const yy=y+amp*Math.sin(x*f+ph);x<0?g.moveTo(x,yy):g.lineTo(x,yy)}g.stroke()}
+  for(let i=0;i<9000;i++){const x=r()*1024,y=r()*1024,rad=.4+r()*1.3;g.fillStyle=r()<.8?`rgba(90,70,45,${.12+r()*.25})`:`rgba(255,255,255,${.2+r()*.3})`;g.beginPath();g.ellipse(x,y,rad*1.8,rad,0,0,7);g.fill()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+ const beamM=new THREE.MeshStandardMaterial({map:nodeWood(new URLSearchParams(location.search).get('bw')||'#DDB98A',7),roughness:.8}), colM=new THREE.MeshStandardMaterial({map:nodeWood(new URLSearchParams(location.search).get('cw')||'#D2A970',11),roughness:.8});
+ const TILE=30/12*3.175; // 30 in per tile, as in the detail
+ const edgePos=[];
+ const VIEW=new THREE.Vector3(1.05,-1.25,1.0).normalize();
+ // silhouette-only edges: an edge between a front-facing and a back-facing triangle (or an open edge of a front face)
+ function sil(geo,m4){const pos=geo.attributes.position,idx=geo.index;const n=idx?idx.count:pos.count;const P=[];const v=new THREE.Vector3();
+  for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);if(m4)v.applyMatrix4(m4);P.push(v.clone())}
+  const key=p=>`${p.x.toFixed(3)},${p.y.toFixed(3)},${p.z.toFixed(3)}`;const E=new Map();
+  for(let t=0;t<n;t+=3){const ii=[0,1,2].map(k=>idx?idx.getX(t+k):t+k);const a=P[ii[0]],b=P[ii[1]],c=P[ii[2]];
+   const nn=new THREE.Vector3().crossVectors(b.clone().sub(a),c.clone().sub(a));if(nn.lengthSq()<1e-12)continue;nn.normalize();const f=nn.dot(VIEW)>0;
+   for(const [p,q] of [[a,b],[b,c],[c,a]]){const k1=key(p),k2=key(q);const k=k1<k2?k1+'|'+k2:k2+'|'+k1;const e=E.get(k);if(e){e.f.push(f);e.n.push(nn)}else E.set(k,{p,q,f:[f],n:[nn]})}}
+  const out=[];for(const e of E.values()){const fr=e.f.filter(x=>x).length;if(fr>0&&fr<e.f.length||(e.f.length==1&&fr==1))out.push(e.p.x,e.p.y,e.p.z,e.q.x,e.q.y,e.q.z);else if(fr==2&&e.n.length==2&&e.n[0].dot(e.n[1])<0.87)creasePos.push(e.p.x,e.p.y,e.p.z,e.q.x,e.q.y,e.q.z)}return out}
+ const creasePos=[];
+ function addEdges(geo,mat4){edgePos.push(...sil(geo,mat4))}
+ // outer vs inner sticks: a beam is outer if it lacks a parallel beam (same level, overlapping span) on one side;
+ // a column is outer if its node has fewer than 4 beam directions at some level it touches
+ const SK=geom.sticks.map(s0=>{const c=[(s0[0]+s0[3])/2,(s0[1]+s0[4])/2,(s0[2]+s0[5])/2];const d=[s0[3]-s0[0],s0[4]-s0[1],s0[5]-s0[2]];return{s0,c,d,ax:d.indexOf(Math.max(...d))}});
+ const beams=SK.filter(k=>k.ax!=2);
+ const ov1=(k,o)=>{const a=k.ax;return Math.min(k.c[a]+k.d[a]/2,o.c[a]+o.d[a]/2)-Math.max(k.c[a]-k.d[a]/2,o.c[a]-o.d[a]/2)>1};
+ for(const k of beams){const p=1-k.ax;let lo=false,hi=false;
+  for(const o of beams){if(o===k||o.ax!==k.ax||Math.abs(o.c[2]-k.c[2])>1||!ov1(k,o))continue;if(o.c[p]<k.c[p]-1)lo=true;if(o.c[p]>k.c[p]+1)hi=true}
+  k.outer=!(lo&&hi)}
+ const nodeDirs=(x,y,z)=>{let n=new Set();for(const o of beams){if(Math.abs(o.c[2]-z)>3)continue;const a=o.ax,p=1-a;const q=[x,y];
+   if(Math.abs(o.c[p]-q[p])>1)continue;const e0=o.c[a]-o.d[a]/2,e1=o.c[a]+o.d[a]/2;if(Math.abs(e0-q[a])<4)n.add(a+'+');if(Math.abs(e1-q[a])<4)n.add(a+'-')}return n.size};
+ for(const k of SK.filter(k=>k.ax==2)){const top=k.c[2]+k.d[2]/2+1.6,bot=k.c[2]-k.d[2]/2-1.6;
+  k.outer=nodeDirs(k.c[0],k.c[1],top)<4||(bot>5&&nodeDirs(k.c[0],k.c[1],bot)<4)}
+ const edgeOut=[];const outW=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x2a2a2a,roughness:.9});const colIn=new THREE.MeshStandardMaterial({map:colM.map,roughness:.85,color:0xffffff,transparent:true,opacity:.5}),beamIn=new THREE.MeshStandardMaterial({map:beamM.map,roughness:.85,color:0xffffff,transparent:true,opacity:.5});
+ for(const k of SK){const {c,d,ax}=k;
+  const a=new THREE.Vector3(...c),b=a.clone();a.setComponent(ax,c[ax]-d[ax]/2);b.setComponent(ax,c[ax]+d[ax]/2);
+  const m=stick(a,b,3.175,scene,ax==2?colM:beamM);const uv=m.geometry.attributes.uv;const L=a.distanceTo(b);
+  for(let i=0;i<uv.count;i++){uv.setX(i,uv.getX(i)/(L/40)*L/TILE);uv.setY(i,uv.getY(i)*3.175/TILE)}
+  m.updateMatrixWorld();if(k.outer){edgeOut.push(...sil(m.geometry,m.matrixWorld))}else addEdges(m.geometry,m.matrixWorld)}
+ const JC={'3-way corner':'#DDB7BF','4-way T':'#6E89A6','5-way cross':'#7A8F6B','4-way flat cross (new)':'#A8BDA7','6-way':'#A79AB2'};
+ const jm={};for(const k in JC)jm[k]=new THREE.MeshStandardMaterial({color:JC[k],roughness:.55,flatShading:true});
+ const outerEnds=[];for(const k of SK)if(k.outer){const {c,d,ax}=k;for(const sg of [-1,1]){const e=[...c];e[ax]+=sg*d[ax]/2;outerEnds.push(e)}}
+ for(const j of geom.joints){const m=meshFrom(j,jm[j.n],scene);const V=j.v;let cx=0,cy=0,cz=0,n=V.length/3;for(let i=0;i<V.length;i+=3){cx+=V[i];cy+=V[i+1];cz+=V[i+2]}cx/=n;cy/=n;cz/=n;
+  const isOut=outerEnds.some(e=>Math.hypot(e[0]-cx,e[1]-cy,e[2]-cz)<6);
+  if(isOut){edgeOut.push(...sil(m.geometry))}else addEdges(m.geometry)}
+ const F=await (await fetch('footing.json')).json();const fm=new THREE.MeshStandardMaterial({color:'#B8BCC1',roughness:.8,flatShading:true});
+ const cols=geom.sticks.filter(s0=>s0[2]<0.01&&s0[5]-s0[2]>10);
+ for(const s0 of cols){const m=meshFrom(F,fm,scene);m.position.set((s0[0]+s0[3])/2,(s0[1]+s0[4])/2,0);m.updateMatrixWorld();addEdges(m.geometry,m.matrixWorld)}
+ const lg=new LineSegmentsGeometry();lg.setPositions(edgePos);
+ const lmat=new LineMaterial({color:0x1a1a1a,linewidth:1.0});lmat.resolution.set(W*2,H*2);
+ const ls=new LineSegments2(lg,lmat);scene.add(ls);
+ const lg2=new LineSegmentsGeometry();lg2.setPositions(edgeOut);const lmat2=new LineMaterial({color:0x1a1a1a,linewidth:3.4});lmat2.resolution.set(W*2,H*2);scene.add(new LineSegments2(lg2,lmat2));
+ {const cg=new LineSegmentsGeometry();cg.setPositions(creasePos);const cm=new LineMaterial({color:0x1a1a1a,linewidth:.55});cm.resolution.set(W*2,H*2);scene.add(new LineSegments2(cg,cm))}
+ console.log('outer',SK.filter(k=>k.outer).length,'of',SK.length);
+ // grid
+ const GX=[-258.8,-163.5,-100,-36.5,27,90.5,154,249.2],GXN=['1','2','3','4','5','6','7','8'],GXF=[30,20,20,20,20,20,30];
+ const GY=[-36.4,30.3,97,157.3,217.6,278],GYN=['A','B','C','D','E','F'],GYF=[21,21,19,19,19];
+ const ext=34, gp=[], zG=-16;
+ for(const x of GX)gp.push(x,GY[0]-ext-5,zG,x,GY[5]+8,zG);
+ for(const y of GY)gp.push(GX[0]-8,y,zG,GX[7]+ext+5,y,zG);
+ // floor-plan grid style (floor_plan_v78.py): thin black dash-dot, pattern 14-3-2-3
+ const gd=[];const PAT=[[0,6.36],[7.73,8.64]];const PER=10;
+ for(let i=0;i<gp.length;i+=6){const A=new THREE.Vector3(gp[i],gp[i+1],gp[i+2]),B=new THREE.Vector3(gp[i+3],gp[i+4],gp[i+5]);const L=A.distanceTo(B),d=B.clone().sub(A).normalize();
+  for(let t=0;t<L;t+=PER)for(const [a,b] of PAT){const t0=t+a,t1=Math.min(t+b,L);if(t0>=L)continue;const p0=A.clone().addScaledVector(d,t0),p1=A.clone().addScaledVector(d,t1);gd.push(p0.x,p0.y,p0.z,p1.x,p1.y,p1.z)}}
+ const gg=new LineSegmentsGeometry();gg.setPositions(gd);const gmat=new LineMaterial({color:0x000000,linewidth:.9});gmat.resolution.set(W*2,H*2);
+ scene.add(new LineSegments2(gg,gmat));
+ const ctr=new THREE.Vector3(-5,120,60);
+ lights(scene,ctr,420);
+ cam=ortho(new THREE.Vector3(1.05,-1.25,1.0),ctr,330);fit(cam,corners([-262-ext-20,-40-ext-20,-16,252+ext+20,281+ext+20,180]),1.06,0.03,0.0);
+ const fl=new THREE.DirectionalLight(0xffffff,.7);fl.position.copy(cam.position);scene.add(fl);
+ renderer.render(scene,cam);
+ const P=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]};
+ const NS='http://www.w3.org/2000/svg';
+ function bubble(x,y,t){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',16);c.setAttribute('fill','#ffffff');c.setAttribute('stroke','#000');c.setAttribute('stroke-width',.6);ov.appendChild(c);txt(x,y+6,t,'d','middle').setAttribute('style','font:500 16px M;fill:#000')}
+ const bo=12;
+ GX.forEach((x,i)=>{const [bx,by]=P(x,GY[0]-ext-bo,zG);bubble(bx,by,GXN[i])});
+ GY.forEach((y,i)=>{const [cx,cy]=P(GX[7]+ext+bo,y,zG);bubble(cx,cy,GYN[i])});
+ // dimension strings along the front edges (south: y=A side, west: x=1 side)
+ const dY=GY[0]-ext+8, dX=GX[7]+ext-8;
+ function dimSeg(p0,p1,t){const [x0,y0]=P(...p0),[x1,y1]=P(...p1);line(x0,y0,x1,y1,'#000',.5);
+  for(const [xx,yy] of [[x0,y0],[x1,y1]])line(xx-4,yy+4,xx+4,yy-4,'#000',.9);
+  const ang=Math.atan2(y1-y0,x1-x0)*180/Math.PI;const tt=txt((x0+x1)/2,(y0+y1)/2-8,t,'s','middle');tt.setAttribute('transform',`rotate(${ang} ${(x0+x1)/2} ${(y0+y1)/2})`);tt.setAttribute('style','font:500 15px M;fill:#1E1E1E')}
+ for(let i=0;i<7;i++)dimSeg([GX[i],dY,zG],[GX[i+1],dY,zG],GXF[i]+"'-0\"");
+ for(let i=0;i<5;i++)dimSeg([dX,GY[i],zG],[dX,GY[i+1],zG],GYF[i]+"'-0\"");
+ // key
+ const key=[['3-way corner',15,'#DDB7BF'],['4-way T',43,'#6E89A6'],['5-way cross',58,'#7A8F6B'],['4-way flat cross',8,'#A8BDA7'],['6-way',27,'#A79AB2'],['Footing',43,'#B8BCC1']];
+ key.forEach((k,i)=>{const y=880+i*26;const r=document.createElementNS(NS,'rect');r.setAttribute('x',70);r.setAttribute('y',y-12);r.setAttribute('width',14);r.setAttribute('height',14);r.setAttribute('fill',k[2]);r.setAttribute('stroke','#1E1E1E');r.setAttribute('stroke-width',1);ov.appendChild(r);
+  txt(96,y,k[0]+'  × '+k[1],'s').setAttribute('style','font:500 15px M;fill:#3A3835')});
+ txt(70,1060,'PHYSICAL MODEL  ·  1/8" = 1\'-0"','b');
+}
+document.title='done';
+</script></body></html>

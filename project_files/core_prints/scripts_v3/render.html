@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>render</title>
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-500-normal.woff);font-weight:500}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-600-normal.woff);font-weight:600}
+html,body{margin:0;background:#fff;width:1700px;height:1100px;overflow:hidden;font-family:M,sans-serif;color:#1F2328}
+#c{position:absolute;inset:0}
+svg{position:absolute;inset:0}
+.t{position:absolute;font-weight:600;font-size:15px;letter-spacing:.08em}
+.s{position:absolute;font-weight:400;font-size:11.5px;line-height:1.55;color:#4E5661}
+.n{display:inline-block;width:24px;height:24px;border-radius:12px;border:1.3px solid #1F2328;text-align:center;line-height:23px;font-size:13px;margin-right:9px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="c"></div><svg id="ov" width="1700" height="1100"></svg>
+<div id="txt"></div>
+<script type="module">
+import * as THREE from 'three';
+import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
+import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+const W=1700,H=1100;
+const G=await (await fetch('core_geom.json')).json();
+const COL={A:'#C5D6C6',B:'#DDB7BF',E:'#E9E2D5'}, CUTC={A:'#93AD95',B:'#C08E99'}, FROST='#C2D1DC', K='#1F2328';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(2);renderer.setSize(W,H);renderer.setClearColor(0xffffff,1);renderer.autoClear=false;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.getElementById('c').appendChild(renderer.domElement);
+renderer.clear();
+// model (x,y,z) -> three (x,z,-y)
+function geo(p){const g=new THREE.BufferGeometry();const v=p.v, out=new Float32Array(v.length);
+ for(let i=0;i<v.length;i+=3){out[i]=v[i];out[i+1]=v[i+2];out[i+2]=-v[i+1];}
+ g.setAttribute('position',new THREE.BufferAttribute(out,3));g.setIndex(p.f);return g.toNonIndexed();}
+function lineMat(w){const m=new LineMaterial({color:K,linewidth:w});m.resolution.set(W*2,H*2);return m}
+// part = mesh with cut faces tinted + crease edges
+function part(key){
+ const g=geo(G[key]);g.computeVertexNormals();
+ const pos=g.attributes.position, n=pos.count, col=new Float32Array(n*3);
+ const base=new THREE.Color(COL[key]), cut=new THREE.Color(CUTC[key]||COL[key]);
+ for(let t=0;t<n;t+=3){let onCut=true;for(let k=0;k<3;k++){if(Math.abs(pos.getX(t+k)-G.cut)>1e-3)onCut=false}
+  const c=(onCut&&key!='E')?cut:base;for(let k=0;k<3;k++){col[(t+k)*3]=c.r;col[(t+k)*3+1]=c.g;col[(t+k)*3+2]=c.b}}
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const grp=new THREE.Group();
+ grp.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
+ const e=new THREE.EdgesGeometry(g,20);const lg=new LineSegmentsGeometry().fromEdgesGeometry(e);
+ grp.add(new LineSegments2(lg,lineMat(1.05)));
+ return grp;}
+function lights(s){s.add(new THREE.AmbientLight(0xffffff,1.55));const d=new THREE.DirectionalLight(0xffffff,1.35);d.position.set(-0.6,1.0,0.8);s.add(d);
+ const d2=new THREE.DirectionalLight(0xffffff,0.45);d2.position.set(0.8,0.3,-0.5);s.add(d2);}
+function glass(x0,x1,z0,z1,y){const g=new THREE.PlaneGeometry(x1-x0,z1-z0);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:FROST,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));
+ m.position.set((x0+x1)/2,(z0+z1)/2,-y);return m}
+function dashed(pts,w=0.8){const a=[];for(let i=0;i<pts.length;i+=2){a.push(...pts[i],...pts[i+1])}
+ const lg=new LineSegmentsGeometry().setPositions(a);const m=lineMat(w);m.dashed=true;m.dashSize=1.2;m.gapSize=0.8;m.color.set('#6B7280');
+ const l=new LineSegments2(lg,m);l.computeLineDistances();return l}
+const P=(x,y,z)=>[x,z,-y];
+// ortho camera fitted to objects within viewport
+function fit(scene,dir,vp,margin=1.08,up=new THREE.Vector3(0,1,0)){
+ const box=new THREE.Box3().setFromObject(scene);const c=box.getCenter(new THREE.Vector3());
+ const cam=new THREE.OrthographicCamera(-1,1,1,-1,-1000,1000);cam.up.copy(up);
+ cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(300));cam.lookAt(c);cam.updateMatrixWorld();
+ const inv=cam.matrixWorldInverse;let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+ scene.traverse(o=>{if(o.isMesh){const p=o.geometry.attributes.position;const v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).applyMatrix4(inv);mnx=Math.min(mnx,v.x);mxx=Math.max(mxx,v.x);mny=Math.min(mny,v.y);mxy=Math.max(mxy,v.y)}}});
+ const cx=(mnx+mxx)/2,cy=(mny+mxy)/2;let w=(mxx-mnx)*margin,h=(mxy-mny)*margin;const asp=vp[2]/vp[3];
+ if(w/h>asp)h=w/asp;else w=h*asp;cam.left=cx-w/2;cam.right=cx+w/2;cam.top=cy+h/2;cam.bottom=cy-h/2;cam.updateProjectionMatrix();
+ cam.userData.ppu=vp[3]/h;return cam}
+function draw(scene,cam,vp){const [x,y,w,h]=vp;renderer.setViewport(x,H-y-h,w,h);renderer.setScissor(x,H-y-h,w,h);renderer.setScissorTest(true);renderer.render(scene,cam)}
+function project(cam,vp,p){const v=new THREE.Vector3(...p).project(cam);return [vp[0]+(v.x+1)/2*vp[2],vp[1]+(1-v.y)/2*vp[3]]}
+const ov=document.getElementById('ov'), txt=document.getElementById('txt');
+const NS='http://www.w3.org/2000/svg';
+function S(tag,at,parent=ov){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e}
+function label(x,y,s,anchor='start',size=11.5,weight=500,col=K){const t=S('text',{x,y,'font-size':size,'font-family':'M','font-weight':weight,'text-anchor':anchor,fill:col});t.textContent=s;return t}
+function leader(x0,y0,x1,y1){S('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:K,'stroke-width':0.7});S('circle',{cx:x0,cy:y0,r:2,fill:K})}
+function head(x,y,n,s){const d=document.createElement('div');d.className='t';d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=`<span class="n">${n}</span>${s}`;txt.appendChild(d)}
+function note(x,y,w,s){const d=document.createElement('div');d.className='s';d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';d.innerHTML=s;txt.appendChild(d)}
+
+// ---------------- panel 2: assembled
+const vp2=[440,150,330,820];
+{const s=new THREE.Scene();lights(s);for(const k of ['A','B','E'])s.add(part(k));
+ s.add(glass(0.5,9.4-0.5,0,G.top-1,0.25));
+ const cam=fit(s,new THREE.Vector3(-0.85,0.62,1.0),vp2);draw(s,cam,vp2);
+ const q=(x,y,z)=>project(cam,vp2,P(x,y,z));
+ let a=q(2.3,0,40);leader(a[0],a[1],a[0]+0,a[1]+0);
+ let g=q(7,0,30);leader(g[0],g[1],vp2[0]+vp2[2]-10,g[1]-40);label(vp2[0]+vp2[2]-8,g[1]-44,'fire stair windows','end');
+ let e=q(-6.5,10.5,45.5);leader(e[0],e[1],vp2[0]+18,e[1]-60);label(vp2[0]+16,e[1]-64,'open elevator doors (hollow shafts)');
+ let c=q(4.7,0,G.top);S('line',{x1:c[0],y1:c[1]-26,x2:c[0],y2:c[1]-4,stroke:'#B4474F','stroke-width':1.2,'stroke-dasharray':'5 3'});label(c[0],c[1]-31,'cut line','middle',11,600,'#B4474F');
+ head(vp2[0]+10,70,2,'ASSEMBLED CORE');
+ note(vp2[0]+10,985,320,'West core: fire stair box 9\'-5" x 22\'-0" + two elevators. Floors at 14 ft to match the stick frame (F1 0\', F2 14\', F3 28\', F4 42\', F5 56\').');
+}
+// ---------------- panel 3: opened like a book
+const vp3=[800,150,470,820];
+{const s=new THREE.Scene();lights(s);
+ const mk=(k,cx)=>{const p=part(k);p.position.set(-cx,0,11);const g=new THREE.Group();g.add(p);return g};
+ const gA=mk('A',G.cut), gB=mk('B',G.cut), gE=mk('E',-3.25);
+ // hinge each half about its cut-face centre line, swing open so the cut faces look at the viewer
+ gA.rotation.y=-0.85; gB.rotation.y=0.85; gE.rotation.y=-0.85;
+ gA.position.set(-9,0,0); gB.position.set(9,0,0); gE.position.set(-24,0,-8);
+ [gA,gB,gE].forEach(g=>s.add(g)); s.updateMatrixWorld(true);
+ // pins: small rods floating at the four pin holes of half A
+ for(const y of [3,19])for(const z of [G.base+0.5,G.top-0.5]){const cy=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,1.9,16),new THREE.MeshLambertMaterial({color:'#4E5661'}));
+   cy.rotation.z=Math.PI/2;cy.position.set(G.cut+1.4,z,-y);gA.children[0].add(cy)}
+ s.updateMatrixWorld(true);
+ const cam=fit(s,new THREE.Vector3(0,0.42,1),vp3,1.05);draw(s,cam,vp3);
+ const wp=(g,x,y,z)=>{const v=new THREE.Vector3(...P(x,y,z));g.children[0].localToWorld(v);return project(cam,vp3,[v.x,v.y,v.z])};
+ // glue arrows between the halves
+ for(const z of [10,34,58]){const a=wp(gA,G.cut,11,z), b=wp(gB,G.cut,11,z);
+   S('line',{x1:a[0]+18,y1:a[1],x2:b[0]-18,y2:b[1],stroke:'#B4474F','stroke-width':1,'stroke-dasharray':'5 3'});
+   for(const [p,d] of [[a,1],[b,-1]])S('path',{d:`M${p[0]+d*26},${p[1]-4} L${p[0]+d*18},${p[1]} L${p[0]+d*26},${p[1]+4}`,fill:'none',stroke:'#B4474F','stroke-width':1})}
+ let m=wp(gA,G.cut,11,34),n=wp(gB,G.cut,11,34);label((m[0]+n[0])/2,(m[1]+n[1])/2-8,'glue','middle',11,600,'#B4474F');
+ let e1=wp(gE,0,7,30), e2=wp(gA,0,7,30);
+ S('line',{x1:e1[0]+6,y1:e1[1],x2:e2[0]-6,y2:e2[1],stroke:'#6B7280','stroke-width':0.9,'stroke-dasharray':'5 3'});
+ let p=wp(gA,G.cut+1.4,19,G.top-0.5);leader(p[0],p[1],p[0]+40,p[1]-46);label(p[0]+42,p[1]-50,'pins: 1.75 mm filament');
+ let a=wp(gA,2.5,3,10);leader(a[0],a[1],a[0]-30,a[1]+120);label(a[0]-32,a[1]+132,'HALF A: run 1','middle',11.5,600);
+ let bb=wp(gB,7,3,17);leader(bb[0],bb[1],bb[0]+30,bb[1]+110);label(bb[0]+32,bb[1]+122,'HALF B: run 2','middle',11.5,600);
+ let ee=wp(gE,-3.25,7,G.top);leader(ee[0],ee[1],ee[0],ee[1]-40);label(ee[0],ee[1]-46,'ELEVATORS','middle',11.5,600);
+ let la=wp(gA,2.6,18.9,14);leader(la[0],la[1],la[0]-45,la[1]-150);label(la[0]-47,la[1]-156,'half of each landing','end');
+ head(vp3[0]+10,70,3,'SPLIT INTO TWO HALVES');
+ note(vp3[0]+10,985,450,'Opened like a book. Each half keeps one stair run per floor, and half of every landing stays with each run. Close the book: glue the cut faces back together, with four pins to line them up. The elevator block glues to the outside of Half A.');
+}
+// ---------------- panel 4: print bed (cut faces up)
+const vp4=[1290,150,380,820];
+{const s=new THREE.Scene();lights(s);
+ // half A: outer wall (x=0) on bed, cut face (x=cut) up  -> rotate model about model-y so +x -> +z ; in three: model y = -three z axis
+ const A=part('A'), B=part('B'), E=part('E');
+ // in three coords: model x = X, model z = Y. Rotate about three Z axis (model -y): +X -> +Y is rotation +90deg about Z.
+ const pa=new THREE.Group();pa.add(A);A.position.set(0,0,0);pa.rotation.z=Math.PI/2;   // x->y(up), z(height)->-x
+ const pb=new THREE.Group();pb.add(B);B.position.set(-9.4,0,0);pb.rotation.z=-Math.PI/2; // -x -> up after shifting
+ const pe=new THREE.Group();pe.add(E);pe.rotation.z=0;
+ pa.position.set(0,0,0);pb.position.set(0,0,-30);pe.position.set(0,0,-60);
+ [pa,pb].forEach(g=>s.add(g));
+ s.updateMatrixWorld(true);
+ // sit everything on y=0 and align left ends
+ for(const g of [pa,pb]){const bx=new THREE.Box3().setFromObject(g);g.position.y-=bx.min.y;g.position.x-=bx.min.x;}
+ s.updateMatrixWorld(true);
+ // bed plate
+ const bed=new THREE.Mesh(new THREE.BoxGeometry(84,0.4,62),new THREE.MeshLambertMaterial({color:'#EEF0F2'}));bed.position.set(34.5,-0.2,-18);s.add(bed);
+ const eb=new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(bed.geometry)),lineMat(0.6));eb.position.copy(bed.position);s.add(eb);
+ const cam=fit(s,new THREE.Vector3(0.5,1.4,0.75),vp4,1.04,new THREE.Vector3(-1,0,0));draw(s,cam,vp4);
+ const lab=(g,txt,dx,dy,anchor='start')=>{const bx=new THREE.Box3().setFromObject(g);const c=bx.getCenter(new THREE.Vector3());c.y=bx.max.y;const p=project(cam,vp4,[c.x,c.y,c.z]);leader(p[0],p[1],p[0]+dx,p[1]+dy);label(p[0]+dx+(anchor=='end'?-2:2),p[1]+dy+4,txt,anchor,11.5,600)};
+ lab(pa,'HALF A',0,-330,'middle');lab(pb,'HALF B',0,-330,'middle');
+ head(vp4[0]+10,70,4,'PRINT FLAT, CUT FACE UP');
+ note(vp4[0]+10,985,370,'Each half lies on its outer wall with the cut face up, so the stairs, landings and window frame print with no supports. The hollow elevator block (1 mm walls) prints standing up.');
+}
+// ---------------- panel 1: plan (SVG), west core at F2
+{const ox=70, oy=225, sc=15.5;  // px per ft ; plan x' from -6.5..9.4, y' 0..22 (north up)
+ const X=x=>ox+(x+6.5)*sc, Y=y=>oy+(22-y)*sc;
+ const R=(x0,y0,x1,y1,at)=>S('rect',Object.assign({x:X(x0),y:Y(y1),width:(x1-x0)*sc,height:(y1-y0)*sc},at));
+ R(0,0,4.7,22,{fill:COL.A});R(4.7,0,9.4,22,{fill:COL.B});R(-6.5,0,0,14,{fill:COL.E});
+ // walls
+ const wall={fill:'#fff',stroke:K,'stroke-width':1.6};
+ R(0,0,9.4,22,{fill:'none',stroke:K,'stroke-width':1.6});R(0.5,0.5,8.9,21.5,{fill:'none',stroke:K,'stroke-width':1.0});
+ R(-6.5,0,0,14,{fill:'none',stroke:K,'stroke-width':1.6});
+ // elevator cars + door indents
+ for(const [a,b] of [[0.75,6.75],[7.75,13.5]]){R(-6.0,a,-0.5,b,{fill:'#fff',stroke:K,'stroke-width':0.8});
+   S('line',{x1:X(-6),y1:Y(a),x2:X(-0.5),y2:Y(b),stroke:K,'stroke-width':0.5});S('line',{x1:X(-6),y1:Y(b),x2:X(-0.5),y2:Y(a),stroke:K,'stroke-width':0.5})}
+ for(const [a,b] of [[1.75,5.25],[8.75,12.25]]){R(-6.5,a,-6.0,b,{fill:'#fff',stroke:K,'stroke-width':1.0})}
+ // glass (south)
+ R(0.5,0,8.9,0.5,{fill:FROST,stroke:K,'stroke-width':0.8});
+ // landings
+ R(0.5,16.25,8.9,21.5,{fill:'rgba(255,255,255,.55)',stroke:K,'stroke-width':0.6});R(0.5,0.5,8.9,4.75,{fill:'rgba(255,255,255,.55)',stroke:K,'stroke-width':0.6});
+ // treads
+ for(const [x0,x1] of [[0.5,4.45],[4.95,8.9]]){for(let i=0;i<=13;i++){const y=4.75+i*11.5/13;S('line',{x1:X(x0),y1:Y(y),x2:X(x1),y2:Y(y),stroke:K,'stroke-width':0.6})}
+   S('line',{x1:X(x0),y1:Y(4.75),x2:X(x0),y2:Y(16.25),stroke:K,'stroke-width':0.6});S('line',{x1:X(x1),y1:Y(4.75),x2:X(x1),y2:Y(16.25),stroke:K,'stroke-width':0.6})}
+ R(4.15,4.75,4.45,16.25,{fill:'#4E5661'});R(4.95,4.75,5.25,16.25,{fill:'#4E5661'});
+ // stair door (north)
+ R(1.5,21.5,4.4,22,{fill:'#fff',stroke:K,'stroke-width':1.0});
+ // run arrows
+ const arr=(x,y0,y1)=>{S('line',{x1:X(x),y1:Y(y0),x2:X(x),y2:Y(y1),stroke:K,'stroke-width':1});const d=y1>y0?-1:1;S('path',{d:`M${X(x)-4},${Y(y1)+d*8} L${X(x)},${Y(y1)} L${X(x)+4},${Y(y1)+d*8}`,fill:'none',stroke:K,'stroke-width':1})};
+ arr(2.45,15.5,5.5);arr(7.0,5.5,15.5);
+ label(X(2.45),Y(10.5)-6,'RUN 1','middle',10.5,600);label(X(2.45),Y(10.5)+8,'up','middle',10);label(X(7.0),Y(10.5)-6,'RUN 2','middle',10.5,600);label(X(7.0),Y(10.5)+8,'up','middle',10);
+ // cut line
+ S('line',{x1:X(4.7),y1:Y(-2.2),x2:X(4.7),y2:Y(24.2),stroke:'#B4474F','stroke-width':1.6,'stroke-dasharray':'14 4 3 4'});
+ label(X(4.7),Y(24.2)-8,'CUT LINE (long centre line)','middle',11,600,'#B4474F');
+ label(X(2.35),Y(-1.2)+18,'HALF A','middle',11.5,600);label(X(7.05),Y(-1.2)+18,'HALF B','middle',11.5,600);
+ label(X(-3.25),Y(-1.2)+18,'ELEVATORS','middle',11.5,600);
+ label(X(4.7),Y(0)+16,'windows','middle',10,400,'#4E5661');
+ // dims (mm at 1/8")
+ const dim=(x0,x1,y,txt)=>{S('line',{x1:X(x0),y1:y,x2:X(x1),y2:y,stroke:K,'stroke-width':0.6});for(const x of [x0,x1])S('line',{x1:X(x)-3,y1:y+3,x2:X(x)+3,y2:y-3,stroke:K,'stroke-width':0.9});label((X(x0)+X(x1))/2,y-5,txt,'middle',10,500)};
+ dim(0,4.7,Y(-5.2),'14.9 mm');dim(4.7,9.4,Y(-5.2),'14.9 mm');dim(-6.5,0,Y(-5.2),'20.6 mm');
+ const dimv=(y0,y1,x,txt)=>{S('line',{x1:x,y1:Y(y0),x2:x,y2:Y(y1),stroke:K,'stroke-width':0.6});for(const y of [y0,y1])S('line',{x1:x-3,y1:Y(y)+3,x2:x+3,y2:Y(y)-3,stroke:K,'stroke-width':0.9});const t=label(x+14,(Y(y0)+Y(y1))/2,txt,'middle',10,500);t.setAttribute('transform',`rotate(-90 ${x+14} ${(Y(y0)+Y(y1))/2})`)};
+ dimv(0,22,X(9.4)+18,'69.9 mm');
+ // north arrow-ish marker: plan north = up (glass face down = south)
+ head(40,70,1,'PLAN: WHERE IT SPLITS');
+ note(40,800,330,'West core shown at F2 (east core is the same stair with its elevators on the east side). The cut runs along the long centre line, right through the gap between the two runs and the centre mullion of the windows. Nothing on the stairs is cut, only the landings, end walls, roof and base.');
+ note(40,930,330,'Sizes at 1/8" = 1\'-0". Height of each piece: 219 mm (base to roof).');
+}
+// title
+const ti=document.createElement('div');ti.style.cssText='position:absolute;left:40px;top:22px;font-weight:600;font-size:21px;letter-spacing:.06em';ti.textContent='FIRE STAIR + ELEVATOR CORE, 3D PRINT SPLIT  ·  1/8" = 1\'-0"';txt.appendChild(ti);
+// panel separators
+for(const x of [425,790,1280])S('line',{x1:x,y1:70,x2:x,y2:1060,stroke:'#D5D8DC','stroke-width':0.8});
+await document.fonts.ready;
+document.title='done';
+</script></body></html>

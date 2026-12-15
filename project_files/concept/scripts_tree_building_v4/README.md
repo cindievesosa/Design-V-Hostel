@@ -1,0 +1,3 @@
+v4 (7 Dec, her asks): black-and-white icons in black-ringed white circles on each link (game-icons.net, CC BY 3.0: oak-leaf, shiny-apple, tree-branch, dove, log, tree-roots); all links horizontal (orthogonal): each row picked where the tree part and the building layer both exist; bird moved level with its person; building moved closer (GAP=650 px); white background (tree paper divided out); layout centred.
+  RES=3400 O3=232 python3 axon_v3.py v14.pkl people.pkl ax4      # also writes ax4_kind.npy (layer map)
+  ICONS=1 ICONDIR=icons/ python3 compose_v4.py ../Tree_Concept_Diagram_v7.png ax4.png ax4_view.json people.pkl Montserrat-500.ttf out

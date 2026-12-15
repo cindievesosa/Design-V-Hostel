@@ -1,0 +1,12 @@
+# scripts_v7
+- empty_rooms_f2.py: Floor_2_Plan_v82.png -> Floor_2_Plan_v90.png. F2 rooms emptied (bathrooms 205/206 and locker-room showers kept), names centred; library keeps its stair + open-to-below void.
+- f5_bridge.py: Floor_5_Plan_v82.png -> Floor_5_Plan_v90.png. 5 ft bridge joining the two stubs north of the stair cores (grid 3 to 6), rail line on both open sides.
+- f1_walkway_v91.py: Floor_1_Plan_v82.png -> Floor_1_Plan_v91.png. v89 + NW corner platform west of the bathrooms + link from the east elevator platform down to the east walk (x 934.6).
+- f1_walkway_v92.py: v91 with the walk east of the east elevators cut to 5 ft (x 925.6-930.6) and an L jog (y 30.6-35.6) into the east link.
+- f5_8bed_wall.py: Floor_5_Plan_v90.png -> Floor_5_Plan_v93.png. 8-bed corner units: return wall at the bath-suite opening joined to the partition as one L (as in 8Bed_Dorm_Plan_v4).
+- shadow_backdrop.py: plan + shadow render (multiply, strength 0.75) -> Floor_5_Plan_v94.png. Render F5_shadow_v1.png from Blender 5.2 Cycles on her MSI (branch render/shadow-backdrop, 15_shadow_backdrop/scripts).
+- Floor_5_Plan_v95.png = v93 + F5_shadow_v2.png (no trees, masonry flat height-graded grey, structure 50% lighter plan colours), multiply 0.75.
+- Floor_5_Plan_v96.png = v95 with the render 25% lighter (multiply strength 0.5625 instead of 0.75).
+- Floor_3/4/5_Plan_v97.png = latest plans + F*_shadow_v4.png (east sun 10am equinox, masonry ramp 0.95-0.833, already +25% lift) at multiply 0.75. F1/F2 re-rendered as v5 without room furniture.
+- tree_rings.py: her ring art (tree_ring_from_cindi.png, 4.8 ft across, #8B9097 at 45% opacity) over every Tree A/B/C/Court trunk that sits inside a bridge deck. F3-F5 v98 = v97 + rings.
+- Floor_1_Plan_v98 (v92 + F1_shadow_v5) and Floor_2_Plan_v98 (v90 + F2_shadow_v5), multiply 0.75, + tree rings. Full set now v98.

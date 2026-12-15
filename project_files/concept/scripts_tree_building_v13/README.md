@@ -1,0 +1,2 @@
+v13: footings + piers moved up to sit directly under the columns (axon = scripts_tree_building_v10/axon_v10.py run with OF=70: RES=3400 O3=232 OF=70 python3 axon_v10.py v14.pkl people.pkl ax11). Trunk/bark links end where they first meet their own layer; roots link runs along the tree roots then turns up to the corner footing.
+ICONS=1 ICONDIR=icons/muted/ python3 compose_v13.py tree_v8.png ax11.png ax11_view.json people.pkl Montserrat-500.ttf dia13

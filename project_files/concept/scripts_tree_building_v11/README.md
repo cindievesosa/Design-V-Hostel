@@ -1,0 +1,1 @@
+v11 (7 Dec): every post/footing tied to the column it carries with a thin grey line (post top -> column base, drawn behind the axon so the ruin hides it where it passes behind); construction lines now reach down to the footings. Axon = ax10 (scripts_tree_building_v10).

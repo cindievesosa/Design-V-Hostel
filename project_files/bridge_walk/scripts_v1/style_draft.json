@@ -1,0 +1,158 @@
+{
+ "name": "Bridge walk, cool pastel, Cindi palette",
+ "roles": {
+  "paper": "#FCFCFA",
+  "sky": "#EAF0F3",
+  "sky_light": "#FFFFFF",
+  "ceiling": "#F1F2EF",
+  "floor": "#E6DED2",
+  "unit8": "#DDB7BF",
+  "unit6": "#C5D6C6",
+  "unit4": "#C2D1DC",
+  "unitP": "#E9E2D5",
+  "unitSR": "#D3DDD3",
+  "beam": "#DDD1BF",
+  "column": "#C9B79F",
+  "structure": "#DDD1BF",
+  "masonry": "#E0DDD8",
+  "core": "#E4E5E1",
+  "trunk": "#B9B0A4",
+  "furniture": "#C9B79F",
+  "soil": "#4A4038",
+  "glass": "#DDE6EA",
+  "light_lens": "#FFF8EC",
+  "light_housing": "#48494B",
+  "massing": "#ECEBE7",
+  "ink": "#33363A",
+  "pv": "#9FAAB5",
+  "polyroom": "#C9CDD1"
+ },
+ "layer_roles": [
+  [
+   "glass",
+   "glass|glazing|window|curtain"
+  ],
+  [
+   "unit8",
+   "8B-[0-9]+shell"
+  ],
+  [
+   "unit6",
+   "6B-[0-9]+shell"
+  ],
+  [
+   "unit4",
+   "4B-[0-9]+shell"
+  ],
+  [
+   "unitP",
+   "(P|ADA)-[0-9]+shell"
+  ],
+  [
+   "unitSR",
+   "SR-[0-9]+shell"
+  ],
+  [
+   "pv",
+   "12_PV"
+  ],
+  [
+   "floor",
+   "07_BRIDGES"
+  ],
+  [
+   "beam",
+   "\\)beams"
+  ],
+  [
+   "column",
+   "STRUCTURE"
+  ],
+  [
+   "masonry",
+   "RUIN"
+  ],
+  [
+   "core",
+   "CORES|FOUNDATIONS"
+  ],
+  [
+   "trunk",
+   "TREES"
+  ],
+  [
+   "furniture",
+   "FURNITURE|CAFE|LIBRARY|handle"
+  ],
+  [
+   "polyroom",
+   "polycarbonate"
+  ],
+  [
+   "column",
+   "CLT_\\(mass"
+  ],
+  [
+   "furniture",
+   "DOOR"
+  ]
+ ],
+ "default_role": "massing",
+ "hide": "furniture_\\+_fixtures",
+ "edges": {
+  "opacity": 0.28,
+  "angle": 30,
+  "skip": "light_lens|glass"
+ },
+ "light": {
+  "ambient": 2.3,
+  "sky": 0.7,
+  "sun": 2.6,
+  "sun_color": "#F7FAFF",
+  "sun_dir": [
+   0.35,
+   0.6,
+   0.7
+  ]
+ },
+ "camera": {
+  "space": "rhino",
+  "unit_to_m": 0.3048,
+  "eye": [
+   51,
+   75,
+   42
+  ],
+  "target": [
+   51,
+   0,
+   42
+  ],
+  "fov": 56,
+  "shift": 0.0,
+  "two_point": true,
+  "width": 1490,
+  "height": 1100
+ },
+ "grade": {
+  "floor_blur": 4,
+  "dapple": 0.06,
+  "dapple_scale": 0.06,
+  "lift": 14,
+  "fade_contrast": 0.88,
+  "desaturate": 0.85,
+  "warm": 0.0,
+  "grain": 4.0,
+  "lines": 2.5,
+  "line_period": 4
+ },
+ "atmosphere": {
+  "glow": "#FFF3DE",
+  "shaft": "#F4F8FF",
+  "pollen": "#FFFBF0",
+  "warmth": 0.0,
+  "glow_strength": 0.3,
+  "shaft_strength": 0.07,
+  "pollen_per_mpx": 32
+ }
+}

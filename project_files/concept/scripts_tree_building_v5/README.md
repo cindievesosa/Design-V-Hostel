@@ -1,0 +1,3 @@
+v5 (7 Dec, her pin "make the units look like how they really look"): units drawn like the 6-bed exploded axon / 8-bed cutaway: translucent tinted corrugated polycarbonate over a sandstone CLT box (tint 55% + CLT 22% + white 23%, waves every 0.45 ft with light crests), CLT roof panels with board lines, wood window/door frames (thin shell pieces), PV as dark navy panels with a light cell grid.
+  RES=3400 O3=232 python3 axon_v5.py v14.pkl people.pkl ax5
+  ICONS=1 ICONDIR=../scripts_tree_building_v4/icons/ python3 compose_v4.py ../Tree_Concept_Diagram_v7.png ax5.png ax5_view.json people.pkl Montserrat-500.ttf out
