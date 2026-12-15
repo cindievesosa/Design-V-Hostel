@@ -1,0 +1,2 @@
+Long Section A v65 (Cindi 09:22) = v63 (texture at original size) + a flock of 5 birds where she marked (page ~x 4044, y 810), original drawing in the people style: white fill, grey silhouette 1.5x the light grey inside lines, true size (1.5-2.4 ft wingspan) at the picture plane. Layer Landscape/Birds.
+Run: PYTHONPATH=figs python3 figs/birds_fig.py (needs construction_fig.py from scripts_v61) -> trees/birds_v1.pkl + figs/Birds_v1.svg; then python3 vec.py cutsA_v6.json "Long Section" Long_Section_A_v65.

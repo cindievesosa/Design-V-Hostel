@@ -1,0 +1,1 @@
+Long Section A v69 (Cindi 8 Dec) = v68 + ground gradient texture 50% lighter (env GTEX_LIGHT=0.5: every pixel halfway to white). 4K: final_4k/Long_Section_A_v69_4K.png/.jpg (3840x2485). Other scripts as listed for v68.

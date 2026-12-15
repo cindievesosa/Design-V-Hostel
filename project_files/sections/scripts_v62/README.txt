@@ -1,0 +1,1 @@
+Long Section A v62 (Cindi 09:12): roots back on, outline 0.3 (was 0.75, before the global halving), roots half as thick (simple_roots wk=0.5) and 35% shorter/smaller (lk=0.65). Same 5 trees, same placement. Run: python3 vec.py cutsA_v6.json "Long Section" Long_Section_A_v62; other scripts as scripts_v61 / v60.

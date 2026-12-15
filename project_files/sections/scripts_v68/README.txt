@@ -1,0 +1,1 @@
+Long Section A v68 (Cindi 09:34/09:35) = v67 + in BOTH elevators the guide rails stop at the car and the counterweight (they are behind them, so no line through the cab); one standing passenger (her people set) in the left elevator car only. prep.py as scripts_v66.

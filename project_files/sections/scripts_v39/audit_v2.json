@@ -1,0 +1,261 @@
+{
+ "objects_checked": 3463,
+ "duplicates": {
+  "Rooms F1-F2": 1
+ },
+ "flush_seams": {
+  "Rooms F1-F2": 476,
+  "Roofs": 118,
+  "Beams": 4,
+  "Columns": 112,
+  "Units": 2073,
+  "Cores": 112
+ },
+ "overlaps": {
+  "Units x same piece": {
+   "count": 2869,
+   "volume_cuft": 333.61
+  },
+  "Rooms F1-F2 x same piece": {
+   "count": 521,
+   "volume_cuft": 160.27
+  },
+  "Roofs x same piece": {
+   "count": 413,
+   "volume_cuft": 63.04
+  },
+  "Beams x Rooms F1-F2": {
+   "count": 189,
+   "volume_cuft": 287.07
+  },
+  "Columns x Rooms F1-F2": {
+   "count": 134,
+   "volume_cuft": 65.91
+  },
+  "Beams x Units": {
+   "count": 109,
+   "volume_cuft": 6.82
+  },
+  "Columns x Units": {
+   "count": 98,
+   "volume_cuft": 39.95
+  },
+  "Cores x same piece": {
+   "count": 96,
+   "volume_cuft": 45.05
+  },
+  "Columns x Roofs": {
+   "count": 71,
+   "volume_cuft": 9.42
+  },
+  "Beams x Cores": {
+   "count": 70,
+   "volume_cuft": 51.54
+  },
+  "Units x Units": {
+   "count": 38,
+   "volume_cuft": 4.52
+  },
+  "Rooms F1-F2 x Units": {
+   "count": 24,
+   "volume_cuft": 1.79
+  },
+  "Beams x Roofs": {
+   "count": 22,
+   "volume_cuft": 46.99
+  },
+  "Rooms F1-F2 x Rooms F1-F2": {
+   "count": 9,
+   "volume_cuft": 339.62
+  },
+  "Roofs x Units": {
+   "count": 7,
+   "volume_cuft": 52.61
+  },
+  "Roofs x Roofs": {
+   "count": 5,
+   "volume_cuft": 0.36
+  },
+  "Roofs x Rooms F1-F2": {
+   "count": 4,
+   "volume_cuft": 1.7
+  },
+  "Beams x same piece": {
+   "count": 3,
+   "volume_cuft": 30.0
+  },
+  "Columns x same piece": {
+   "count": 1,
+   "volume_cuft": 1.0
+  }
+ },
+ "overlap_examples": {
+  "Rooms F1-F2 x same piece": [
+   "F2 at grid 8/F: floors / floors (20.36 cu ft)",
+   "F2 at grid 8/E: bookcases + booth backs / floors (3.48 cu ft)",
+   "F2 at grid 7/E: timber mullions + door frame / floors (2.40 cu ft)",
+   "F3 at grid 7/F: timber mullions + door frame / glass (2.40 cu ft)"
+  ],
+  "Columns x Rooms F1-F2": [
+   "F2 at grid 8/B: 02 STRUCTURE (mass timber co / CLT (mass timber box) (1.76 cu ft)",
+   "F2 at grid 8/D: timber mullions + door frame / 02 STRUCTURE (mass timber co (1.44 cu ft)",
+   "F2 at grid 7/D: timber mullions + door frame / 02 STRUCTURE (mass timber co (1.44 cu ft)",
+   "F1 at grid 8/E: timber mullions + door frame / 02 STRUCTURE (mass timber co (1.44 cu ft)"
+  ],
+  "Beams x Rooms F1-F2": [
+   "F2 at grid 7/D: floors / 02 STRUCTURE (mass timber co (8.70 cu ft)",
+   "F2 at grid 7/E: floors / 02 STRUCTURE (mass timber co (8.70 cu ft)",
+   "F3 at grid 7/F: glass / 02 STRUCTURE (mass timber co (5.80 cu ft)",
+   "F2 at grid 7/F: glass / 02 STRUCTURE (mass timber co (5.80 cu ft)"
+  ],
+  "Roofs x same piece": [
+   "F3 at grid 8/E: roof (3 in CLT + 1 ft spruce / roof (3 in CLT + 1 ft spruce (2.85 cu ft)",
+   "F3 at grid 7/E: roof (3 in CLT + 1 ft spruce / roof (3 in CLT + 1 ft spruce (2.85 cu ft)",
+   "F3 at grid 7/D: roof (3 in CLT + 1 ft spruce / timber mullions + door frame (2.40 cu ft)",
+   "F3 at grid 7/F: roof (3 in CLT + 1 ft spruce / timber mullions + door frame (2.40 cu ft)"
+  ],
+  "Columns x Roofs": [
+   "F2 at grid 4/D: Timber Roof slab (flush with / 02 STRUCTURE (mass timber co (0.67 cu ft)",
+   "F2 at grid 5/D: Timber Roof slab (flush with / 02 STRUCTURE (mass timber co (0.67 cu ft)",
+   "F4 at grid 1/E: 02 STRUCTURE (mass timber co / shell (0.37 cu ft)",
+   "F2 at grid 3/D: Timber Roof slab (flush with / 02 STRUCTURE (mass timber co (0.33 cu ft)"
+  ],
+  "Beams x Roofs": [
+   "F3 at grid 7/D: roof (3 in CLT + 1 ft spruce / 02 STRUCTURE (mass timber co (6.35 cu ft)",
+   "F3 at grid 7/F: roof (3 in CLT + 1 ft spruce / 02 STRUCTURE (mass timber co (6.35 cu ft)",
+   "F5 at grid 7/A: 02 STRUCTURE (mass timber co / shell (4.04 cu ft)",
+   "F3 at grid 8/E: roof (3 in CLT + 1 ft spruce / 02 STRUCTURE (mass timber co (3.94 cu ft)"
+  ],
+  "Roofs x Units": [
+   "F3 at grid 8/F: roof (3 in CLT + 1 ft spruce / shell (50.85 cu ft)",
+   "F3 at grid 8/E: roof (3 in CLT + 1 ft spruce / shell (0.75 cu ft)",
+   "F3 at grid 8/F: roof (3 in CLT + 1 ft spruce / shell (0.62 cu ft)",
+   "F3 at grid 2/F: shell / shell (0.10 cu ft)"
+  ],
+  "Rooms F1-F2 x Units": [
+   "F3 at grid 8/A: shell / CLT (mass timber box) (0.61 cu ft)",
+   "F3 at grid 1/A: shell / CLT (mass timber box) (0.56 cu ft)",
+   "F3 at grid 1/F: shell / CLT (mass timber box) (0.28 cu ft)",
+   "F3 at grid 1/F: shell / CLT (mass timber box) (0.27 cu ft)"
+  ],
+  "Roofs x Rooms F1-F2": [
+   "F2 at grid 5/D: Timber Roof slab (flush with / DOOR (0.47 cu ft)",
+   "F2 at grid 3/D: Timber Roof slab (flush with / polycarbonate (flat, tinted) (0.43 cu ft)",
+   "F2 at grid 3/D: Timber Roof slab (flush with / DOOR (0.40 cu ft)",
+   "F2 at grid 4/D: Timber Roof slab (flush with / DOOR (0.40 cu ft)"
+  ],
+  "Rooms F1-F2 x Rooms F1-F2": [
+   "F2 at grid 1/A: CLT (mass timber box) / CLT (mass timber box) (138.75 cu ft)",
+   "F2 at grid 8/A: CLT (mass timber box) / CLT (mass timber box) (78.75 cu ft)",
+   "F2 at grid 6/C: CLT (mass timber box) / CLT (mass timber box) (56.25 cu ft)",
+   "F2 at grid 2/F: CLT (mass timber box) / CLT (mass timber box) (40.00 cu ft)"
+  ],
+  "Beams x same piece": [
+   "F4 at grid 7/D: 02 STRUCTURE (mass timber co / 02 STRUCTURE (mass timber co (28.00 cu ft)",
+   "F4 at grid 7/D: 02 STRUCTURE (mass timber co / 02 STRUCTURE (mass timber co (1.00 cu ft)",
+   "F2 at grid 8/D: 02 STRUCTURE (mass timber co / 02 STRUCTURE (mass timber co (1.00 cu ft)"
+  ],
+  "Beams x Units": [
+   "F5 at grid 2/B: 02 STRUCTURE (mass timber co / shell (1.67 cu ft)",
+   "F5 at grid 7/A: 02 STRUCTURE (mass timber co / shell (1.67 cu ft)",
+   "F5 at grid 2/C: 02 STRUCTURE (mass timber co / shell (0.85 cu ft)",
+   "F5 at grid 2/B: 02 STRUCTURE (mass timber co / shell (0.46 cu ft)"
+  ],
+  "Beams x Cores": [
+   "F2 at grid 3/D: 02 STRUCTURE (mass timber co / Fire stair flights (4.62 cu ft)",
+   "F5 at grid 3/D: 02 STRUCTURE (mass timber co / Fire stair flights (4.62 cu ft)",
+   "F4 at grid 3/D: 02 STRUCTURE (mass timber co / Fire stair flights (4.62 cu ft)",
+   "F3 at grid 3/D: 02 STRUCTURE (mass timber co / Fire stair flights (4.62 cu ft)"
+  ],
+  "Columns x Units": [
+   "F4 at grid 2/B: 02 STRUCTURE (mass timber co / shell (2.64 cu ft)",
+   "F4 at grid 2/C: 02 STRUCTURE (mass timber co / shell (2.64 cu ft)",
+   "F4 at grid 1/C: 02 STRUCTURE (mass timber co / shell (2.25 cu ft)",
+   "F4 at grid 8/C: 02 STRUCTURE (mass timber co / shell (2.25 cu ft)"
+  ],
+  "Columns x same piece": [
+   "F2 at grid 8/D: 02 STRUCTURE (mass timber co / 02 STRUCTURE (mass timber co (1.00 cu ft)"
+  ],
+  "Units x same piece": [
+   "F4 at grid 5/D: shell / shell (5.64 cu ft)",
+   "F5 at grid 7/B: shell / shell (5.53 cu ft)",
+   "F5 at grid 2/B: shell / shell (5.53 cu ft)",
+   "F5 at grid 2/E: shell / shell (5.53 cu ft)"
+  ],
+  "Units x Units": [
+   "F3 at grid 2/F: shell / shell (1.60 cu ft)",
+   "F3 at grid 2/A: shell / shell (1.60 cu ft)",
+   "F4 at grid 1/C: shell / shell (0.16 cu ft)",
+   "F3 at grid 2/F: shell / shell (0.13 cu ft)"
+  ],
+  "Roofs x Roofs": [
+   "F3 at grid 2/F: shell / shell (0.11 cu ft)",
+   "F3 at grid 2/A: shell / shell (0.11 cu ft)",
+   "F4 at grid 1/C: shell / shell (0.05 cu ft)",
+   "F4 at grid 1/C: shell / shell (0.05 cu ft)"
+  ],
+  "Cores x same piece": [
+   "F5 at grid 3/D: Fire stair shaft / Fire stair shaft (7.37 cu ft)",
+   "F5 at grid 3/D: Fire stair shaft / Fire stair shaft (7.37 cu ft)",
+   "F5 at grid 6/D: Fire stair shaft / Fire stair shaft (7.37 cu ft)",
+   "F5 at grid 6/D: Fire stair shaft / Fire stair shaft (7.37 cu ft)"
+  ]
+ },
+ "timber": {
+  "columns": 151,
+  "column_lines": 43,
+  "stacked_segment_joints": 108,
+  "stack_gaps": 0,
+  "stack_overlaps": 0,
+  "beams": 222,
+  "beams_snapped_to_column_faces": [
+   "F4 beam on grid 7/D: ends 925.00-954.00 -> 926.00-955.00",
+   "F2 beam on grid 8/D: ends 31.05-51.05 -> 31.05-49.05"
+  ],
+  "beam_volume_removed_inside_columns_and_cores_cuft": 152.95
+ },
+ "stair_core_glazing": {
+  "CORE::W": "grid C wall opened x 836.00-844.40, z 0-58.59 for the curtain wall",
+  "CORE::E": "grid C wall opened x 906.60-915.00, z 0-58.59 for the curtain wall"
+ },
+ "lobby": "roof plate moved from +13.0-13.25 (4 in above the F2 platform) to an 8 in slab flush with the platform; joists dropped 1 ft between the beams",
+ "platforms": {
+  "DECK::F2": {
+   "parts": 1,
+   "trimmed_cuft": 181.0,
+   "top": 12.667
+  },
+  "DECK::F3": {
+   "parts": 2,
+   "trimmed_cuft": 14.3,
+   "top": 24.667
+  },
+  "DECK::F4": {
+   "parts": 1,
+   "trimmed_cuft": 11.4,
+   "top": 36.667
+  },
+  "DECK::F5": {
+   "parts": 2,
+   "trimmed_cuft": 9.0,
+   "top": 48.667
+  }
+ },
+ "platform_area_added_over_beams_sqft": {
+  "DECK::F2": 128.9,
+  "DECK::F3": 112.8,
+  "DECK::F4": 244.2,
+  "DECK::F5": 214.2
+ },
+ "unit_floor_tops": {
+  "0.667 ft above level": 34
+ },
+ "after": {
+  "columns_x_beams": -0.0,
+  "beams_x_cores": 0.0,
+  "units_x_structure": -0.0,
+  "rooms_x_structure": -0.0
+ },
+ "solids_out": 381,
+ "raw_out": 15881
+}

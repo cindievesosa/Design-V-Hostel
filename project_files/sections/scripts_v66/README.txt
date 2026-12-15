@@ -1,0 +1,1 @@
+Long Section A v66 (Cindi 09:25) = v65 + solid white wall behind both elevators again: prep.py no longer drops the shaft back/divider walls (env OPEN_LIFTS=1 restores the v44 open look). After prep.py, delete tmp38/id_* and tmp38/L_*.pdf, then python3 vec.py cutsA_v6.json "Long Section" Long_Section_A_v66.

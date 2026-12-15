@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// v38 facet-ID render: every planar facet gets its own flat 24-bit colour (no AA, no colour management) for exact hidden-line tests
+import * as THREE from "three";
+const Q=new URLSearchParams(location.search); const W=+Q.get('w'),H=+Q.get('h'); const pass=Q.get('pass');
+const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,alpha:false}); R.setPixelRatio(1); R.setSize(W,H); R.outputColorSpace=THREE.LinearSRGBColorSpace; R.setClearColor(0x000000,1); document.body.appendChild(R.domElement);
+const cam=JSON.parse(Q.get('cam')); const S=new THREE.Scene();
+const vs=`attribute vec3 idc; varying vec3 vId; varying vec3 vW; void main(){ vId=idc; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
+const fs=`precision highp float; uniform vec4 pl; varying vec3 vId; varying vec3 vW; void main(){ if(dot(pl.xyz,vW)+pl.w<0.) discard; gl_FragColor=vec4(vId,1.); }`;
+async function load(nm){ const v=new Float32Array(await (await fetch(`sc38/geo_${nm}.bin`)).arrayBuffer()); const c=new Uint8Array(await (await fetch(`sc38/idc_${nm}.bin`)).arrayBuffer());
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(v,3)); g.setAttribute('idc',new THREE.BufferAttribute(c,3,true)); return g;}
+const pl=new THREE.Vector4(cam.n[0],cam.n[1],cam.n[2],cam.c);
+const mk=()=>new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:{pl:{value:pl}},side:THREE.DoubleSide});
+const mo=new THREE.Mesh(await load('o'),mk()); mo.frustumCulled=false; S.add(mo);
+if(pass==='g'){ mo.material.colorWrite=false; const mg=new THREE.Mesh(await load('g'),mk()); mg.frustumCulled=false; mg.renderOrder=2; S.add(mg); }
+const C=new THREE.PerspectiveCamera(cam.fov,W/H,1,3000); C.up.set(0,0,1); C.position.set(...cam.p); C.lookAt(...cam.t); if(cam.sy) C.setViewOffset(W,H,0,cam.sy,W,H);
+C.updateMatrixWorld(); C.updateProjectionMatrix(); R.render(S,C);
+window.MATS=JSON.stringify({P:Array.from(C.projectionMatrix.elements),V:Array.from(C.matrixWorldInverse.elements)}); window.DONE=1;
+</script></body></html>

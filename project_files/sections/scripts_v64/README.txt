@@ -1,0 +1,1 @@
+Long Section A v64 (Cindi 09:19): grey ground texture scaled 125% (env GTEX_SCALE, default 1.25), top edge kept on the ground line, the extra runs off the bottom/right of the page. Everything else as v63 (roots.py in scripts_v63). Run: python3 vec.py cutsA_v6.json "Long Section" Long_Section_A_v64.

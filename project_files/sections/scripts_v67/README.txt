@@ -1,0 +1,1 @@
+Long Section A v67 (Cindi 09:32) = v66 + F1/F2 beige more muted and a bit lighter (IVORY map: saturation x0.6, 22% toward white): rooms #EFEADF -> #F0EEE9, wood #E2DBCB -> #E5E2DA, #E6E0D2 -> #E8E6DF, #EAE4D7 -> #ECE9E3. prep.py as scripts_v66.
